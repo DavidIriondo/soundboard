@@ -8,7 +8,7 @@
         <TextBlock Style="{DynamicResource Title}" Text="{Binding SoundName}" MaxHeight="56" TextTrimming="CharacterEllipsis" />
 
         <c:RangeSlider x:Name="Range" Margin="-10,20,-10,8" Maximum="{Binding Duration, Mode=OneTime}" Start="{Binding Start}" End="{Binding End}" Position="{Binding Position, Mode=OneWay}" />
-        <DockPanel LastChildFill="False">
+        <DockPanel>
             <StackPanel DockPanel.Dock="Left" Width="110">
                 <TextBlock Margin="0,0,0,4" Text="{l:T TrimStart}" />
                 <TextBox x:Name="StartBox" Text="{Binding StartText, UpdateSourceTrigger=LostFocus}" PreviewKeyDown="OnTimeKey" GotKeyboardFocus="OnTimeFocus" AutomationProperties.Name="{l:T TrimStart}" />
@@ -17,7 +17,7 @@
                 <TextBlock Margin="0,0,0,4" Text="{l:T TrimEnd}" />
                 <TextBox x:Name="EndBox" Text="{Binding EndText, UpdateSourceTrigger=LostFocus}" PreviewKeyDown="OnTimeKey" GotKeyboardFocus="OnTimeFocus" AutomationProperties.Name="{l:T TrimEnd}" />
             </StackPanel>
-            <TextBlock x:Name="LengthLabel" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="24,0,0,7" Text="{Binding LengthText}" />
+            <TextBlock x:Name="LengthLabel" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,7" Text="{Binding LengthText}" />
         </DockPanel>
 
         <StackPanel Orientation="Horizontal" Margin="0,16,0,0">

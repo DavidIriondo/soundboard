@@ -8,6 +8,23 @@ internal enum DeviceProblem { None, NotFound, Disconnected, Blocked }
 
 internal sealed record DeviceState(string? Name, DeviceProblem Problem);
 
+/// <summary>De dónde salen los dispositivos. Se puede sustituir en las pruebas.</summary>
+internal interface IDeviceSource
+{
+    IReadOnlyList<AudioDevice> Inputs();
+    IReadOnlyList<AudioDevice> Outputs();
+    IAudioInput OpenInput(string id);
+    IAudioOutput OpenOutput(string id, TimeSpan buffer);
+}
+
+internal sealed class WindowsDevices : IDeviceSource
+{
+    public IReadOnlyList<AudioDevice> Inputs() => AudioDevices.Inputs();
+    public IReadOnlyList<AudioDevice> Outputs() => AudioDevices.Outputs();
+    public IAudioInput OpenInput(string id) => new WasapiInput(id);
+    public IAudioOutput OpenOutput(string id, TimeSpan buffer) => new WasapiOutput(id, buffer);
+}
+
 /// <summary>
 /// Mantiene abiertos los dispositivos elegidos en los ajustes. Si uno falta o falla, los demás
 /// siguen y este se vuelve a abrir solo en cuanto está disponible.
@@ -15,17 +32,20 @@ internal sealed record DeviceState(string? Name, DeviceProblem Problem);
 internal sealed class AudioSession : IDisposable
 {
     private static readonly DeviceRole[] Roles = [DeviceRole.Cable, DeviceRole.Headphones, DeviceRole.Mic];
-    private static readonly TimeSpan RetryInterval = TimeSpan.FromSeconds(2);
 
     private readonly AppSettings _settings;
+    private readonly IDeviceSource _devices;
+    private readonly TimeSpan _retryInterval;
     private readonly SemaphoreSlim _busy = new(1, 1);
     private readonly CancellationTokenSource _closing = new();
     private readonly Dictionary<DeviceRole, (string Id, TimeSpan Buffer)?> _open = Roles.ToDictionary(r => r, _ => ((string, TimeSpan)?)null);
     private volatile IReadOnlyDictionary<DeviceRole, DeviceState> _states =
         Roles.ToDictionary(r => r, _ => new DeviceState(null, DeviceProblem.None));
 
-    public AudioSession(AppSettings settings)
+    public AudioSession(AppSettings settings, IDeviceSource? devices = null, TimeSpan? retryInterval = null)
     {
+        _devices = devices ?? new WindowsDevices();
+        _retryInterval = retryInterval ?? TimeSpan.FromSeconds(2);
         _settings = settings;
         Engine = new SoundboardEngine(settings.Buffer);
         Engine.DeviceFailed += OnDeviceFailed;
@@ -53,8 +73,8 @@ internal sealed class AudioSession : IDisposable
         try
         {
             Engine.MicBuffer = _settings.Buffer;
-            var inputs = AudioDevices.Inputs();
-            var outputs = AudioDevices.Outputs();
+            var inputs = _devices.Inputs();
+            var outputs = _devices.Outputs();
             var states = Roles.ToDictionary(r => r, r => Connect(r, inputs, outputs));
             bool changed = Roles.Any(r => states[r] != _states[r]);
             _states = states;
@@ -107,15 +127,15 @@ internal sealed class AudioSession : IDisposable
         {
             case DeviceRole.Mic:
                 Engine.SetMic(null);
-                if (device != null) Engine.SetMic(new WasapiInput(device.Id));
+                if (device != null) Engine.SetMic(_devices.OpenInput(device.Id));
                 break;
             case DeviceRole.Cable:
                 Engine.SetCable(null);
-                if (device != null) Engine.SetCable(new WasapiOutput(device.Id, _settings.Buffer));
+                if (device != null) Engine.SetCable(_devices.OpenOutput(device.Id, _settings.Buffer));
                 break;
             default:
                 Engine.SetHeadphones(null);
-                if (device != null) Engine.SetHeadphones(new WasapiOutput(device.Id, _settings.Buffer));
+                if (device != null) Engine.SetHeadphones(_devices.OpenOutput(device.Id, _settings.Buffer));
                 break;
         }
     }
@@ -162,7 +182,7 @@ internal sealed class AudioSession : IDisposable
     private async void OnDeviceFailed(DeviceRole role, Exception? error)
     {
         // Una pausa evita reabrir sin descanso un dispositivo que falla nada más arrancar.
-        await Task.Delay(500);
+        await Task.Delay(_retryInterval / 4);
         await _busy.WaitAsync();
         _open[role] = null;
         _busy.Release();
@@ -172,7 +192,7 @@ internal sealed class AudioSession : IDisposable
 
     private async Task RetryLoopAsync()
     {
-        using var timer = new PeriodicTimer(RetryInterval);
+        using var timer = new PeriodicTimer(_retryInterval);
         try
         {
             while (await timer.WaitForNextTickAsync(_closing.Token))
