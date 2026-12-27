@@ -152,6 +152,12 @@ internal sealed class AudioSession : IDisposable
         if (saved != null)
         {
             var match = (role == DeviceRole.Mic ? inputs : outputs).FirstOrDefault(d => d.Id == saved.Id);
+            if (match == null && role == DeviceRole.Cable && outputs.FirstOrDefault(d => d.Name == saved.Name) is { } reinstalled)
+            {
+                // Al reinstalar VB-CABLE, Windows le da otro identificador.
+                _settings.Cable = new SavedDevice(reinstalled.Id, reinstalled.Name);
+                match = reinstalled;
+            }
             return (match, new DeviceState(saved.Name, DeviceProblem.Disconnected));
         }
 

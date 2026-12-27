@@ -36,12 +36,14 @@ La fase 1 (consola, mezcla hacia VB-CABLE y control de la deriva de reloj) ya es
 
 ### Volúmenes
 - [x] Tres volúmenes: tu voz, sonidos para los demás y sonidos para ti
+- [x] Dejar claro que el volumen para los demás no cambia lo que oyes tú
 - [x] Marca en el 100 % y doble clic para volver a él
 - [x] Silenciar tu voz sin perder su volumen
 - [x] Indicador de la señal que se envía al cable
 
 ### Ajustes (solo ajustes)
-- [x] Elegir micrófono, cable, auriculares, carpeta y protección contra cortes
+- [x] Elegir micrófono, auriculares, carpeta y protección contra cortes
+- [x] Cable virtual en **Ajustes avanzados** (plegado), con una explicación; se detecta solo, también si se reinstala
 - [x] Explicar bajo «Protección contra cortes» qué hace y cuándo cambiarla
 - [x] Recordar los ajustes y los volúmenes al cerrar
 - [x] Tema claro u oscuro, según Windows

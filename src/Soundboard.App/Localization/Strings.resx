@@ -39,7 +39,9 @@
   <data name="Through" xml:space="preserve"><value>Through {0}</value></data>
   <data name="NoDevice" xml:space="preserve"><value>No device</value></data>
   <data name="YourVoice" xml:space="preserve"><value>Your voice</value></data>
-  <data name="Sounds" xml:space="preserve"><value>Sounds</value></data>
+  <data name="SoundsForOthers" xml:space="preserve"><value>Sounds for others</value></data>
+  <data name="SoundsForOthersHelp" xml:space="preserve"><value>Doesn’t change what you hear.</value></data>
+  <data name="SoundsForYou" xml:space="preserve"><value>Sounds for you</value></data>
   <data name="OthersVoiceVolume" xml:space="preserve"><value>Volume of your voice for others</value></data>
   <data name="OthersSoundsVolume" xml:space="preserve"><value>Volume of sounds for others</value></data>
   <data name="YourSoundsVolume" xml:space="preserve"><value>Volume of sounds for you</value></data>
@@ -58,7 +60,8 @@
   <data name="Dismiss" xml:space="preserve"><value>Dismiss</value></data>
   <data name="Microphone" xml:space="preserve"><value>Your microphone</value></data>
   <data name="VirtualCable" xml:space="preserve"><value>Virtual cable</value></data>
-  <data name="VirtualCableHelp" xml:space="preserve"><value>Carries your voice and sounds to others.</value></data>
+  <data name="VirtualCableHelp" xml:space="preserve"><value>A pretend microphone that Discord and games treat as a normal one. It’s needed because they accept only one microphone, and it brings them your voice and the sounds together. The app finds it by itself: change it only if you use another cable.</value></data>
+  <data name="Advanced" xml:space="preserve"><value>Advanced settings</value></data>
   <data name="Headphones" xml:space="preserve"><value>Your headphones</value></data>
   <data name="LibraryFolder" xml:space="preserve"><value>Library folder</value></data>
   <data name="NoFolder" xml:space="preserve"><value>No folder chosen</value></data>
@@ -122,7 +125,7 @@
   <data name="GuideGames" xml:space="preserve"><value>Games</value></data>
   <data name="G_StartTitle" xml:space="preserve"><value>Before you start</value></data>
   <data name="G_Start1" xml:space="preserve"><value>Install VB-CABLE from vb-audio.com/Cable and restart your PC.</value></data>
-  <data name="G_Start2" xml:space="preserve"><value>In Settings, choose your microphone, CABLE Input as the virtual cable, and your headphones.</value></data>
+  <data name="G_Start2" xml:space="preserve"><value>In Settings, choose your microphone and your headphones. The virtual cable is found automatically.</value></data>
   <data name="G_Start3" xml:space="preserve"><value>Choose the folder where you want to keep your library.</value></data>
   <data name="G_Start4" xml:space="preserve"><value>In Discord or your game, choose CABLE Output as the microphone. Keep this app open while you talk.</value></data>
   <data name="G_PlayTitle" xml:space="preserve"><value>Play</value></data>
@@ -134,7 +137,7 @@
   <data name="G_TrimTitle" xml:space="preserve"><value>Trim</value></data>
   <data name="G_Trim" xml:space="preserve"><value>In the same menu, choose Trim, set the start and the end, and save the clip. The original sound doesn’t change.</value></data>
   <data name="G_VolumeTitle" xml:space="preserve"><value>Volume</value></data>
-  <data name="G_Volume" xml:space="preserve"><value>“Others hear” controls what you send. “You hear” controls only your headphones. Double-click a volume to go back to 100%.</value></data>
+  <data name="G_Volume" xml:space="preserve"><value>“Others hear” controls what you send and doesn’t change what you hear. “You hear” controls only your headphones. Double-click a volume to go back to 100%.</value></data>
   <data name="G_DSetTitle" xml:space="preserve"><value>Set up Discord</value></data>
   <data name="G_DSet" xml:space="preserve"><value>In Discord, open User Settings and go to Voice &amp; Video.</value></data>
   <data name="G_DSet1" xml:space="preserve"><value>Under Microphone, choose CABLE Output (VB-Audio Virtual Cable).</value></data>

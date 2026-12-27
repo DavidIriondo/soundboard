@@ -104,8 +104,12 @@
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
     </Style>
+    <!-- La fuente de iconos va en la plantilla y no en el botón, porque el menú y el texto emergente heredarían la del botón. -->
+    <DataTemplate x:Key="Glyph">
+        <TextBlock Text="{Binding}" FontFamily="{StaticResource IconFont}" />
+    </DataTemplate>
     <Style x:Key="IconButton" TargetType="ButtonBase" BasedOn="{StaticResource PlainButton}">
-        <Setter Property="FontFamily" Value="{StaticResource IconFont}" />
+        <Setter Property="ContentTemplate" Value="{StaticResource Glyph}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="Width" Value="28" />
         <Setter Property="MinHeight" Value="28" />

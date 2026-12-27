@@ -142,7 +142,7 @@
                         <TextBlock Style="{DynamicResource Small}" Text="{Binding SignalText}" />
 
                         <DockPanel Margin="0,12,0,0" MinHeight="32">
-                            <ToggleButton x:Name="MuteButton" DockPanel.Dock="Right" Margin="10,0,0,0" Width="32" MinHeight="32" Padding="0" FontFamily="{DynamicResource IconFont}" FontSize="16"
+                            <ToggleButton x:Name="MuteButton" DockPanel.Dock="Right" Margin="10,0,0,0" Width="32" MinHeight="32" Padding="0" ContentTemplate="{DynamicResource Glyph}" FontSize="16"
                                           IsChecked="{Binding IsMicMuted, Mode=OneWay}" Command="{Binding MuteCommand}"
                                           ToolTip="{Binding MuteLabel}" AutomationProperties.Name="{Binding MuteLabel}">
                                 <ToggleButton.Style>
@@ -168,11 +168,12 @@
 
                         <DockPanel Margin="0,10,0,0" MinHeight="28">
                             <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Text="{Binding CableVolumeText}" />
-                            <TextBlock VerticalAlignment="Center" Text="{l:T Sounds}" />
+                            <TextBlock VerticalAlignment="Center" Text="{l:T SoundsForOthers}" />
                         </DockPanel>
                         <Slider x:Name="CableSlider" Style="{DynamicResource Volume}" Value="{Binding CableVolume}" MouseDoubleClick="OnResetVolume"
                                 ToolTip="{l:T VolumeTip}" AutomationProperties.Name="{l:T OthersSoundsVolume}" />
                         <Rectangle Width="1" Height="4" Fill="{DynamicResource ControlBrush}" />
+                        <TextBlock Style="{DynamicResource Small}" Margin="0,6,0,0" Text="{l:T SoundsForOthersHelp}" />
 
                         <Rectangle Height="1" Margin="0,18,0,18" Fill="{DynamicResource LineBrush}" />
 
@@ -180,7 +181,7 @@
                         <TextBlock Style="{DynamicResource Small}" Text="{Binding HeadphonesText}" />
                         <DockPanel Margin="0,10,0,0" MinHeight="28">
                             <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Text="{Binding HeadphonesVolumeText}" />
-                            <TextBlock VerticalAlignment="Center" Text="{l:T Sounds}" />
+                            <TextBlock VerticalAlignment="Center" Text="{l:T SoundsForYou}" />
                         </DockPanel>
                         <Slider x:Name="HeadphonesSlider" Style="{DynamicResource Volume}" Value="{Binding HeadphonesVolume}" MouseDoubleClick="OnResetVolume"
                                 IsEnabled="{Binding HasHeadphones}" ToolTip="{l:T VolumeTip}" AutomationProperties.Name="{l:T YourSoundsVolume}" />

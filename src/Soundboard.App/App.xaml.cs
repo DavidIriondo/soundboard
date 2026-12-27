@@ -20,7 +20,8 @@ public partial class App : Application
 
         // --datos <carpeta> usa otra configuración; sirve para hacer pruebas sin tocar la del usuario.
         int option = Array.IndexOf(e.Args, "--datos");
-        var paths = new AppPaths(option >= 0 && option + 1 < e.Args.Length ? e.Args[option + 1] : null);
+        string? dataFolder = option >= 0 && option + 1 < e.Args.Length ? e.Args[option + 1] : null;
+        var paths = new AppPaths(dataFolder);
         var store = new SettingsStore(paths);
         var settings = store.Load();
         Localizer.Instance.SetLanguage(settings.Language);
@@ -30,7 +31,7 @@ public partial class App : Application
         Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/Soundboard;component/Themes/Controls.xaml", UriKind.Relative) });
 
         // Dos copias a la vez enviarían la voz por duplicado.
-        _instance = new Mutex(true, "Soundboard.SingleInstance", out bool isFirst);
+        _instance = new Mutex(true, dataFolder == null ? "Soundboard.SingleInstance" : "Soundboard.SingleInstance.Test", out bool isFirst);
         if (!isFirst)
         {
             // Se suelta ya: si no, este aviso abierto impediría volver a abrir la aplicación.

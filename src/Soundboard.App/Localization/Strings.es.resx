@@ -39,7 +39,9 @@
   <data name="Through" xml:space="preserve"><value>Por {0}</value></data>
   <data name="NoDevice" xml:space="preserve"><value>Sin dispositivo</value></data>
   <data name="YourVoice" xml:space="preserve"><value>Tu voz</value></data>
-  <data name="Sounds" xml:space="preserve"><value>Sonidos</value></data>
+  <data name="SoundsForOthers" xml:space="preserve"><value>Sonidos para los demás</value></data>
+  <data name="SoundsForOthersHelp" xml:space="preserve"><value>No cambia lo que oyes tú.</value></data>
+  <data name="SoundsForYou" xml:space="preserve"><value>Sonidos para ti</value></data>
   <data name="OthersVoiceVolume" xml:space="preserve"><value>Volumen de tu voz para los demás</value></data>
   <data name="OthersSoundsVolume" xml:space="preserve"><value>Volumen de los sonidos para los demás</value></data>
   <data name="YourSoundsVolume" xml:space="preserve"><value>Volumen de los sonidos para ti</value></data>
@@ -58,7 +60,8 @@
   <data name="Dismiss" xml:space="preserve"><value>Descartar</value></data>
   <data name="Microphone" xml:space="preserve"><value>Tu micrófono</value></data>
   <data name="VirtualCable" xml:space="preserve"><value>Cable virtual</value></data>
-  <data name="VirtualCableHelp" xml:space="preserve"><value>Lleva tu voz y los sonidos a los demás.</value></data>
+  <data name="VirtualCableHelp" xml:space="preserve"><value>Es un micrófono falso que Discord y los juegos ven como uno normal. Hace falta porque solo aceptan un micrófono, y por él les llegan juntos tu voz y los sonidos. La app lo detecta sola: cámbialo solo si usas otro cable.</value></data>
+  <data name="Advanced" xml:space="preserve"><value>Ajustes avanzados</value></data>
   <data name="Headphones" xml:space="preserve"><value>Tus auriculares</value></data>
   <data name="LibraryFolder" xml:space="preserve"><value>Carpeta de la biblioteca</value></data>
   <data name="NoFolder" xml:space="preserve"><value>Ninguna carpeta elegida</value></data>
@@ -122,7 +125,7 @@
   <data name="GuideGames" xml:space="preserve"><value>Juegos</value></data>
   <data name="G_StartTitle" xml:space="preserve"><value>Antes de empezar</value></data>
   <data name="G_Start1" xml:space="preserve"><value>Instala VB-CABLE desde vb-audio.com/Cable y reinicia el PC.</value></data>
-  <data name="G_Start2" xml:space="preserve"><value>En Ajustes, elige tu micrófono, CABLE Input como cable virtual y tus auriculares.</value></data>
+  <data name="G_Start2" xml:space="preserve"><value>En Ajustes, elige tu micrófono y tus auriculares. El cable virtual se detecta solo.</value></data>
   <data name="G_Start3" xml:space="preserve"><value>Elige la carpeta donde quieres guardar tu biblioteca.</value></data>
   <data name="G_Start4" xml:space="preserve"><value>En Discord o en tu juego, elige CABLE Output como micrófono. Deja esta aplicación abierta mientras hablas.</value></data>
   <data name="G_PlayTitle" xml:space="preserve"><value>Reproducir</value></data>
@@ -134,7 +137,7 @@
   <data name="G_TrimTitle" xml:space="preserve"><value>Recortar</value></data>
   <data name="G_Trim" xml:space="preserve"><value>En el mismo menú, elige Recortar, marca el inicio y el fin y guarda el clip. El sonido original no cambia.</value></data>
   <data name="G_VolumeTitle" xml:space="preserve"><value>Volúmenes</value></data>
-  <data name="G_Volume" xml:space="preserve"><value>«Los demás oyen» controla lo que envías. «Tú oyes» controla solo tus auriculares. Haz doble clic en un volumen para volver al 100 %.</value></data>
+  <data name="G_Volume" xml:space="preserve"><value>«Los demás oyen» controla lo que envías y no cambia lo que oyes tú. «Tú oyes» controla solo tus auriculares. Haz doble clic en un volumen para volver al 100 %.</value></data>
   <data name="G_DSetTitle" xml:space="preserve"><value>Configurar Discord</value></data>
   <data name="G_DSet" xml:space="preserve"><value>En Discord, abre Ajustes y entra en Voz y vídeo.</value></data>
   <data name="G_DSet1" xml:space="preserve"><value>En Micrófono, elige CABLE Output (VB-Audio Virtual Cable).</value></data>

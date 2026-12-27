@@ -77,6 +77,15 @@ public sealed class AudioSessionTests : IDisposable
     }
 
     [Fact]
+    public async Task Reconoce_el_cable_por_su_nombre_si_se_ha_reinstalado()
+    {
+        _settings.Cable = new SavedDevice("cable-antiguo", "CABLE Input (VB-Audio Virtual Cable)");
+        await StartAsync();
+        Assert.Equal(DeviceProblem.None, _session![DeviceRole.Cable].Problem);
+        Assert.Equal("cable", _settings.Cable.Id);
+    }
+
+    [Fact]
     public async Task Cambiar_la_proteccion_reabre_las_salidas_pero_no_el_microfono()
     {
         await StartAsync();
