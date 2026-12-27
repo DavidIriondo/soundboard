@@ -52,7 +52,7 @@ La fase 1 (consola, mezcla hacia VB-CABLE y control de la deriva de reloj) ya es
 - [x] Si Windows está en otro idioma, usar inglés
 - [x] Cambiarlo al momento, sin reiniciar ni cortar el audio
 - [x] Mostrar números y tiempos según el idioma (`12,5 s` o `12.5 s`) y aceptar coma y punto al escribirlos
-- [ ] En la Guía, usar los nombres que muestra Discord en cada idioma (en inglés solo faltan los del perfil Personalizado)
+- [x] En la Guía, usar los nombres que muestra Discord en cada idioma, comprobados en Discord
 
 Reglas para el código, desde el principio:
 - Ningún texto visible escrito en las ventanas ni en el código: todos en `Strings.resx` (inglés) y `Strings.es.resx`.
