@@ -11,7 +11,6 @@ internal static class Diagnostic
     public static int Run(SoundboardEngine engine, TimeSpan duration, Func<string?> failure)
     {
         engine.MicVolume = engine.CableVolume = engine.HeadphonesVolume = 0;
-        engine.Start();
         Console.WriteLine($"\nDiagnóstico de {duration.TotalMinutes:0.#} min en silencio. Ctrl+C para cancelar.");
         Console.WriteLine("tiempo    retraso   deriva    cortes (micro/saltos/cable/auriculares)");
 

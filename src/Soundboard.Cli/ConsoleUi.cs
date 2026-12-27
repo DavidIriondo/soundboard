@@ -15,7 +15,6 @@ internal sealed class ConsoleUi(SoundboardEngine engine, Func<string?> failure)
         try
         {
             var clip = ClipLoader.Load(path);
-            engine.Load(clip);
             _clip = clip;
             Console.WriteLine($"Cargado: {clip.Name} ({clip.Duration:mm\\:ss\\.f})");
         }
@@ -76,7 +75,7 @@ internal sealed class ConsoleUi(SoundboardEngine engine, Func<string?> failure)
         {
             case ConsoleKey.Q: return false;
             case ConsoleKey.A: AskFile(); break;
-            case ConsoleKey.P when _clip != null: engine.Play(); break;
+            case ConsoleKey.P when _clip != null: engine.Play(_clip); break;
             case ConsoleKey.P: AskFile(); break;
             case ConsoleKey.S: engine.StopSound(); break;
             case ConsoleKey.UpArrow: engine.CableVolume = Step(engine.CableVolume, 1); break;

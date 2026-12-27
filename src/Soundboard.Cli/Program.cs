@@ -18,15 +18,14 @@ try
 
     using var engine = CreateEngine(options);
     string? failure = null;
-    engine.DeviceFailed += (name, error) =>
-        Volatile.Write(ref failure, $"{name} ha dejado de funcionar{(error == null ? "" : $": {error.Message}")}");
+    engine.DeviceFailed += (role, error) =>
+        Volatile.Write(ref failure, $"{RoleName(role)} ha dejado de funcionar{(error == null ? "" : $": {error.Message}")}");
 
     if (options.DiagnosticMinutes is { } minutes)
         return Diagnostic.Run(engine, TimeSpan.FromMinutes(minutes), () => Volatile.Read(ref failure));
 
     var ui = new ConsoleUi(engine, () => Volatile.Read(ref failure));
     if (options.File != null) ui.Load(options.File);
-    engine.Start();
     return ui.Run();
 }
 catch (OperationCanceledException)
@@ -71,7 +70,19 @@ static SoundboardEngine CreateEngine(Options options)
         Console.WriteLine($"Micro:       {input.Name} ({input.SampleRate} Hz)");
         Console.WriteLine($"Cable:       {cableOut.Name} ({cableOut.SampleRate} Hz)");
         Console.WriteLine($"Auriculares: {headphonesOut.Name} ({headphonesOut.SampleRate} Hz)");
-        return new SoundboardEngine(input, cableOut, headphonesOut, buffer);
+        var engine = new SoundboardEngine(buffer);
+        try
+        {
+            engine.SetCable(cableOut);
+            engine.SetHeadphones(headphonesOut);
+            engine.SetMic(input);
+            return engine;
+        }
+        catch
+        {
+            engine.Dispose();
+            throw;
+        }
     }
     catch
     {
@@ -79,3 +90,10 @@ static SoundboardEngine CreateEngine(Options options)
         throw;
     }
 }
+
+static string RoleName(DeviceRole role) => role switch
+{
+    DeviceRole.Mic => "El micrófono",
+    DeviceRole.Cable => "El cable virtual",
+    _ => "Los auriculares"
+};
