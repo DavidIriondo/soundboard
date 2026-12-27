@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Sin NAudio ni Windows: aquí solo hay lógica de audio. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Soundboard.Core.Tests" />
+  </ItemGroup>
+</Project>

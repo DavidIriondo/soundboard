@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Soundboard.Cli/Soundboard.Cli.csproj" />
+    <Project Path="src/Soundboard.Core/Soundboard.Core.csproj" />
+    <Project Path="src/Soundboard.Windows/Soundboard.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Soundboard.Core.Tests/Soundboard.Core.Tests.csproj" />
+  </Folder>
+</Solution>
