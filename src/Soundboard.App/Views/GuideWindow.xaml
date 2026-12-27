@@ -1,0 +1,73 @@
+<Window x:Class="Soundboard.App.Views.GuideWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:Soundboard.App.Localization"
+        xmlns:c="clr-namespace:Soundboard.App.Controls"
+        Style="{DynamicResource Dialog}" Title="{l:T Guide}" Width="640" Height="680" MinWidth="420" MinHeight="360"
+        SizeToContent="Manual" ResizeMode="CanResize" ShowInTaskbar="True">
+    <Window.InputBindings>
+        <KeyBinding Key="Escape" Command="ApplicationCommands.Close" />
+    </Window.InputBindings>
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Close" Executed="OnClose" />
+    </Window.CommandBindings>
+    <TabControl x:Name="Tabs" Margin="8,4,0,0">
+        <TabItem Header="{l:T GuideApp}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="16,8,24,24" MaxWidth="620" HorizontalAlignment="Left">
+                    <TextBlock Style="{DynamicResource Heading}" Margin="0,8,0,6" Text="{l:T G_StartTitle}" />
+                    <c:Step Number="1" Text="{l:T G_Start1}" />
+                    <c:Step Number="2" Text="{l:T G_Start2}" />
+                    <c:Step Number="3" Text="{l:T G_Start3}" />
+                    <c:Step Number="4" Text="{l:T G_Start4}" />
+                    <TextBlock Style="{DynamicResource Heading}" Margin="0,24,0,6" Text="{l:T G_PlayTitle}" />
+                    <TextBlock Style="{DynamicResource Body}" Margin="0,0,0,8" Text="{l:T G_Play}" />
+                    <TextBlock Style="{DynamicResource Heading}" Margin="0,24,0,6" Text="{l:T G_FavTitle}" />
+                    <TextBlock Style="{DynamicResource Body}" Margin="0,0,0,8" Text="{l:T G_Fav}" />
+                    <TextBlock Style="{DynamicResource Heading}" Margin="0,24,0,6" Text="{l:T G_AddTitle}" />
+                    <TextBlock Style="{DynamicResource Body}" Margin="0,0,0,8" Text="{l:T G_Add}" />
+                    <TextBlock Style="{DynamicResource Heading}" Margin="0,24,0,6" Text="{l:T G_TrimTitle}" />
+                    <TextBlock Style="{DynamicResource Body}" Margin="0,0,0,8" Text="{l:T G_Trim}" />
+                    <TextBlock Style="{DynamicResource Heading}" Margin="0,24,0,6" Text="{l:T G_VolumeTitle}" />
+                    <TextBlock Style="{DynamicResource Body}" Margin="0,0,0,8" Text="{l:T G_Volume}" />
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="{l:T GuideDiscord}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="16,8,24,24" MaxWidth="620" HorizontalAlignment="Left">
+                    <TextBlock Style="{DynamicResource Heading}" Margin="0,8,0,6" Text="{l:T G_DSetTitle}" />
+                    <TextBlock Style="{DynamicResource Body}" Margin="0,0,0,8" Text="{l:T G_DSet}" />
+                    <c:Step Number="1" Text="{l:T G_DSet1}" />
+                    <c:Step Number="2" Text="{l:T G_DSet2}" />
+                    <c:Step Number="3" Text="{l:T G_DSet3}" />
+                    <TextBlock Style="{DynamicResource Heading}" Margin="0,24,0,6" Text="{l:T G_DTestTitle}" />
+                    <TextBlock Style="{DynamicResource Body}" Margin="0,0,0,8" Text="{l:T G_DTest}" />
+                    <TextBlock Style="{DynamicResource Heading}" Margin="0,24,0,6" Text="{l:T G_DCustomTitle}" />
+                    <c:Step Number="1" Text="{l:T G_DCustom1}" />
+                    <c:Step Number="2" Text="{l:T G_DCustom2}" />
+                    <c:Step Number="3" Text="{l:T G_DCustom3}" />
+                    <TextBlock Style="{DynamicResource Heading}" Margin="0,24,0,6" Text="{l:T G_FailTitle}" />
+                    <TextBlock Style="{DynamicResource Body}" FontWeight="SemiBold" Text="{l:T G_Fail1Q}" />
+                    <TextBlock Style="{DynamicResource Body}" Margin="0,0,0,12" Text="{l:T G_Fail1A}" />
+                    <TextBlock Style="{DynamicResource Body}" FontWeight="SemiBold" Text="{l:T G_Fail2Q}" />
+                    <TextBlock Style="{DynamicResource Body}" Margin="0,0,0,12" Text="{l:T G_Fail2A}" />
+                    <TextBlock Style="{DynamicResource Body}" FontWeight="SemiBold" Text="{l:T G_Fail3Q}" />
+                    <TextBlock Style="{DynamicResource Body}" Margin="0,0,0,12" Text="{l:T G_Fail3A}" />
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="{l:T GuideGames}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="16,8,24,24" MaxWidth="620" HorizontalAlignment="Left">
+                    <TextBlock Style="{DynamicResource Heading}" Margin="0,8,0,6" Text="{l:T G_GSetTitle}" />
+                    <c:Step Number="1" Text="{l:T G_GSet1}" />
+                    <c:Step Number="2" Text="{l:T G_GSet2}" />
+                    <c:Step Number="3" Text="{l:T G_GSet3}" />
+                    <TextBlock Style="{DynamicResource Heading}" Margin="0,24,0,6" Text="{l:T G_GNoteTitle}" />
+                    <TextBlock Style="{DynamicResource Body}" Margin="0,0,0,8" Text="{l:T G_GNote}" />
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+</Window>

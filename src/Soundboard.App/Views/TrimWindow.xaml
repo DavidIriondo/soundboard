@@ -1,0 +1,51 @@
+<Window x:Class="Soundboard.App.Views.TrimWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:Soundboard.App.Localization"
+        xmlns:c="clr-namespace:Soundboard.App.Controls"
+        Style="{DynamicResource Dialog}" Title="{l:T Trim}" Width="600">
+    <StackPanel Margin="24,12,24,24">
+        <TextBlock Style="{DynamicResource Title}" Text="{Binding SoundName}" MaxHeight="56" TextTrimming="CharacterEllipsis" />
+
+        <c:RangeSlider x:Name="Range" Margin="-10,20,-10,8" Maximum="{Binding Duration, Mode=OneTime}" Start="{Binding Start}" End="{Binding End}" Position="{Binding Position, Mode=OneWay}" />
+        <DockPanel LastChildFill="False">
+            <StackPanel DockPanel.Dock="Left" Width="110">
+                <TextBlock Margin="0,0,0,4" Text="{l:T TrimStart}" />
+                <TextBox x:Name="StartBox" Text="{Binding StartText, UpdateSourceTrigger=LostFocus}" PreviewKeyDown="OnTimeKey" GotKeyboardFocus="OnTimeFocus" AutomationProperties.Name="{l:T TrimStart}" />
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Right" Width="110">
+                <TextBlock Margin="0,0,0,4" Text="{l:T TrimEnd}" />
+                <TextBox x:Name="EndBox" Text="{Binding EndText, UpdateSourceTrigger=LostFocus}" PreviewKeyDown="OnTimeKey" GotKeyboardFocus="OnTimeFocus" AutomationProperties.Name="{l:T TrimEnd}" />
+            </StackPanel>
+            <TextBlock x:Name="LengthLabel" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="24,0,0,7" Text="{Binding LengthText}" />
+        </DockPanel>
+
+        <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+            <Button x:Name="ListenButton" MinWidth="112" Style="{DynamicResource AppButton}" Click="OnListen" IsEnabled="{Binding CanListen}" AutomationProperties.Name="{Binding ListenText}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="{DynamicResource IconFont}" FontSize="14" VerticalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Text" Value="&#xE768;" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsListening}" Value="True"><Setter Property="Text" Value="&#xEE95;" /></DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Margin="8,0,0,0" Text="{Binding ListenText}" />
+                </StackPanel>
+            </Button>
+            <TextBlock Style="{DynamicResource Small}" Margin="12,0,0,0" VerticalAlignment="Center" Text="{l:T OnlyYou}" />
+        </StackPanel>
+
+        <TextBlock Margin="0,24,0,4" Text="{l:T ClipName}" />
+        <TextBox x:Name="NameBox" MaxLength="120" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{l:T ClipName}" />
+        <TextBlock x:Name="ErrorText" Margin="0,6,0,0" MinHeight="20" TextWrapping="Wrap" Foreground="{DynamicResource ErrorBrush}" Text="{Binding Error}" AutomationProperties.LiveSetting="Assertive" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Style="{DynamicResource AppButton}" MinWidth="96" Content="{l:T Cancel}" IsCancel="True" />
+            <Button x:Name="SaveButton" Margin="8,0,0,0" MinWidth="112" Style="{DynamicResource PrimaryButton}" Content="{l:T SaveClip}" IsDefault="True" Click="OnSave" />
+        </StackPanel>
+    </StackPanel>
+</Window>

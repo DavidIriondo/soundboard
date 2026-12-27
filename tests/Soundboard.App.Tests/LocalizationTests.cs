@@ -32,7 +32,7 @@ public class LocalizationTests
     }
 
     [Fact]
-    public void Todos_los_textos_usados_existen()
+    public void Todos_los_textos_usados_existen_y_no_sobra_ninguno()
     {
         string source = string.Join("\n", Directory.EnumerateFiles(AppFolder(), "*.*", SearchOption.AllDirectories)
             .Where(f => f.EndsWith(".cs") || f.EndsWith(".xaml"))
@@ -40,6 +40,8 @@ public class LocalizationTests
 
         var used = Regex.Matches(source, @"\{l:T (\w+)\}").Select(m => m.Groups[1].Value).ToHashSet();
         Assert.Equal("", string.Join(", ", used.Where(k => !English.ContainsKey(k))));
+        var unused = English.Keys.Where(k => !used.Contains(k) && !source.Contains($"\"{k}\"") && !source.Contains($"\"{k.Split('_')[0]}\""));
+        Assert.Equal("", string.Join(", ", unused));
     }
 
     [Fact]

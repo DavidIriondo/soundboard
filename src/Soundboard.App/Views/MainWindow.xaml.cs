@@ -16,6 +16,7 @@ namespace Soundboard.App.Views;
 internal partial class MainWindow : Window, IDialogs
 {
     private readonly MainViewModel _model;
+    private GuideWindow? _guide;
 
     public MainWindow(MainViewModel model)
     {
@@ -53,10 +54,32 @@ internal partial class MainWindow : Window, IDialogs
         return dialog.ShowDialog(this) == true ? dialog.FileNames : [];
     }
 
-    public bool ConfirmDelete(string name, bool permanently) => throw new NotImplementedException();
-    public string? Trim(SoundItem item, AudioClip clip) => throw new NotImplementedException();
-    public void ShowSettings() => throw new NotImplementedException();
-    public void ShowGuide() => throw new NotImplementedException();
+    public bool ConfirmDelete(string name, bool permanently) => Open(new DeleteWindow(name, permanently)).DialogResult == true;
+
+    public string? Trim(SoundItem item, AudioClip clip) =>
+        Open(new TrimWindow(new TrimViewModel(_model.Engine, _model.Library!, clip, item.Name, _model.HasHeadphones))).SavedPath;
+
+    public void ShowSettings() => Open(new SettingsWindow(_model));
+
+    // No bloquea la aplicación, para poder seguir los pasos con la guía a la vista.
+    public void ShowGuide()
+    {
+        if (_guide == null)
+        {
+            _guide = new GuideWindow { Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+            _guide.Closed += (_, _) => _guide = null;
+            _guide.Show();
+        }
+        _guide.Activate();
+    }
+
+    private T Open<T>(T window) where T : Window
+    {
+        window.Owner = this;
+        window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        window.ShowDialog();
+        return window;
+    }
 
     // Se espera a que la lista haya creado la casilla.
     public void Reveal(SoundItem item) => Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>

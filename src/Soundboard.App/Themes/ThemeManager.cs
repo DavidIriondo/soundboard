@@ -7,6 +7,13 @@ namespace Soundboard.App.Themes;
 /// <summary>Sigue el tema de Windows: Fluent pone los controles y aquí se eligen los colores propios.</summary>
 internal static class ThemeManager
 {
+    private static readonly string[] AccentKeys =
+    [
+        "SliderThumbBackground", "SliderThumbBackgroundPointerOver", "ComboBoxItemPillFillBrush", "TextControlFocusedBorderBrush",
+        "RadioButtonOuterEllipseCheckedFill", "RadioButtonOuterEllipseCheckedFillPointerOver",
+        "RadioButtonOuterEllipseCheckedStroke", "RadioButtonOuterEllipseCheckedStrokePointerOver"
+    ];
+
     private static ResourceDictionary? _palette;
 
     public static void Start(Application app)
@@ -35,6 +42,9 @@ internal static class ThemeManager
             palette[$"AccentFillColor{key}Brush"] = new SolidColorBrush(accent) { Opacity = opacity };
         foreach (string key in new[] { "Primary", "Secondary" })
             palette[$"TextOnAccentFillColor{key}Brush"] = palette["OnAccentBrush"];
+        foreach (string key in AccentKeys) palette[key] = palette["AccentBrush"];
+        foreach (string key in new[] { "SliderTrackFill", "SliderTrackFillPointerOver" }) palette[key] = palette["ControlBrush"];
+        palette["ProgressBarBackground"] = palette["LineBrush"];
     }
 
     private static bool UsesDarkTheme() =>

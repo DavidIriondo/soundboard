@@ -13,6 +13,9 @@ namespace Soundboard.App.ViewModels;
 /// <summary>Un aviso con un botón para resolverlo.</summary>
 internal sealed record Notice(string Text, string ActionText, ICommand Action);
 
+/// <summary>Por qué no se ve ningún sonido.</summary>
+internal enum EmptyReason { FirstRun, FolderMissing, NoSounds, NoMatch }
+
 internal sealed class MainViewModel : Observable, IDisposable
 {
     private const string CableDownloadPage = "https://vb-audio.com/Cable/";
@@ -123,18 +126,40 @@ internal sealed class MainViewModel : Observable, IDisposable
     public bool ShowFavoritesHint => Favorites.Count == 0;
     public bool CanAdd => _library != null && !_folderMissing;
 
-    public string EmptyTitle => L[EmptyKind + "Title"];
-    public string EmptyText => EmptyKind == "FolderMissing" ? L.Format("FolderMissingText", Settings.LibraryFolder!) : L[EmptyKind + "Text"];
-    public string EmptyAction => L[EmptyKind switch { "Empty" => "AddSounds", "NoMatch" => "ClearSearch", _ => "ChooseFolder" }];
+    public string EmptyTitle => L[Empty switch
+    {
+        EmptyReason.FirstRun => "FirstRunTitle",
+        EmptyReason.FolderMissing => "FolderMissingTitle",
+        EmptyReason.NoSounds => "EmptyTitle",
+        _ => "NoMatchTitle"
+    }];
 
-    private string EmptyKind => _library == null ? "FirstRun" : _folderMissing ? "FolderMissing" : _all.Count == 0 ? "Empty" : "NoMatch";
+    public string EmptyText => Empty switch
+    {
+        EmptyReason.FirstRun => L["FirstRunText"],
+        EmptyReason.FolderMissing => L.Format("FolderMissingText", Settings.LibraryFolder!),
+        EmptyReason.NoSounds => L["EmptyText"],
+        _ => L["NoMatchText"]
+    };
+
+    public string EmptyAction => L[Empty switch
+    {
+        EmptyReason.NoSounds => "AddSounds",
+        EmptyReason.NoMatch => "ClearSearch",
+        _ => "ChooseFolder"
+    }];
+
+    private EmptyReason Empty => _library == null ? EmptyReason.FirstRun
+        : _folderMissing ? EmptyReason.FolderMissing
+        : _all.Count == 0 ? EmptyReason.NoSounds
+        : EmptyReason.NoMatch;
 
     private void OnEmptyAction()
     {
-        switch (EmptyKind)
+        switch (Empty)
         {
-            case "Empty": _ = AddAsync(); break;
-            case "NoMatch": Search = ""; break;
+            case EmptyReason.NoSounds: _ = AddAsync(); break;
+            case EmptyReason.NoMatch: Search = ""; break;
             default: ChooseFolder(); break;
         }
     }
@@ -510,20 +535,26 @@ internal sealed class MainViewModel : Observable, IDisposable
         _ => L["NoDevice"]
     };
 
+    /// <summary>Qué le pasa a un dispositivo y qué deja de funcionar, o null si va bien.</summary>
+    public string? ProblemText(DeviceRole role)
+    {
+        var (name, problem) = _session[role];
+        return problem switch
+        {
+            DeviceProblem.NotFound => L[role switch { DeviceRole.Mic => "MicNone", DeviceRole.Cable => "CableNone", _ => "HeadphonesNone" }],
+            DeviceProblem.Disconnected => L.Format(role switch { DeviceRole.Mic => "MicLost", DeviceRole.Cable => "CableLost", _ => "HeadphonesLost" }, name!),
+            DeviceProblem.Blocked => L.Format(role == DeviceRole.Mic ? "MicBlocked" : "OutputBlocked", name!),
+            _ => null
+        };
+    }
+
     private void UpdateDevices()
     {
         Notices.Clear();
         foreach (var role in new[] { DeviceRole.Cable, DeviceRole.Mic, DeviceRole.Headphones })
         {
-            var state = _session[role];
-            if (state.Problem == DeviceProblem.None) continue;
-            string text = state.Problem switch
-            {
-                DeviceProblem.NotFound => L[role switch { DeviceRole.Mic => "MicNone", DeviceRole.Cable => "CableNone", _ => "HeadphonesNone" }],
-                DeviceProblem.Blocked => L.Format(role == DeviceRole.Mic ? "MicBlocked" : "OutputBlocked", state.Name!),
-                _ => L.Format(role switch { DeviceRole.Mic => "MicLost", DeviceRole.Cable => "CableLost", _ => "HeadphonesLost" }, state.Name!)
-            };
-            Notices.Add(role == DeviceRole.Cable && state.Problem == DeviceProblem.NotFound
+            if (ProblemText(role) is not { } text) continue;
+            Notices.Add(role == DeviceRole.Cable && _session[role].Problem == DeviceProblem.NotFound
                 ? new Notice(text, L["GetCable"], new Command(() =>
                     Process.Start(new ProcessStartInfo(CableDownloadPage) { UseShellExecute = true })?.Dispose()))
                 : new Notice(text, L["ChooseAnother"], SettingsCommand));

@@ -35,6 +35,13 @@
         <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
         <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
+    <Style x:Key="Problem" TargetType="TextBlock" BasedOn="{StaticResource Small}">
+        <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+        <Setter Property="Margin" Value="0,4,0,0" />
+        <Style.Triggers>
+            <Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed" /></Trigger>
+        </Style.Triggers>
+    </Style>
     <Style x:Key="Body" TargetType="TextBlock">
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="LineHeight" Value="20" />
@@ -113,5 +120,16 @@
         <Setter Property="IsSnapToTickEnabled" Value="True" />
         <Setter Property="IsMoveToPointEnabled" Value="True" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}" />
+    </Style>
+
+    <Style x:Key="Dialog" TargetType="Window">
+        <Setter Property="Background" Value="{DynamicResource WindowBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="FontFamily" Value="{DynamicResource TextFont}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="SizeToContent" Value="Height" />
+        <Setter Property="ResizeMode" Value="NoResize" />
+        <Setter Property="ShowInTaskbar" Value="False" />
+        <Setter Property="UseLayoutRounding" Value="True" />
     </Style>
 </ResourceDictionary>

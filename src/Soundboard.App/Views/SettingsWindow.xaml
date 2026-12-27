@@ -1,0 +1,38 @@
+<Window x:Class="Soundboard.App.Views.SettingsWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:Soundboard.App.Localization"
+        Style="{DynamicResource Dialog}" Title="{l:T Settings}" Width="520">
+    <DockPanel>
+        <Button x:Name="CloseButton" DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="24,12,24,24" MinWidth="96" Style="{DynamicResource AppButton}" Content="{l:T Close}" IsCancel="True" />
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel Margin="24,12,24,4">
+            <TextBlock Style="{DynamicResource Title}" Text="{l:T Settings}" />
+            <TextBlock Margin="0,16,0,4" Text="{l:T Microphone}" />
+            <ComboBox x:Name="MicBox" HorizontalAlignment="Stretch" ItemsSource="{Binding Mics}" SelectedItem="{Binding Mic}" DropDownOpened="OnOpened" AutomationProperties.Name="{l:T Microphone}" />
+            <TextBlock Style="{DynamicResource Problem}" Text="{Binding MicProblem}" />
+            <TextBlock Margin="0,16,0,4" Text="{l:T VirtualCable}" />
+            <ComboBox x:Name="CableBox" HorizontalAlignment="Stretch" ItemsSource="{Binding Cables}" SelectedItem="{Binding Cable}" DropDownOpened="OnOpened" AutomationProperties.Name="{l:T VirtualCable}" />
+            <TextBlock Style="{DynamicResource Problem}" Text="{Binding CableProblem}" />
+            <TextBlock Style="{DynamicResource Small}" Margin="0,4,0,0" Text="{l:T VirtualCableHelp}" />
+            <TextBlock Margin="0,16,0,4" Text="{l:T Headphones}" />
+            <ComboBox x:Name="HeadphonesBox" HorizontalAlignment="Stretch" ItemsSource="{Binding HeadphonesList}" SelectedItem="{Binding Headphones}" DropDownOpened="OnOpened" AutomationProperties.Name="{l:T Headphones}" />
+            <TextBlock Style="{DynamicResource Problem}" Text="{Binding HeadphonesProblem}" />
+
+            <TextBlock Margin="0,20,0,4" Text="{l:T LibraryFolder}" />
+            <DockPanel>
+                <Button x:Name="FolderButton" DockPanel.Dock="Right" Margin="12,0,0,0" Style="{DynamicResource AppButton}" Content="{l:T Change}" Click="OnChangeFolder" />
+                <TextBlock x:Name="FolderText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource MutedBrush}" Text="{Binding Folder}" ToolTip="{Binding Folder}" />
+            </DockPanel>
+
+            <TextBlock Margin="0,20,0,4" Text="{l:T Protection}" />
+            <RadioButton x:Name="NormalButton" GroupName="Protection" IsChecked="{Binding IsNormalProtection}" Content="{Binding NormalLabel}" />
+            <RadioButton x:Name="HighButton" GroupName="Protection" IsChecked="{Binding IsHighProtection}" Content="{Binding HighLabel}" />
+            <TextBlock Style="{DynamicResource Small}" Margin="0,4,0,0" Text="{l:T ProtectionHelp}" />
+
+            <TextBlock Margin="0,20,0,4" Text="{l:T Language}" />
+            <ComboBox x:Name="LanguageBox" HorizontalAlignment="Stretch" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" AutomationProperties.Name="{l:T Language}" />
+        </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>
