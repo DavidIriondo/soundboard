@@ -33,6 +33,8 @@ public partial class App : Application
         _instance = new Mutex(true, "Soundboard.SingleInstance", out bool isFirst);
         if (!isFirst)
         {
+            // Se suelta ya: si no, este aviso abierto impediría volver a abrir la aplicación.
+            _instance.Dispose();
             MessageBox.Show(Localizer.Instance["AlreadyOpen"], "Soundboard", MessageBoxButton.OK, MessageBoxImage.Information);
             Shutdown();
             return;
