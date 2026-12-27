@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Search" xml:space="preserve"><value>Buscar un sonido (Ctrl+F)</value></data>
+  <data name="SearchLabel" xml:space="preserve"><value>Buscar un sonido</value></data>
+  <data name="AddSounds" xml:space="preserve"><value>Añadir sonidos</value></data>
+  <data name="Favorites" xml:space="preserve"><value>Favoritos</value></data>
+  <data name="Library" xml:space="preserve"><value>Biblioteca</value></data>
+  <data name="FavoritesHint" xml:space="preserve"><value>Pulsa la estrella de un sonido para tenerlo aquí.</value></data>
+  <data name="FirstRunTitle" xml:space="preserve"><value>Elige la carpeta de tu biblioteca</value></data>
+  <data name="FirstRunText" xml:space="preserve"><value>Aquí aparecerán todos los MP3 y WAV que contenga.</value></data>
+  <data name="ChooseFolder" xml:space="preserve"><value>Elegir carpeta</value></data>
+  <data name="FolderMissingTitle" xml:space="preserve"><value>No se encuentra la carpeta de tu biblioteca</value></data>
+  <data name="FolderMissingText" xml:space="preserve"><value>No se puede abrir {0}. Conecta la unidad o elige otra carpeta.</value></data>
+  <data name="EmptyTitle" xml:space="preserve"><value>Tu biblioteca está vacía</value></data>
+  <data name="EmptyText" xml:space="preserve"><value>Añade archivos MP3 o WAV. Se copiarán a tu carpeta.</value></data>
+  <data name="NoMatchTitle" xml:space="preserve"><value>Ningún sonido coincide</value></data>
+  <data name="NoMatchText" xml:space="preserve"><value>Prueba con otra palabra.</value></data>
+  <data name="ClearSearch" xml:space="preserve"><value>Borrar búsqueda</value></data>
+  <data name="PlaySound" xml:space="preserve"><value>Reproducir {0}</value></data>
+  <data name="StopSound" xml:space="preserve"><value>Parar {0}</value></data>
+  <data name="Playing" xml:space="preserve"><value>Sonando</value></data>
+  <data name="Loading" xml:space="preserve"><value>Cargando</value></data>
+  <data name="AddFavorite" xml:space="preserve"><value>Añadir a Favoritos</value></data>
+  <data name="RemoveFavorite" xml:space="preserve"><value>Quitar de Favoritos</value></data>
+  <data name="MoreOptions" xml:space="preserve"><value>Más opciones</value></data>
+  <data name="MoreOptionsFor" xml:space="preserve"><value>Más opciones de {0}</value></data>
+  <data name="Trim" xml:space="preserve"><value>Recortar</value></data>
+  <data name="Delete" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="NothingPlaying" xml:space="preserve"><value>Nada en reproducción</value></data>
+  <data name="Stop" xml:space="preserve"><value>Parar</value></data>
+  <data name="StopTip" xml:space="preserve"><value>Parar (Esc)</value></data>
+  <data name="Progress" xml:space="preserve"><value>Progreso de la reproducción</value></data>
+  <data name="OthersHear" xml:space="preserve"><value>Los demás oyen</value></data>
+  <data name="YouHear" xml:space="preserve"><value>Tú oyes</value></data>
+  <data name="Through" xml:space="preserve"><value>Por {0}</value></data>
+  <data name="NoDevice" xml:space="preserve"><value>Sin dispositivo</value></data>
+  <data name="YourVoice" xml:space="preserve"><value>Tu voz</value></data>
+  <data name="Sounds" xml:space="preserve"><value>Sonidos</value></data>
+  <data name="OthersVoiceVolume" xml:space="preserve"><value>Volumen de tu voz para los demás</value></data>
+  <data name="OthersSoundsVolume" xml:space="preserve"><value>Volumen de los sonidos para los demás</value></data>
+  <data name="YourSoundsVolume" xml:space="preserve"><value>Volumen de los sonidos para ti</value></data>
+  <data name="VolumeTip" xml:space="preserve"><value>Doble clic para volver al 100 %</value></data>
+  <data name="Percent" xml:space="preserve"><value>{0} %</value></data>
+  <data name="Muted" xml:space="preserve"><value>Silenciada</value></data>
+  <data name="MuteVoice" xml:space="preserve"><value>Silenciar tu voz</value></data>
+  <data name="UnmuteVoice" xml:space="preserve"><value>Activar tu voz</value></data>
+  <data name="SignalSound" xml:space="preserve"><value>Se está enviando el sonido</value></data>
+  <data name="SignalVoice" xml:space="preserve"><value>Se está enviando tu voz</value></data>
+  <data name="SignalNone" xml:space="preserve"><value>Sin señal</value></data>
+  <data name="Guide" xml:space="preserve"><value>Guía de uso</value></data>
+  <data name="Settings" xml:space="preserve"><value>Ajustes</value></data>
+  <data name="Close" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Dismiss" xml:space="preserve"><value>Descartar</value></data>
+  <data name="Microphone" xml:space="preserve"><value>Tu micrófono</value></data>
+  <data name="VirtualCable" xml:space="preserve"><value>Cable virtual</value></data>
+  <data name="VirtualCableHelp" xml:space="preserve"><value>Lleva tu voz y los sonidos a los demás.</value></data>
+  <data name="Headphones" xml:space="preserve"><value>Tus auriculares</value></data>
+  <data name="LibraryFolder" xml:space="preserve"><value>Carpeta de la biblioteca</value></data>
+  <data name="NoFolder" xml:space="preserve"><value>Ninguna carpeta elegida</value></data>
+  <data name="Change" xml:space="preserve"><value>Cambiar</value></data>
+  <data name="Protection" xml:space="preserve"><value>Protección contra cortes</value></data>
+  <data name="ProtectionNormal" xml:space="preserve"><value>Normal ({0} ms de retraso)</value></data>
+  <data name="ProtectionHigh" xml:space="preserve"><value>Alta ({0} ms de retraso)</value></data>
+  <data name="ProtectionHelp" xml:space="preserve"><value>Guarda un poco de audio por adelantado para que no haya saltos si el PC va cargado. Usa Normal y cambia a Alta solo si se oyen cortes: tu voz llegará un poco más tarde.</value></data>
+  <data name="Language" xml:space="preserve"><value>Idioma</value></data>
+  <data name="LanguageSystem" xml:space="preserve"><value>Igual que Windows</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>{0} (desconectado)</value></data>
+  <data name="MicLost" xml:space="preserve"><value>Tu micrófono ({0}) está desconectado. Los demás no oyen tu voz.</value></data>
+  <data name="CableLost" xml:space="preserve"><value>El cable virtual ({0}) no está disponible. Los demás no te oyen, ni a ti ni los sonidos.</value></data>
+  <data name="HeadphonesLost" xml:space="preserve"><value>Tus auriculares ({0}) están desconectados. No oyes los sonidos.</value></data>
+  <data name="MicNone" xml:space="preserve"><value>No hay ningún micrófono. Los demás no oyen tu voz.</value></data>
+  <data name="CableNone" xml:space="preserve"><value>VB-CABLE no está instalado. Los demás no te oyen, ni a ti ni los sonidos.</value></data>
+  <data name="HeadphonesNone" xml:space="preserve"><value>No hay auriculares. No oyes los sonidos.</value></data>
+  <data name="MicBlocked" xml:space="preserve"><value>No se puede abrir {0}. Comprueba que ninguna otra aplicación lo use en exclusiva y que Windows permita el acceso al micrófono.</value></data>
+  <data name="OutputBlocked" xml:space="preserve"><value>No se puede abrir {0}. Comprueba que ninguna otra aplicación lo use en exclusiva.</value></data>
+  <data name="ChooseAnother" xml:space="preserve"><value>Elegir otro</value></data>
+  <data name="GetCable" xml:space="preserve"><value>Descargar VB-CABLE</value></data>
+  <data name="ChooseSoundsTitle" xml:space="preserve"><value>Elige los sonidos que quieres añadir</value></data>
+  <data name="AudioFiles" xml:space="preserve"><value>Archivos de audio</value></data>
+  <data name="Added_One" xml:space="preserve"><value>«{1}» se ha añadido a tu biblioteca.</value></data>
+  <data name="Added_Other" xml:space="preserve"><value>{0} sonidos se han añadido a tu biblioteca.</value></data>
+  <data name="AddFailed" xml:space="preserve"><value>No se ha podido añadir: {0}.</value></data>
+  <data name="ReasonUnsupported" xml:space="preserve"><value>{0} (no es MP3 ni WAV)</value></data>
+  <data name="ReasonUnreadable" xml:space="preserve"><value>{0} (Windows no lo puede leer)</value></data>
+  <data name="ReasonNotFound" xml:space="preserve"><value>{0} (ya no existe)</value></data>
+  <data name="ReasonEmpty" xml:space="preserve"><value>{0} (no contiene audio)</value></data>
+  <data name="ReasonTooLong" xml:space="preserve"><value>{0} (dura más de 10 minutos)</value></data>
+  <data name="ReasonCopy" xml:space="preserve"><value>{0} (no se ha podido copiar)</value></data>
+  <data name="PlayFailed" xml:space="preserve"><value>No se ha podido reproducir: {0}.</value></data>
+  <data name="TrimFailed" xml:space="preserve"><value>No se ha podido recortar: {0}.</value></data>
+  <data name="DeleteTitle" xml:space="preserve"><value>¿Eliminar este sonido?</value></data>
+  <data name="DeleteRecycle" xml:space="preserve"><value>Se moverá a la Papelera de reciclaje. Podrás recuperarlo desde allí.</value></data>
+  <data name="DeleteForever" xml:space="preserve"><value>Esta unidad no tiene Papelera de reciclaje: el archivo se eliminará para siempre.</value></data>
+  <data name="Deleted" xml:space="preserve"><value>«{0}» se ha movido a la Papelera de reciclaje.</value></data>
+  <data name="DeletedForever" xml:space="preserve"><value>«{0}» se ha eliminado para siempre.</value></data>
+  <data name="DeleteFailed" xml:space="preserve"><value>No se ha podido eliminar «{0}». Puede que otra aplicación lo esté usando.</value></data>
+  <data name="TrimStart" xml:space="preserve"><value>Inicio</value></data>
+  <data name="TrimEnd" xml:space="preserve"><value>Fin</value></data>
+  <data name="TrimStartThumb" xml:space="preserve"><value>Inicio del clip</value></data>
+  <data name="TrimEndThumb" xml:space="preserve"><value>Fin del clip</value></data>
+  <data name="ClipLength" xml:space="preserve"><value>El clip dura {0}</value></data>
+  <data name="SecondsUnit" xml:space="preserve"><value>{0} s</value></data>
+  <data name="Listen" xml:space="preserve"><value>Escuchar</value></data>
+  <data name="OnlyYou" xml:space="preserve"><value>Solo lo oyes tú.</value></data>
+  <data name="ClipName" xml:space="preserve"><value>Nombre del clip</value></data>
+  <data name="DefaultClipName" xml:space="preserve"><value>{0} (clip)</value></data>
+  <data name="SaveClip" xml:space="preserve"><value>Guardar clip</value></data>
+  <data name="ClipSaved" xml:space="preserve"><value>«{0}» se ha guardado en tu biblioteca.</value></data>
+  <data name="NameEmpty" xml:space="preserve"><value>Escribe un nombre para el clip.</value></data>
+  <data name="NameInvalid" xml:space="preserve"><value>El nombre no puede acabar en punto ni contener \ / : * ? " &lt; &gt; |</value></data>
+  <data name="NameReserved" xml:space="preserve"><value>Windows reserva ese nombre. Elige otro.</value></data>
+  <data name="NameTaken" xml:space="preserve"><value>Ya hay un sonido con ese nombre. Elige otro.</value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>No se ha podido guardar el clip. Comprueba que la carpeta de tu biblioteca esté disponible y tenga espacio.</value></data>
+  <data name="AlreadyOpen" xml:space="preserve"><value>Soundboard ya está abierto.</value></data>
+  <data name="GuideApp" xml:space="preserve"><value>Usar la aplicación</value></data>
+  <data name="GuideDiscord" xml:space="preserve"><value>Discord</value></data>
+  <data name="GuideGames" xml:space="preserve"><value>Juegos</value></data>
+  <data name="G_StartTitle" xml:space="preserve"><value>Antes de empezar</value></data>
+  <data name="G_Start1" xml:space="preserve"><value>Instala VB-CABLE desde vb-audio.com/Cable y reinicia el PC.</value></data>
+  <data name="G_Start2" xml:space="preserve"><value>En Ajustes, elige tu micrófono, CABLE Input como cable virtual y tus auriculares.</value></data>
+  <data name="G_Start3" xml:space="preserve"><value>Elige la carpeta donde quieres guardar tu biblioteca.</value></data>
+  <data name="G_Start4" xml:space="preserve"><value>En Discord o en tu juego, elige CABLE Output como micrófono. Deja esta aplicación abierta mientras hablas.</value></data>
+  <data name="G_PlayTitle" xml:space="preserve"><value>Reproducir</value></data>
+  <data name="G_Play" xml:space="preserve"><value>Haz clic en un sonido para reproducirlo y otra vez para pararlo. También puedes pararlo con Esc. Suena un solo sonido a la vez.</value></data>
+  <data name="G_FavTitle" xml:space="preserve"><value>Favoritos</value></data>
+  <data name="G_Fav" xml:space="preserve"><value>Pulsa la estrella de un sonido para tenerlo arriba, en Favoritos. Seguirá también en Biblioteca.</value></data>
+  <data name="G_AddTitle" xml:space="preserve"><value>Añadir y eliminar</value></data>
+  <data name="G_Add" xml:space="preserve"><value>Añadir sonidos copia los MP3 o WAV que elijas a tu biblioteca; los originales se quedan donde estaban. Para eliminar un sonido, abre su menú con el botón de los tres puntos o con clic derecho.</value></data>
+  <data name="G_TrimTitle" xml:space="preserve"><value>Recortar</value></data>
+  <data name="G_Trim" xml:space="preserve"><value>En el mismo menú, elige Recortar, marca el inicio y el fin y guarda el clip. El sonido original no cambia.</value></data>
+  <data name="G_VolumeTitle" xml:space="preserve"><value>Volúmenes</value></data>
+  <data name="G_Volume" xml:space="preserve"><value>«Los demás oyen» controla lo que envías. «Tú oyes» controla solo tus auriculares. Haz doble clic en un volumen para volver al 100 %.</value></data>
+  <data name="G_DSetTitle" xml:space="preserve"><value>Configurar Discord</value></data>
+  <data name="G_DSet" xml:space="preserve"><value>En Discord, abre Ajustes y entra en Voz y vídeo.</value></data>
+  <data name="G_DSet1" xml:space="preserve"><value>En Micrófono, elige CABLE Output (VB-Audio Virtual Cable).</value></data>
+  <data name="G_DSet2" xml:space="preserve"><value>En Altavoces, elige tus auriculares, nunca el cable.</value></data>
+  <data name="G_DSet3" xml:space="preserve"><value>En Perfil de entrada, elige Estudio.</value></data>
+  <data name="G_DTestTitle" xml:space="preserve"><value>Comprobar que funciona</value></data>
+  <data name="G_DTest" xml:space="preserve"><value>Entra en un canal de voz y reproduce un sonido sin hablar. El borde verde de tu avatar debe seguir encendido mientras suena.</value></data>
+  <data name="G_DCustomTitle" xml:space="preserve"><value>Si prefieres el perfil Personalizado</value></data>
+  <data name="G_DCustom1" xml:space="preserve"><value>Desactiva Ajustar automáticamente la sensibilidad de entrada y lleva el control al mínimo.</value></data>
+  <data name="G_DCustom2" xml:space="preserve"><value>Desactiva Actividad de voz avanzada, Cancelación de eco y Control automático de ganancia.</value></data>
+  <data name="G_DCustom3" xml:space="preserve"><value>En Supresión de ruido, elige Ninguno.</value></data>
+  <data name="G_FailTitle" xml:space="preserve"><value>Si algo falla</value></data>
+  <data name="G_Fail1Q" xml:space="preserve"><value>El sonido solo se oye cuando hablas, o llega a trozos</value></data>
+  <data name="G_Fail1A" xml:space="preserve"><value>Discord está filtrando lo que no parece voz. Elige el perfil Estudio.</value></data>
+  <data name="G_Fail2Q" xml:space="preserve"><value>No te oye nadie</value></data>
+  <data name="G_Fail2A" xml:space="preserve"><value>Comprueba que esta aplicación está abierta y que Discord usa CABLE Output como micrófono.</value></data>
+  <data name="G_Fail3Q" xml:space="preserve"><value>Se oye tu ruido de fondo</value></data>
+  <data name="G_Fail3A" xml:space="preserve"><value>Con Estudio, el micrófono está siempre abierto. Silencia tu voz aquí cuando no hables.</value></data>
+  <data name="G_GSetTitle" xml:space="preserve"><value>Configurar un juego</value></data>
+  <data name="G_GSet1" xml:space="preserve"><value>En las opciones de audio o de chat de voz del juego, elige CABLE Output como micrófono.</value></data>
+  <data name="G_GSet2" xml:space="preserve"><value>Si el juego no deja elegirlo, suele usar el predeterminado de Windows. En Windows, abre Configuración, Sistema, Sonido, y elige CABLE Output en Entrada.</value></data>
+  <data name="G_GSet3" xml:space="preserve"><value>Si el juego usa pulsar para hablar, mantén pulsada la tecla mientras suena el sonido.</value></data>
+  <data name="G_GNoteTitle" xml:space="preserve"><value>Ten en cuenta</value></data>
+  <data name="G_GNote" xml:space="preserve"><value>Algunos juegos filtran lo que no parece voz y no todos permiten desactivarlo. Si los sonidos se cortan en un juego pero no en Discord, es el juego quien los filtra.</value></data>
+</root>
