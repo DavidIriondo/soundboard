@@ -43,7 +43,7 @@ La fase 1 (consola, mezcla hacia VB-CABLE y control de la deriva de reloj) ya es
 
 ### Ajustes (solo ajustes)
 - [x] Elegir micrófono, auriculares, carpeta y protección contra cortes
-- [x] Cable virtual en **Ajustes avanzados** (plegado), con una explicación; se detecta solo, también si se reinstala
+- [x] Cable virtual en **Ajustes avanzados**, al final, con una explicación; se detecta solo, también si se reinstala
 - [x] Explicar bajo «Protección contra cortes» qué hace y cuándo cambiarla
 - [x] Recordar los ajustes y los volúmenes al cerrar
 - [x] Tema claro u oscuro, según Windows
@@ -83,17 +83,11 @@ La desconexión se ha probado con dispositivos simulados; falta hacerlo desenchu
 - [x] Extraer un tramo de un sonido, con los bordes suavizados, y guardarlo en WAV
 - [x] Limitar los picos también en los auriculares
 
-## Versiones futuras: imprescindible
-- [ ] **Instalador con carpeta por defecto.** Al instalarse, la aplicación crea una carpeta para la
-      configuración y la biblioteca. Previsto para la versión con el primer instalador.
-  - Preparación en el MVP 2: definir las rutas en un solo sitio del código, para que el instalador
-    solo tenga que cambiar el valor por defecto.
-  - La carpeta debe estar en la zona del usuario, no en `Archivos de programa`, donde escribir exige
-    permisos de administrador.
-  - Actualizar o desinstalar no debe borrar la biblioteca.
+## Siguiente versión
+El instalador, los atajos de teclado y el resto de la beta están en [mvp3.md](mvp3.md).
 
 ## Fuera de esta versión
-- Atajos de teclado globales
+- Atajos de teclado globales (previstos en el MVP 3)
 - Varios sonidos a la vez
 - Onda de audio, zoom y ajuste fino al recortar
 - Archivos de más de 10 minutos

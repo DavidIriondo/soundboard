@@ -29,14 +29,12 @@
             <TextBlock Margin="0,20,0,4" Text="{l:T Language}" />
             <ComboBox x:Name="LanguageBox" HorizontalAlignment="Stretch" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" AutomationProperties.Name="{l:T Language}" />
 
-            <Expander x:Name="AdvancedExpander" Margin="0,24,0,0" Header="{l:T Advanced}" HorizontalAlignment="Stretch">
-                <StackPanel>
-                    <TextBlock Margin="0,0,0,4" Text="{l:T VirtualCable}" />
-                    <ComboBox x:Name="CableBox" HorizontalAlignment="Stretch" ItemsSource="{Binding Cables}" SelectedItem="{Binding Cable}" DropDownOpened="OnOpened" AutomationProperties.Name="{l:T VirtualCable}" />
-                    <TextBlock Style="{DynamicResource Problem}" Text="{Binding CableProblem}" />
-                    <TextBlock Style="{DynamicResource Small}" Margin="0,8,0,0" Text="{l:T VirtualCableHelp}" />
-                </StackPanel>
-            </Expander>
+            <Rectangle Height="1" Margin="0,24,0,20" Fill="{DynamicResource LineBrush}" />
+            <TextBlock Style="{DynamicResource Heading}" Text="{l:T Advanced}" />
+            <TextBlock Margin="0,12,0,4" Text="{l:T VirtualCable}" />
+            <ComboBox x:Name="CableBox" HorizontalAlignment="Stretch" ItemsSource="{Binding Cables}" SelectedItem="{Binding Cable}" DropDownOpened="OnOpened" AutomationProperties.Name="{l:T VirtualCable}" />
+            <TextBlock Style="{DynamicResource Problem}" Text="{Binding CableProblem}" />
+            <TextBlock Style="{DynamicResource Small}" Margin="0,8,0,0" Text="{l:T VirtualCableHelp}" />
         </StackPanel>
         </ScrollViewer>
     </DockPanel>

@@ -13,13 +13,6 @@ internal partial class SettingsWindow : Window
         // En pantallas bajas se desplaza el contenido en vez de salirse.
         MaxHeight = SystemParameters.WorkArea.Height;
         DataContext = _model = new SettingsViewModel(main);
-        // Con un problema en el cable, lo que hay que cambiar tiene que estar a la vista.
-        AdvancedExpander.IsExpanded = _model.CableProblem != null;
-        // Al desplegar, crece hacia arriba y hacia abajo para no salirse de la pantalla.
-        SizeChanged += (_, e) =>
-        {
-            if (e.PreviousSize.Height > 0) Top -= (e.NewSize.Height - e.PreviousSize.Height) / 2;
-        };
         Closed += (_, _) => _model.Dispose();
     }
 
