@@ -14,13 +14,20 @@ internal sealed class ConsoleUi(SoundboardEngine engine, Func<string?> failure)
         if (path == "") return;
         try
         {
-            var clip = ClipLoader.Load(path);
+            var clip = SoundFile.Load(path);
             _clip = clip;
             Console.WriteLine($"Cargado: {clip.Name} ({clip.Duration:mm\\:ss\\.f})");
         }
-        catch (Exception e)
+        catch (SoundFileException e)
         {
-            Console.WriteLine($"No se ha podido cargar: {e.Message}");
+            Console.WriteLine("No se ha podido cargar: " + e.Error switch
+            {
+                SoundFileError.NotFound => $"no existe el archivo {path}",
+                SoundFileError.UnsupportedFormat => "solo se admiten archivos MP3 y WAV.",
+                SoundFileError.TooLong => $"dura más de {SoundFile.MaxDuration.TotalMinutes:0} minutos.",
+                SoundFileError.Empty => "el archivo no contiene audio.",
+                _ => "Windows no puede leer el archivo."
+            });
         }
     }
 
