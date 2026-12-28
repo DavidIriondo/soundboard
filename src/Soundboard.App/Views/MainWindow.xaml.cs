@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using Microsoft.Win32;
 using Soundboard.App.Localization;
+using Soundboard.App.Services;
 using Soundboard.App.ViewModels;
 using Soundboard.Core;
 
@@ -58,6 +59,13 @@ internal partial class MainWindow : Window, IDialogs
 
     public string? Trim(SoundItem item, AudioClip clip) =>
         Open(new TrimWindow(new TrimViewModel(_model.Engine, _model.Library!, clip, item.Name, _model.HasHeadphones))).SavedPath;
+
+    public bool PickShortcut(ShortcutViewModel model, out Shortcut? shortcut)
+    {
+        var window = Open(new ShortcutWindow(model));
+        shortcut = window.Result;
+        return window.DialogResult == true;
+    }
 
     public void ShowSettings() => Open(new SettingsWindow(_model));
 

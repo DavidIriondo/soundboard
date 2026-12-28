@@ -5,6 +5,7 @@ using System.Windows.Input;
 using System.Windows.Threading;
 using Soundboard.App.Localization;
 using Soundboard.App.Services;
+using Soundboard.App.Themes;
 using Soundboard.Core;
 using Soundboard.Windows;
 
@@ -25,6 +26,8 @@ internal sealed class MainViewModel : Observable, IDisposable
 
     private readonly SettingsStore _store;
     private readonly AudioSession _session;
+    private readonly IHotkeys _hotkeys;
+    private IReadOnlyList<Shortcut> _blockedShortcuts = [];
     private readonly ClipCache _cache = new();
     private readonly Dispatcher _dispatcher = Dispatcher.CurrentDispatcher;
     private readonly DispatcherTimer _tick, _save, _rescan, _status, _folderCheck;
@@ -42,10 +45,12 @@ internal sealed class MainViewModel : Observable, IDisposable
     private double _level;
     private string? _message;
 
-    public MainViewModel(AppPaths paths, AppSettings settings, SettingsStore store)
+    public MainViewModel(AppPaths paths, AppSettings settings, SettingsStore store, IHotkeys hotkeys)
     {
         Settings = settings;
         _store = store;
+        _hotkeys = hotkeys;
+        hotkeys.Pressed += OnShortcut;
         settings.LibraryFolder ??= paths.DefaultLibraryFolder;
         _session = new AudioSession(settings);
         ApplyVolumes();
@@ -104,6 +109,7 @@ internal sealed class MainViewModel : Observable, IDisposable
     {
         L.PropertyChanged -= OnLanguageChanged;
         foreach (var timer in new[] { _tick, _save, _rescan, _status, _folderCheck }) timer.Stop();
+        _hotkeys.Dispose();
         _watcher?.Dispose();
         _session.Dispose();
         Save();
@@ -213,10 +219,11 @@ internal sealed class MainViewModel : Observable, IDisposable
 
         var known = _all.ToDictionary(i => i.Path, StringComparer.OrdinalIgnoreCase);
         _all.Clear();
-        _all.AddRange(paths.Select(p => known.GetValueOrDefault(p) ?? new SoundItem(p, Settings.Favorites.Contains(p), this)));
+        _all.AddRange(paths.Select(p => known.GetValueOrDefault(p) ?? new SoundItem(p, Settings.Favorites.Contains(p), Settings.Shortcuts.GetValueOrDefault(p), this)));
         _all.Sort((a, b) => string.Compare(a.Name, b.Name, L.Culture, System.Globalization.CompareOptions.IgnoreCase));
         if (_current != null && !_all.Contains(_current)) Stop();
         ShowSounds();
+        ActivateShortcuts();
 
         foreach (var item in _all.Where(i => i.Duration == null).ToList())
         {
@@ -269,6 +276,39 @@ internal sealed class MainViewModel : Observable, IDisposable
         ShowSounds();
     }
 
+    // ---- Atajos de teclado ----
+
+    public void EditShortcut(SoundItem item)
+    {
+        if (_dialogs == null) return;
+        // Mientras se elige no puede haber ninguno activo: al pulsarlo sonaría en vez de llegar a la ventana.
+        _hotkeys.Use([]);
+        var model = new ShortcutViewModel(item.Name, item.Shortcut,
+            s => _all.FirstOrDefault(i => i != item && i.Shortcut == s)?.Name, _hotkeys.IsFree);
+        if (_dialogs.PickShortcut(model, out var shortcut))
+        {
+            // Puede tenerlo aún un sonido que ya no está en la carpeta.
+            foreach (string path in Settings.Shortcuts.Where(p => p.Value == shortcut).Select(p => p.Key).ToList())
+                Settings.Shortcuts.Remove(path);
+            item.Shortcut = shortcut;
+            if (shortcut == null) Settings.Shortcuts.Remove(item.Path);
+            else Settings.Shortcuts[item.Path] = shortcut;
+            _save.Start();
+        }
+        ActivateShortcuts();
+    }
+
+    private void ActivateShortcuts()
+    {
+        _blockedShortcuts = _hotkeys.Use(_all.Select(i => i.Shortcut).OfType<Shortcut>().Distinct());
+        UpdateNotices();
+    }
+
+    private void OnShortcut(Shortcut shortcut)
+    {
+        if (_all.FirstOrDefault(i => i.Shortcut == shortcut) is { } item) Toggle(item);
+    }
+
     // ---- Añadir, eliminar y recortar ----
 
     private async Task AddAsync()
@@ -317,9 +357,11 @@ internal sealed class MainViewModel : Observable, IDisposable
             bool recycled = library.HasRecycleBin;
             await Task.Run(() => library.Delete(item.Path));
             Settings.Favorites.Remove(item.Path);
+            Settings.Shortcuts.Remove(item.Path);
             _save.Start();
             _all.Remove(item);
             ShowSounds();
+            ActivateShortcuts();
             if (Sounds.Count > 0) _dialogs.Reveal(Sounds[Math.Clamp(index, 0, Sounds.Count - 1)]);
             Announce(L.Format(recycled ? "Deleted" : "DeletedForever", item.Name));
         }
@@ -335,7 +377,11 @@ internal sealed class MainViewModel : Observable, IDisposable
         try
         {
             var clip = await Task.Run(() => _cache.Load(item.Path));
-            if (_dialogs?.Trim(item, clip) is not { } saved) return;
+            // Un atajo cortaría la escucha privada para enviar otro sonido a los demás.
+            _hotkeys.Use([]);
+            string? result = _dialogs?.Trim(item, clip);
+            ActivateShortcuts();
+            if (result is not { } saved) return;
             Search = "";
             await RevealAsync(saved);
             Announce(L.Format("ClipSaved", Path.GetFileNameWithoutExtension(saved)));
@@ -548,7 +594,7 @@ internal sealed class MainViewModel : Observable, IDisposable
         };
     }
 
-    private void UpdateDevices()
+    private void UpdateNotices()
     {
         Notices.Clear();
         foreach (var role in new[] { DeviceRole.Cable, DeviceRole.Mic, DeviceRole.Headphones })
@@ -559,6 +605,13 @@ internal sealed class MainViewModel : Observable, IDisposable
                     Process.Start(new ProcessStartInfo(CableDownloadPage) { UseShellExecute = true })?.Dispose()))
                 : new Notice(text, L["ChooseAnother"], SettingsCommand));
         }
+        foreach (var item in _all.Where(i => i.Shortcut != null && _blockedShortcuts.Contains(i.Shortcut)))
+            Notices.Add(new Notice(L.Format("ShortcutBlocked", item.ShortcutText, item.Name), L["ChooseAnother"], item.ShortcutCommand));
+    }
+
+    private void UpdateDevices()
+    {
+        UpdateNotices();
         Notify(nameof(CableText));
         Notify(nameof(HeadphonesText));
         Notify(nameof(HasHeadphones));
@@ -579,6 +632,13 @@ internal sealed class MainViewModel : Observable, IDisposable
         Message = text;
         _status.Stop();
         _status.Start();
+    }
+
+    public void SetTheme(AppTheme theme)
+    {
+        Settings.Theme = theme;
+        ThemeManager.Set(System.Windows.Application.Current, theme);
+        _save.Start();
     }
 
     public void SetLanguage(AppLanguage language)

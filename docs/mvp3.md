@@ -5,15 +5,18 @@ Lista viva de lo que entra en la primera versión que podrán instalar otras per
 ## Confirmado
 
 ### Atajos de teclado
-- [ ] Reproducir un sonido con un atajo, sin salir del juego
-- [ ] Asignar, cambiar y quitar el atajo desde el menú de cada sonido
-- [ ] Avisar si el atajo ya está en uso, en la app o en otro programa
+- [x] Reproducir y parar un sonido con un atajo, sin salir del juego
+- [x] Asignar, cambiar y quitar el atajo desde el menú de cada sonido
+- [x] Cinco propuestos, de `Alt+1` a `Alt+5`, o cualquier otra combinación
+- [x] Avisar si el atajo ya está en uso, en la app o en otro programa
+- [x] No aceptar los que impidan escribir o usar Windows. Por eso no se proponen los de `Ctrl+Alt`,
+      que en el teclado español equivale a `AltGr`: `Ctrl+Alt+2` dejaría sin escribir `@`
 - [ ] Probarlo con juegos en ventana y a pantalla completa
 
 ### Tema
-- [ ] Elegirlo en Ajustes: igual que Windows, claro u oscuro
+- [x] Elegirlo en Ajustes: igual que Windows, claro u oscuro
 
-### Instalador
+### Instalador (lo último)
 - [ ] Instalar sin permisos de administrador y sin tener que instalar .NET aparte
 - [ ] **Crear una carpeta por defecto** para la configuración y la biblioteca, en la zona del usuario
       (no en `Archivos de programa`). Las rutas ya están en un solo sitio: `AppPaths`
@@ -27,7 +30,7 @@ Lista viva de lo que entra en la primera versión que podrán instalar otras per
 ### Documentación
 - [ ] README para quien instala: qué hace, requisitos, instalación, VB-CABLE y capturas
 - [ ] Documentación para desarrollar: compilar, probar y publicar una versión
-- [ ] Guía de uso actualizada con los atajos
+- [x] Guía de uso actualizada con los atajos y la supresión de ruido de los juegos
 
 ## Propuesto, sin decidir
 - [ ] Atajos para parar el sonido y silenciar tu voz

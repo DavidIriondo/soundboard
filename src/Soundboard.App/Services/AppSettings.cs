@@ -9,6 +9,8 @@ internal sealed record SavedDevice(string Id, string Name);
 
 internal enum AppLanguage { System, Spanish, English }
 
+internal enum AppTheme { System, Light, Dark }
+
 internal sealed class AppSettings
 {
     public const int NormalBufferMs = 40, HighBufferMs = 80;
@@ -23,9 +25,13 @@ internal sealed class AppSettings
     public bool MicMuted { get; set; }
     public bool HighProtection { get; set; }
     public AppLanguage Language { get; set; }
+    public AppTheme Theme { get; set; }
 
     /// <summary>Rutas completas de los sonidos favoritos.</summary>
     public HashSet<string> Favorites { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Atajo de teclado de cada sonido, por su ruta completa.</summary>
+    public Dictionary<string, Shortcut> Shortcuts { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     [JsonIgnore]
     public TimeSpan Buffer => TimeSpan.FromMilliseconds(HighProtection ? HighBufferMs : NormalBufferMs);
@@ -46,8 +52,9 @@ internal sealed class SettingsStore(AppPaths paths)
         {
             if (!File.Exists(paths.SettingsFile)) return new AppSettings();
             var settings = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(paths.SettingsFile), Options) ?? new AppSettings();
-            // El lector de JSON crea el conjunto sin el comparador que ignora mayúsculas.
+            // El lector de JSON crea las colecciones sin el comparador que ignora mayúsculas.
             settings.Favorites = new HashSet<string>(settings.Favorites ?? [], StringComparer.OrdinalIgnoreCase);
+            settings.Shortcuts = new Dictionary<string, Shortcut>(settings.Shortcuts ?? [], StringComparer.OrdinalIgnoreCase);
             settings.MicVolume = Math.Clamp(settings.MicVolume, 0, 200);
             settings.CableVolume = Math.Clamp(settings.CableVolume, 0, 200);
             settings.HeadphonesVolume = Math.Clamp(settings.HeadphonesVolume, 0, 200);

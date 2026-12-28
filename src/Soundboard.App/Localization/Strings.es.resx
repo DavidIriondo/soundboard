@@ -159,7 +159,29 @@
   <data name="G_GSetTitle" xml:space="preserve"><value>Configurar un juego</value></data>
   <data name="G_GSet1" xml:space="preserve"><value>En las opciones de audio o de chat de voz del juego, elige CABLE Output como micrófono.</value></data>
   <data name="G_GSet2" xml:space="preserve"><value>Si el juego no deja elegirlo, suele usar el predeterminado de Windows. En Windows, abre Configuración, Sistema, Sonido, y elige CABLE Output en Entrada.</value></data>
-  <data name="G_GSet3" xml:space="preserve"><value>Si el juego usa pulsar para hablar, mantén pulsada la tecla mientras suena el sonido.</value></data>
+  <data name="G_GSet3" xml:space="preserve"><value>Si el juego o la aplicación de voz tiene supresión de ruido, desactívala.</value></data>
   <data name="G_GNoteTitle" xml:space="preserve"><value>Ten en cuenta</value></data>
   <data name="G_GNote" xml:space="preserve"><value>Algunos juegos filtran lo que no parece voz y no todos permiten desactivarlo. Si los sonidos se cortan en un juego pero no en Discord, es el juego quien los filtra.</value></data>
+  <data name="Save" xml:space="preserve"><value>Guardar</value></data>
+  <data name="Theme" xml:space="preserve"><value>Tema</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Claro</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Oscuro</value></data>
+  <data name="Shortcut" xml:space="preserve"><value>Atajo de teclado</value></data>
+  <data name="ShortcutAssign" xml:space="preserve"><value>Asignar atajo</value></data>
+  <data name="ShortcutChange" xml:space="preserve"><value>Cambiar atajo</value></data>
+  <data name="ShortcutRemove" xml:space="preserve"><value>Quitar atajo</value></data>
+  <data name="ShortcutHelp" xml:space="preserve"><value>Reproduce y para el sonido aunque estés dentro de un juego. Mientras la app esté abierta, esa combinación no llegará a otros programas.</value></data>
+  <data name="ShortcutSuggested" xml:space="preserve"><value>Propuestos</value></data>
+  <data name="ShortcutOwn" xml:space="preserve"><value>O pulsa aquí tu propia combinación</value></data>
+  <data name="ShortcutNeedsModifier" xml:space="preserve"><value>Añade Ctrl o Alt. Solas solo valen de F1 a F11 y el teclado numérico.</value></data>
+  <data name="ShortcutTyping" xml:space="preserve"><value>Con {0} se escribe un carácter en tu teclado y dejarías de poder escribirlo. Elige otra.</value></data>
+  <data name="ShortcutReserved" xml:space="preserve"><value>{0} la usan Windows o casi todos los programas. Elige otra.</value></data>
+  <data name="ShortcutTakenBySound" xml:space="preserve"><value>{0} ya la usa «{1}».</value></data>
+  <data name="ShortcutTakenByProgram" xml:space="preserve"><value>{0} ya la usa otro programa. Elige otra.</value></data>
+  <data name="ShortcutBlocked" xml:space="preserve"><value>{0} no reproduce «{1}» porque la está usando otro programa.</value></data>
+  <data name="KeyShift" xml:space="preserve"><value>Mayús</value></data>
+  <data name="KeyNumpad" xml:space="preserve"><value>Num {0}</value></data>
+  <data name="G_ShortcutTitle" xml:space="preserve"><value>Atajos de teclado</value></data>
+  <data name="G_Shortcut" xml:space="preserve"><value>En el mismo menú, elige Asignar atajo. Escoge uno de los propuestos o pulsa el tuyo. Púlsalo para reproducir el sonido y otra vez para pararlo, también dentro de un juego.</value></data>
+  <data name="G_GSet4" xml:space="preserve"><value>Si el juego usa pulsar para hablar, mantén pulsada la tecla mientras suena el sonido.</value></data>
 </root>

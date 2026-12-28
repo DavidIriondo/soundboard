@@ -16,6 +16,11 @@ internal sealed record LanguageChoice(AppLanguage Language, string Label)
     public override string ToString() => Label;
 }
 
+internal sealed record ThemeChoice(AppTheme Theme, string Label)
+{
+    public override string ToString() => Label;
+}
+
 /// <summary>Los cambios se aplican y se guardan al momento.</summary>
 internal sealed class SettingsViewModel : Observable, IDisposable
 {
@@ -93,6 +98,18 @@ internal sealed class SettingsViewModel : Observable, IDisposable
         set
         {
             if (value != null && value.Language != Settings.Language) _main.SetLanguage(value.Language);
+        }
+    }
+
+    public IReadOnlyList<ThemeChoice> Themes =>
+        [new(AppTheme.System, L["LanguageSystem"]), new(AppTheme.Light, L["ThemeLight"]), new(AppTheme.Dark, L["ThemeDark"])];
+
+    public ThemeChoice? Theme
+    {
+        get => Themes.First(t => t.Theme == Settings.Theme);
+        set
+        {
+            if (value != null && value.Theme != Settings.Theme) _main.SetTheme(value.Theme);
         }
     }
 

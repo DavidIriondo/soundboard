@@ -159,7 +159,29 @@
   <data name="G_GSetTitle" xml:space="preserve"><value>Set up a game</value></data>
   <data name="G_GSet1" xml:space="preserve"><value>In the game’s audio or voice chat options, choose CABLE Output as the microphone.</value></data>
   <data name="G_GSet2" xml:space="preserve"><value>If the game doesn’t let you choose, it usually uses the Windows default. In Windows, open Settings, System, Sound, and choose CABLE Output under Input.</value></data>
-  <data name="G_GSet3" xml:space="preserve"><value>If the game has push-to-talk, hold the key down while the sound plays.</value></data>
+  <data name="G_GSet3" xml:space="preserve"><value>If the game or chat app has noise suppression, turn it off.</value></data>
   <data name="G_GNoteTitle" xml:space="preserve"><value>Keep in mind</value></data>
   <data name="G_GNote" xml:space="preserve"><value>Some games filter out what doesn’t sound like a voice, and not all of them let you turn that off. If sounds break up in a game but not in Discord, the game is filtering them.</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Shortcut" xml:space="preserve"><value>Keyboard shortcut</value></data>
+  <data name="ShortcutAssign" xml:space="preserve"><value>Assign a shortcut</value></data>
+  <data name="ShortcutChange" xml:space="preserve"><value>Change shortcut</value></data>
+  <data name="ShortcutRemove" xml:space="preserve"><value>Remove shortcut</value></data>
+  <data name="ShortcutHelp" xml:space="preserve"><value>Plays and stops the sound even while you’re in a game. Other programs won’t receive that combination while this app is open.</value></data>
+  <data name="ShortcutSuggested" xml:space="preserve"><value>Suggested</value></data>
+  <data name="ShortcutOwn" xml:space="preserve"><value>Or press your own combination here</value></data>
+  <data name="ShortcutNeedsModifier" xml:space="preserve"><value>Add Ctrl or Alt. Only F1–F11 and the numeric keypad can be used on their own.</value></data>
+  <data name="ShortcutTyping" xml:space="preserve"><value>{0} types a character on your keyboard, so you couldn’t type it any more. Choose another.</value></data>
+  <data name="ShortcutReserved" xml:space="preserve"><value>{0} is used by Windows or by most programs. Choose another.</value></data>
+  <data name="ShortcutTakenBySound" xml:space="preserve"><value>{0} is already used by “{1}”.</value></data>
+  <data name="ShortcutTakenByProgram" xml:space="preserve"><value>{0} is already used by another program. Choose another.</value></data>
+  <data name="ShortcutBlocked" xml:space="preserve"><value>{0} doesn’t play “{1}” because another program is using it.</value></data>
+  <data name="KeyShift" xml:space="preserve"><value>Shift</value></data>
+  <data name="KeyNumpad" xml:space="preserve"><value>Num {0}</value></data>
+  <data name="G_ShortcutTitle" xml:space="preserve"><value>Keyboard shortcuts</value></data>
+  <data name="G_Shortcut" xml:space="preserve"><value>In the same menu, choose Assign a shortcut. Pick one of the suggested ones or press your own. Press it to play the sound and again to stop it, even while you’re in a game.</value></data>
+  <data name="G_GSet4" xml:space="preserve"><value>If the game uses push-to-talk, hold the key while the sound plays.</value></data>
 </root>

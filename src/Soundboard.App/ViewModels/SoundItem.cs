@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows.Input;
 using Soundboard.App.Localization;
+using Soundboard.App.Services;
 
 namespace Soundboard.App.ViewModels;
 
@@ -12,15 +13,18 @@ internal sealed class SoundItem : Observable
     private static Localizer L => Localizer.Instance;
     private TimeSpan? _duration;
     private bool _isFavorite;
+    private Shortcut? _shortcut;
     private SoundState _state;
 
-    public SoundItem(string path, bool isFavorite, MainViewModel owner)
+    public SoundItem(string path, bool isFavorite, Shortcut? shortcut, MainViewModel owner)
     {
         Path = path;
         Name = System.IO.Path.GetFileNameWithoutExtension(path);
         _isFavorite = isFavorite;
+        _shortcut = shortcut;
         ToggleCommand = new Command(() => owner.Toggle(this));
         FavoriteCommand = new Command(() => owner.ToggleFavorite(this));
+        ShortcutCommand = new Command(() => owner.EditShortcut(this));
         TrimCommand = new Command(() => owner.Trim(this));
         DeleteCommand = new Command(() => owner.Delete(this));
     }
@@ -29,6 +33,7 @@ internal sealed class SoundItem : Observable
     public string Name { get; }
     public ICommand ToggleCommand { get; }
     public ICommand FavoriteCommand { get; }
+    public ICommand ShortcutCommand { get; }
     public ICommand TrimCommand { get; }
     public ICommand DeleteCommand { get; }
 
@@ -51,6 +56,15 @@ internal sealed class SoundItem : Observable
         }
     }
 
+    public Shortcut? Shortcut
+    {
+        get => _shortcut;
+        set
+        {
+            if (Set(ref _shortcut, value)) Notify(null);
+        }
+    }
+
     public SoundState State
     {
         get => _state;
@@ -66,8 +80,13 @@ internal sealed class SoundItem : Observable
     {
         SoundState.Loading => L["Loading"],
         SoundState.Playing => L["Playing"],
-        _ => Duration is { } d ? TimeText.Short(d) : ""
+        _ => string.Join("   ", new[] { ShortcutText, DurationText }.Where(t => t != ""))
     };
+
+    public string ShortcutText => Shortcut?.ToText(L) ?? "";
+    public string ShortcutLabel => L[Shortcut == null ? "ShortcutAssign" : "ShortcutChange"];
+    public string Tip => Shortcut == null ? Name : $"{Name} ({ShortcutText})";
+    private string DurationText => Duration is { } d ? TimeText.Short(d) : "";
 
     public string ToggleLabel => L.Format(IsActive ? "StopSound" : "PlaySound", Name);
     public string FavoriteLabel => L[IsFavorite ? "RemoveFavorite" : "AddFavorite"];

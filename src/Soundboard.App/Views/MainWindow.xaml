@@ -16,6 +16,9 @@
             <MenuItem Header="{Binding FavoriteLabel}" Command="{Binding FavoriteCommand}">
                 <MenuItem.Icon><TextBlock Style="{DynamicResource Icon}" Text="&#xE734;" /></MenuItem.Icon>
             </MenuItem>
+            <MenuItem Header="{Binding ShortcutLabel}" InputGestureText="{Binding ShortcutText}" Command="{Binding ShortcutCommand}">
+                <MenuItem.Icon><TextBlock Style="{DynamicResource Icon}" Text="&#xE765;" /></MenuItem.Icon>
+            </MenuItem>
             <MenuItem Header="{l:T Trim}" Command="{Binding TrimCommand}">
                 <MenuItem.Icon><TextBlock Style="{DynamicResource Icon}" Text="&#xE8C6;" /></MenuItem.Icon>
             </MenuItem>
@@ -54,7 +57,7 @@
 
         <DataTemplate x:Key="SoundTile" DataType="{x:Type vm:SoundItem}">
             <Grid x:Name="Cell" ContextMenu="{StaticResource SoundMenu}">
-                <Button x:Name="Play" Style="{StaticResource SoundButton}" Command="{Binding ToggleCommand}" ToolTip="{Binding Name}"
+                <Button x:Name="Play" Style="{StaticResource SoundButton}" Command="{Binding ToggleCommand}" ToolTip="{Binding Tip}"
                         AutomationProperties.Name="{Binding ToggleLabel}">
                     <DockPanel LastChildFill="False">
                         <TextBlock DockPanel.Dock="Top" Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap"
@@ -62,7 +65,8 @@
                         <DockPanel DockPanel.Dock="Bottom">
                             <TextBlock x:Name="Glyph" DockPanel.Dock="Right" Style="{DynamicResource Icon}" FontSize="14" Text="&#xE768;"
                                        Foreground="{DynamicResource MutedBrush}" />
-                            <TextBlock x:Name="Detail" Style="{DynamicResource Small}" Text="{Binding Detail}" />
+                            <!-- El margen deja sitio a la estrella y al menú. -->
+                            <TextBlock x:Name="Detail" Style="{DynamicResource Small}" Margin="0,0,66,0" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text="{Binding Detail}" />
                         </DockPanel>
                     </DockPanel>
                 </Button>

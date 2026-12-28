@@ -26,6 +26,9 @@
             <RadioButton x:Name="HighButton" GroupName="Protection" IsChecked="{Binding IsHighProtection}" Content="{Binding HighLabel}" />
             <TextBlock Style="{DynamicResource Small}" Margin="0,4,0,0" Text="{l:T ProtectionHelp}" />
 
+            <TextBlock Margin="0,20,0,4" Text="{l:T Theme}" />
+            <ComboBox x:Name="ThemeBox" HorizontalAlignment="Stretch" ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}" AutomationProperties.Name="{l:T Theme}" />
+
             <TextBlock Margin="0,20,0,4" Text="{l:T Language}" />
             <ComboBox x:Name="LanguageBox" HorizontalAlignment="Stretch" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" AutomationProperties.Name="{l:T Language}" />
 

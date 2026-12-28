@@ -26,7 +26,7 @@ public partial class App : Application
         var settings = store.Load();
         Localizer.Instance.SetLanguage(settings.Language);
 
-        ThemeManager.Start(this);
+        ThemeManager.Start(this, settings.Theme);
         // Después del tema, porque los estilos propios parten de los de Fluent.
         Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/Soundboard;component/Themes/Controls.xaml", UriKind.Relative) });
 
@@ -41,7 +41,7 @@ public partial class App : Application
             return;
         }
 
-        _model = new MainViewModel(paths, settings, store);
+        _model = new MainViewModel(paths, settings, store, new WindowsHotkeys());
         MainWindow = new MainWindow(_model);
         MainWindow.Show();
     }

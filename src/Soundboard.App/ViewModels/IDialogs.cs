@@ -1,3 +1,4 @@
+using Soundboard.App.Services;
 using Soundboard.Core;
 
 namespace Soundboard.App.ViewModels;
@@ -11,6 +12,9 @@ internal interface IDialogs
 
     /// <summary>Devuelve la ruta del recorte guardado, o null si se ha cancelado.</summary>
     string? Trim(SoundItem item, AudioClip clip);
+
+    /// <summary>Devuelve false si se ha cancelado. Un atajo null quita el que había.</summary>
+    bool PickShortcut(ShortcutViewModel model, out Shortcut? shortcut);
 
     void ShowSettings();
     void ShowGuide();
