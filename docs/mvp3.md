@@ -11,7 +11,8 @@ Lista viva de lo que entra en la primera versión que podrán instalar otras per
 - [x] Avisar si el atajo ya está en uso, en la app o en otro programa
 - [x] No aceptar los que impidan escribir o usar Windows. Por eso no se proponen los de `Ctrl+Alt`,
       que en el teclado español equivale a `AltGr`: `Ctrl+Alt+2` dejaría sin escribir `@`
-- [ ] Probarlo con juegos en ventana y a pantalla completa
+- [x] `Alt+0` para el sonido que esté sonando
+- [x] Probarlo dentro de un juego
 
 ### Tema
 - [x] Elegirlo en Ajustes: igual que Windows, claro u oscuro
@@ -23,6 +24,17 @@ Lista viva de lo que entra en la primera versión que podrán instalar otras per
 - [ ] Actualizar o desinstalar no borra la biblioteca
 - [ ] Decidir la herramienta
 
+Propuesta, sin decidir:
+- **Herramienta:** Velopack. Instala en la zona del usuario, sin administrador, y actualiza desde GitHub Releases.
+- **Tamaño medido** con .NET incluido: unos 60 MB de descarga y 143 MB instalada.
+- **Programa:** `%LOCALAPPDATA%`, en una carpeta que se borra al desinstalar. Nada del usuario puede ir ahí.
+- **Configuración:** `%APPDATA%\Soundboard`, como ahora. **Biblioteca:** `Música\Soundboard`.
+- **VB-CABLE:** no incluirlo al principio. Su licencia permite distribuirlo si se cita su origen y se mantiene
+  como donationware, pero es un driver: pide administrador y reiniciar. La app ya lo detecta y enlaza la descarga.
+- **Firma:** la de Microsoft para particulares solo está en EE. UU. y Canadá. SignPath Foundation firma gratis
+  proyectos de código abierto, con licencia aprobada por la OSI. Sin firma, Windows muestra un aviso al instalar.
+- **Icono:** un `.ico` con varios tamaños, a partir del logo en SVG o PNG de 1024 × 1024.
+
 ### Distribución
 - [ ] Publicar el instalador en GitHub Releases
 - [ ] Decidir cómo se distribuye y cómo se avisa de versiones nuevas
@@ -33,7 +45,7 @@ Lista viva de lo que entra en la primera versión que podrán instalar otras per
 - [x] Guía de uso actualizada con los atajos y la supresión de ruido de los juegos
 
 ## Propuesto, sin decidir
-- [ ] Atajos para parar el sonido y silenciar tu voz
+- [ ] Atajo para silenciar tu voz
 - [ ] Registro de errores en un archivo, y un mensaje claro si la app se cierra por un fallo
 - [ ] Icono propio
 - [ ] Número de versión visible, y notas de cada versión

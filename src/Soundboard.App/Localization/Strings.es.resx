@@ -32,7 +32,7 @@
   <data name="Delete" xml:space="preserve"><value>Eliminar</value></data>
   <data name="NothingPlaying" xml:space="preserve"><value>Nada en reproducción</value></data>
   <data name="Stop" xml:space="preserve"><value>Parar</value></data>
-  <data name="StopTip" xml:space="preserve"><value>Parar (Esc)</value></data>
+  <data name="StopTip" xml:space="preserve"><value>Parar (Esc, o Alt+0 desde cualquier programa)</value></data>
   <data name="Progress" xml:space="preserve"><value>Progreso de la reproducción</value></data>
   <data name="OthersHear" xml:space="preserve"><value>Los demás oyen</value></data>
   <data name="YouHear" xml:space="preserve"><value>Tú oyes</value></data>
@@ -182,6 +182,8 @@
   <data name="KeyShift" xml:space="preserve"><value>Mayús</value></data>
   <data name="KeyNumpad" xml:space="preserve"><value>Num {0}</value></data>
   <data name="G_ShortcutTitle" xml:space="preserve"><value>Atajos de teclado</value></data>
-  <data name="G_Shortcut" xml:space="preserve"><value>En el mismo menú, elige Asignar atajo. Escoge uno de los propuestos o pulsa el tuyo. Púlsalo para reproducir el sonido y otra vez para pararlo, también dentro de un juego.</value></data>
+  <data name="G_Shortcut" xml:space="preserve"><value>En el mismo menú, elige Asignar atajo. Escoge uno de los propuestos o pulsa el tuyo. Púlsalo para reproducir el sonido y otra vez para pararlo, también dentro de un juego. Alt+0 para cualquier sonido.</value></data>
   <data name="G_GSet4" xml:space="preserve"><value>Si el juego usa pulsar para hablar, mantén pulsada la tecla mientras suena el sonido.</value></data>
+  <data name="StopShortcutBlocked" xml:space="preserve"><value>{0} no puede parar el sonido porque la está usando otro programa.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Reintentar</value></data>
 </root>

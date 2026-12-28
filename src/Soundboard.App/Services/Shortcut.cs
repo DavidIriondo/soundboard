@@ -18,6 +18,9 @@ internal sealed record Shortcut(ModifierKeys Modifiers, Key Key)
     public static IReadOnlyList<Shortcut> Suggested { get; } =
         [.. new[] { Key.D1, Key.D2, Key.D3, Key.D4, Key.D5 }.Select(k => new Shortcut(ModifierKeys.Alt, k))];
 
+    /// <summary>Para el sonido, sea cual sea. Es fijo y ningún sonido lo puede usar.</summary>
+    public static Shortcut Stop { get; } = new(ModifierKeys.Alt, Key.D0);
+
     // Un atajo global deja de llegar a los demás programas: quitarles estos sería un estropicio.
     private static readonly HashSet<Shortcut> Protected =
     [

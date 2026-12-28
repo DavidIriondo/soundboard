@@ -32,7 +32,7 @@
   <data name="Delete" xml:space="preserve"><value>Delete</value></data>
   <data name="NothingPlaying" xml:space="preserve"><value>Nothing playing</value></data>
   <data name="Stop" xml:space="preserve"><value>Stop</value></data>
-  <data name="StopTip" xml:space="preserve"><value>Stop (Esc)</value></data>
+  <data name="StopTip" xml:space="preserve"><value>Stop (Esc, or Alt+0 from any program)</value></data>
   <data name="Progress" xml:space="preserve"><value>Playback progress</value></data>
   <data name="OthersHear" xml:space="preserve"><value>Others hear</value></data>
   <data name="YouHear" xml:space="preserve"><value>You hear</value></data>
@@ -182,6 +182,8 @@
   <data name="KeyShift" xml:space="preserve"><value>Shift</value></data>
   <data name="KeyNumpad" xml:space="preserve"><value>Num {0}</value></data>
   <data name="G_ShortcutTitle" xml:space="preserve"><value>Keyboard shortcuts</value></data>
-  <data name="G_Shortcut" xml:space="preserve"><value>In the same menu, choose Assign a shortcut. Pick one of the suggested ones or press your own. Press it to play the sound and again to stop it, even while you’re in a game.</value></data>
+  <data name="G_Shortcut" xml:space="preserve"><value>In the same menu, choose Assign a shortcut. Pick one of the suggested ones or press your own. Press it to play the sound and again to stop it, even while you’re in a game. Alt+0 stops any sound.</value></data>
   <data name="G_GSet4" xml:space="preserve"><value>If the game uses push-to-talk, hold the key while the sound plays.</value></data>
+  <data name="StopShortcutBlocked" xml:space="preserve"><value>{0} can’t stop the sound because another program is using it.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Try again</value></data>
 </root>

@@ -284,7 +284,7 @@ internal sealed class MainViewModel : Observable, IDisposable
         // Mientras se elige no puede haber ninguno activo: al pulsarlo sonaría en vez de llegar a la ventana.
         _hotkeys.Use([]);
         var model = new ShortcutViewModel(item.Name, item.Shortcut,
-            s => _all.FirstOrDefault(i => i != item && i.Shortcut == s)?.Name, _hotkeys.IsFree);
+            s => s == Shortcut.Stop ? L["Stop"] : _all.FirstOrDefault(i => i != item && i.Shortcut == s)?.Name, _hotkeys.IsFree);
         if (_dialogs.PickShortcut(model, out var shortcut))
         {
             // Puede tenerlo aún un sonido que ya no está en la carpeta.
@@ -300,13 +300,14 @@ internal sealed class MainViewModel : Observable, IDisposable
 
     private void ActivateShortcuts()
     {
-        _blockedShortcuts = _hotkeys.Use(_all.Select(i => i.Shortcut).OfType<Shortcut>().Distinct());
+        _blockedShortcuts = _hotkeys.Use(_all.Select(i => i.Shortcut).OfType<Shortcut>().Prepend(Shortcut.Stop).Distinct());
         UpdateNotices();
     }
 
     private void OnShortcut(Shortcut shortcut)
     {
-        if (_all.FirstOrDefault(i => i.Shortcut == shortcut) is { } item) Toggle(item);
+        if (shortcut == Shortcut.Stop) Stop();
+        else if (_all.FirstOrDefault(i => i.Shortcut == shortcut) is { } item) Toggle(item);
     }
 
     // ---- Añadir, eliminar y recortar ----
@@ -605,6 +606,8 @@ internal sealed class MainViewModel : Observable, IDisposable
                     Process.Start(new ProcessStartInfo(CableDownloadPage) { UseShellExecute = true })?.Dispose()))
                 : new Notice(text, L["ChooseAnother"], SettingsCommand));
         }
+        if (_blockedShortcuts.Contains(Shortcut.Stop))
+            Notices.Add(new Notice(L.Format("StopShortcutBlocked", Shortcut.Stop.ToText(L)), L["Retry"], new Command(ActivateShortcuts)));
         foreach (var item in _all.Where(i => i.Shortcut != null && _blockedShortcuts.Contains(i.Shortcut)))
             Notices.Add(new Notice(L.Format("ShortcutBlocked", item.ShortcutText, item.Name), L["ChooseAnother"], item.ShortcutCommand));
     }
