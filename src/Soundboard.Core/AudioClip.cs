@@ -19,26 +19,33 @@ public sealed class AudioClip
     public ReadOnlySpan<float> Left => _left;
     public ReadOnlySpan<float> Right => _right;
 
-    /// <summary>Convierte el sonido de antemano para no gastar CPU en el hilo de audio.</summary>
-    public AudioClip ResampleTo(int sampleRate)
+    /// <summary>
+    /// Copia el tramo entre dos tiempos. Los bordes se suavizan durante unos milisegundos
+    /// para que el corte no haga "clic".
+    /// </summary>
+    public AudioClip Slice(TimeSpan start, TimeSpan end)
     {
-        if (sampleRate == SampleRate) return this;
-        var kernel = new SincKernel(SampleRate, sampleRate);
-        return new AudioClip(Name, sampleRate,
-            Resample(_left, kernel, SampleRate, sampleRate),
-            Resample(_right, kernel, SampleRate, sampleRate));
-    }
+        int from = Math.Clamp((int)Math.Round(start.TotalSeconds * SampleRate), 0, Frames);
+        int to = Math.Clamp((int)Math.Round(end.TotalSeconds * SampleRate), 0, Frames);
+        if (to <= from) throw new ArgumentException("El final debe ir después del inicio.");
 
-    private static float[] Resample(float[] input, SincKernel kernel, int from, int to)
-    {
-        var padded = new float[input.Length + kernel.Taps * 2];
-        input.CopyTo(padded, kernel.Half - 1);
-        var output = new float[checked((int)((long)input.Length * to / from))];
-        for (int i = 0; i < output.Length; i++)
+        float[] left = _left[from..to], right = _right[from..to];
+        int fade = Math.Min(SampleRate / 200, left.Length / 2);
+        for (int i = 0; i < fade; i++)
         {
-            long position = (long)i * from;
-            output[i] = kernel.Interpolate(padded.AsSpan((int)(position / to)), (double)(position % to) / to);
+            float gain = (float)i / fade;
+            // El principio y el final del archivo original ya son como deben ser.
+            if (from > 0)
+            {
+                left[i] *= gain;
+                right[i] *= gain;
+            }
+            if (to < Frames)
+            {
+                left[^(i + 1)] *= gain;
+                right[^(i + 1)] *= gain;
+            }
         }
-        return output;
+        return new AudioClip(Name, SampleRate, left, right);
     }
 }

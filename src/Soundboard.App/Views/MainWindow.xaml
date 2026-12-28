@@ -1,0 +1,291 @@
+<Window x:Class="Soundboard.App.Views.MainWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:Soundboard.App.Localization"
+        xmlns:c="clr-namespace:Soundboard.App.Controls"
+        xmlns:vm="clr-namespace:Soundboard.App.ViewModels"
+        Title="Soundboard" Width="1016" Height="700" MinWidth="720" MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBrush}" Foreground="{DynamicResource TextBrush}"
+        FontFamily="{DynamicResource TextFont}" FontSize="14" UseLayoutRounding="True">
+    <Window.InputBindings>
+        <KeyBinding Key="Escape" Command="{Binding StopCommand}" />
+    </Window.InputBindings>
+    <Window.Resources>
+        <ContextMenu x:Key="SoundMenu" x:Shared="False" DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+            <MenuItem Header="{Binding FavoriteLabel}" Command="{Binding FavoriteCommand}">
+                <MenuItem.Icon><TextBlock Style="{DynamicResource Icon}" Text="&#xE734;" /></MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="{l:T Trim}" Command="{Binding TrimCommand}">
+                <MenuItem.Icon><TextBlock Style="{DynamicResource Icon}" Text="&#xE8C6;" /></MenuItem.Icon>
+            </MenuItem>
+            <Separator />
+            <MenuItem Header="{l:T Delete}" Command="{Binding DeleteCommand}">
+                <MenuItem.Icon><TextBlock Style="{DynamicResource Icon}" Text="&#xE74D;" /></MenuItem.Icon>
+            </MenuItem>
+        </ContextMenu>
+
+        <Style x:Key="SoundButton" TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource Focus}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1" CornerRadius="6" Padding="12,9,12,9">
+                            <ContentPresenter />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+                </Trigger>
+                <DataTrigger Binding="{Binding IsActive}" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource PlayingBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <DataTemplate x:Key="SoundTile" DataType="{x:Type vm:SoundItem}">
+            <Grid x:Name="Cell" ContextMenu="{StaticResource SoundMenu}">
+                <Button x:Name="Play" Style="{StaticResource SoundButton}" Command="{Binding ToggleCommand}" ToolTip="{Binding Name}"
+                        AutomationProperties.Name="{Binding ToggleLabel}">
+                    <DockPanel LastChildFill="False">
+                        <TextBlock DockPanel.Dock="Top" Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap"
+                                   TextTrimming="CharacterEllipsis" LineHeight="20" MaxHeight="40" LineStackingStrategy="BlockLineHeight" />
+                        <DockPanel DockPanel.Dock="Bottom">
+                            <TextBlock x:Name="Glyph" DockPanel.Dock="Right" Style="{DynamicResource Icon}" FontSize="14" Text="&#xE768;"
+                                       Foreground="{DynamicResource MutedBrush}" />
+                            <TextBlock x:Name="Detail" Style="{DynamicResource Small}" Text="{Binding Detail}" />
+                        </DockPanel>
+                    </DockPanel>
+                </Button>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,36,4">
+                    <ToggleButton x:Name="Star" Style="{DynamicResource IconButton}" Content="&#xE734;" Opacity="0"
+                                  IsChecked="{Binding IsFavorite, Mode=OneWay}" Command="{Binding FavoriteCommand}"
+                                  ToolTip="{Binding FavoriteLabel}" AutomationProperties.Name="{Binding FavoriteLabel}" />
+                    <Button x:Name="More" Style="{DynamicResource IconButton}" Content="&#xE712;" Opacity="0" Click="OnMore"
+                            ToolTip="{l:T MoreOptions}" AutomationProperties.Name="{Binding MoreLabel}" />
+                </StackPanel>
+            </Grid>
+            <DataTemplate.Triggers>
+                <Trigger SourceName="Cell" Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Star" Property="Opacity" Value="1" />
+                    <Setter TargetName="More" Property="Opacity" Value="1" />
+                </Trigger>
+                <Trigger SourceName="Cell" Property="IsKeyboardFocusWithin" Value="True">
+                    <Setter TargetName="Star" Property="Opacity" Value="1" />
+                    <Setter TargetName="More" Property="Opacity" Value="1" />
+                </Trigger>
+                <DataTrigger Binding="{Binding IsFavorite}" Value="True">
+                    <Setter TargetName="Star" Property="Opacity" Value="1" />
+                    <Setter TargetName="Star" Property="Content" Value="&#xE735;" />
+                    <Setter TargetName="Star" Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsActive}" Value="True">
+                    <Setter TargetName="Glyph" Property="Text" Value="&#xEE95;" />
+                    <Setter TargetName="Glyph" Property="Foreground" Value="{DynamicResource TextBrush}" />
+                    <Setter TargetName="Detail" Property="Foreground" Value="{DynamicResource TextBrush}" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <ItemsPanelTemplate x:Key="Tiles"><c:TilePanel /></ItemsPanelTemplate>
+    </Window.Resources>
+
+    <DockPanel>
+        <!-- Avisos -->
+        <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding Notices}" Focusable="False">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type vm:Notice}">
+                    <Border Background="{DynamicResource WarnBackgroundBrush}" Padding="16,8" BorderThickness="0,0,0,1"
+                            BorderBrush="{DynamicResource LineBrush}" AutomationProperties.LiveSetting="Assertive">
+                        <DockPanel>
+                            <TextBlock Style="{DynamicResource Icon}" Text="&#xE7BA;" Foreground="{DynamicResource WarnTextBrush}" />
+                            <Button DockPanel.Dock="Right" Style="{DynamicResource AppButton}" Margin="12,0,0,0" Content="{Binding ActionText}" Command="{Binding Action}" />
+                            <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Text}" Foreground="{DynamicResource WarnTextBrush}" />
+                        </DockPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <!-- Quién oye qué -->
+        <Border DockPanel.Dock="Right" Width="300" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1,0,0,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Bottom" Margin="8,8,8,12">
+                    <Button x:Name="GuideButton" Style="{DynamicResource PlainButton}" HorizontalAlignment="Left" Command="{Binding GuideCommand}" AutomationProperties.Name="{l:T Guide}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{DynamicResource Icon}" Text="&#xE897;" />
+                            <TextBlock Margin="10,0,0,0" Text="{l:T Guide}" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="SettingsButton" Style="{DynamicResource PlainButton}" HorizontalAlignment="Left" Command="{Binding SettingsCommand}" AutomationProperties.Name="{l:T Settings}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{DynamicResource Icon}" Text="&#xE713;" />
+                            <TextBlock Margin="10,0,0,0" Text="{l:T Settings}" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <StackPanel Margin="20,12,20,12">
+                        <TextBlock Style="{DynamicResource Heading}" Text="{l:T OthersHear}" />
+                        <TextBlock Style="{DynamicResource Small}" Text="{Binding CableText}" />
+                        <ProgressBar Margin="0,14,0,4" Height="6" Maximum="1" Value="{Binding Level, Mode=OneWay}"
+                                     Foreground="{DynamicResource AccentBrush}" />
+                        <TextBlock Style="{DynamicResource Small}" Text="{Binding SignalText}" />
+
+                        <DockPanel Margin="0,12,0,0" MinHeight="32">
+                            <ToggleButton x:Name="MuteButton" DockPanel.Dock="Right" Margin="10,0,0,0" Width="32" MinHeight="32" Padding="0" ContentTemplate="{DynamicResource Glyph}" FontSize="16"
+                                          IsChecked="{Binding IsMicMuted, Mode=OneWay}" Command="{Binding MuteCommand}"
+                                          ToolTip="{Binding MuteLabel}" AutomationProperties.Name="{Binding MuteLabel}">
+                                <ToggleButton.Style>
+                                    <Style TargetType="ToggleButton" BasedOn="{StaticResource AppButton}">
+                                        <Setter Property="Content" Value="&#xE720;" />
+                                        <Style.Triggers>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter Property="Content" Value="&#xEC54;" />
+                                                <Setter Property="Background" Value="{DynamicResource WarnBackgroundBrush}" />
+                                                <Setter Property="Foreground" Value="{DynamicResource WarnTextBrush}" />
+                                                <Setter Property="BorderBrush" Value="{DynamicResource WarnTextBrush}" />
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ToggleButton.Style>
+                            </ToggleButton>
+                            <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Text="{Binding MicVolumeText}" />
+                            <TextBlock VerticalAlignment="Center" Text="{l:T YourVoice}" />
+                        </DockPanel>
+                        <Slider x:Name="MicSlider" Style="{DynamicResource Volume}" Value="{Binding MicVolume}" MouseDoubleClick="OnResetVolume"
+                                ToolTip="{l:T VolumeTip}" AutomationProperties.Name="{l:T OthersVoiceVolume}" />
+                        <Rectangle Width="1" Height="4" Fill="{DynamicResource ControlBrush}" />
+
+                        <DockPanel Margin="0,10,0,0" MinHeight="28">
+                            <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Text="{Binding CableVolumeText}" />
+                            <TextBlock VerticalAlignment="Center" Text="{l:T SoundsForOthers}" />
+                        </DockPanel>
+                        <Slider x:Name="CableSlider" Style="{DynamicResource Volume}" Value="{Binding CableVolume}" MouseDoubleClick="OnResetVolume"
+                                ToolTip="{l:T VolumeTip}" AutomationProperties.Name="{l:T OthersSoundsVolume}" />
+                        <Rectangle Width="1" Height="4" Fill="{DynamicResource ControlBrush}" />
+                        <TextBlock Style="{DynamicResource Small}" Margin="0,6,0,0" Text="{l:T SoundsForOthersHelp}" />
+
+                        <Rectangle Height="1" Margin="0,18,0,18" Fill="{DynamicResource LineBrush}" />
+
+                        <TextBlock Style="{DynamicResource Heading}" Text="{l:T YouHear}" />
+                        <TextBlock Style="{DynamicResource Small}" Text="{Binding HeadphonesText}" />
+                        <DockPanel Margin="0,10,0,0" MinHeight="28">
+                            <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Text="{Binding HeadphonesVolumeText}" />
+                            <TextBlock VerticalAlignment="Center" Text="{l:T SoundsForYou}" />
+                        </DockPanel>
+                        <Slider x:Name="HeadphonesSlider" Style="{DynamicResource Volume}" Value="{Binding HeadphonesVolume}" MouseDoubleClick="OnResetVolume"
+                                IsEnabled="{Binding HasHeadphones}" ToolTip="{l:T VolumeTip}" AutomationProperties.Name="{l:T YourSoundsVolume}" />
+                        <Rectangle Width="1" Height="4" Fill="{DynamicResource ControlBrush}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- Reproductor -->
+        <Border DockPanel.Dock="Bottom" Padding="16,12" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0">
+            <DockPanel>
+                <Button x:Name="StopButton" DockPanel.Dock="Right" Margin="16,0,0,0" MinWidth="104" MinHeight="40" Style="{DynamicResource PrimaryButton}"
+                        Command="{Binding StopCommand}" IsEnabled="{Binding IsPlaying}" ToolTip="{l:T StopTip}" AutomationProperties.Name="{l:T Stop}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{DynamicResource Icon}" Text="&#xEE95;" />
+                        <TextBlock Margin="8,0,0,0" Text="{l:T Stop}" />
+                    </StackPanel>
+                </Button>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding NowPlaying}" TextTrimming="CharacterEllipsis" />
+                    <DockPanel Margin="0,6,0,0">
+                        <TextBlock DockPanel.Dock="Left" Style="{DynamicResource Small}" MinWidth="28" Text="{Binding PositionText}" />
+                        <TextBlock DockPanel.Dock="Right" Style="{DynamicResource Small}" MinWidth="28" TextAlignment="Right" Text="{Binding DurationText}" />
+                        <ProgressBar Margin="8,0" Height="4" Maximum="1" VerticalAlignment="Center" Value="{Binding Progress, Mode=OneWay}"
+                                     Foreground="{DynamicResource AccentBrush}" AutomationProperties.Name="{l:T Progress}" />
+                    </DockPanel>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Resultado de la última acción -->
+        <Border x:Name="MessageBar" DockPanel.Dock="Bottom" Padding="16,4,8,4" Background="{DynamicResource PlayingBrush}">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Message}" Value="{x:Null}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <DockPanel>
+                <TextBlock Style="{DynamicResource Icon}" Text="&#xE946;" />
+                <Button DockPanel.Dock="Right" Style="{DynamicResource IconButton}" Content="&#xE711;" Command="{Binding DismissCommand}" ToolTip="{l:T Dismiss}" AutomationProperties.Name="{l:T Dismiss}" />
+                <TextBlock x:Name="MessageText" Margin="8,0" VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Message}" AutomationProperties.LiveSetting="Polite" />
+            </DockPanel>
+        </Border>
+
+        <!-- Buscar y añadir -->
+        <DockPanel DockPanel.Dock="Top" Margin="16,8,16,12" Visibility="{Binding HasLibrary, Converter={StaticResource Visible}}">
+            <Button x:Name="AddButton" DockPanel.Dock="Right" Margin="8,0,0,0" Style="{DynamicResource AppButton}" Command="{Binding AddCommand}" AutomationProperties.Name="{l:T AddSounds}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{DynamicResource Icon}" Text="&#xE710;" />
+                    <TextBlock Margin="8,0,0,0" Text="{l:T AddSounds}" />
+                </StackPanel>
+            </Button>
+            <Grid>
+                <TextBox x:Name="SearchBox" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{l:T SearchLabel}" />
+                <TextBlock Margin="12,0" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="{DynamicResource MutedBrush}" Text="{l:T Search}">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Search}" Value=""><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
+        </DockPanel>
+
+        <!-- Favoritos y Biblioteca -->
+        <Grid>
+            <ScrollViewer x:Name="Shelves" VerticalScrollBarVisibility="Auto" Focusable="False" Visibility="{Binding HasMatches, Converter={StaticResource Visible}}">
+                <StackPanel Margin="16,2,16,16">
+                    <StackPanel Margin="0,0,0,24" Visibility="{Binding ShowFavorites, Converter={StaticResource Visible}}">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Style="{DynamicResource Heading}" Text="{l:T Favorites}" />
+                            <TextBlock Style="{DynamicResource Small}" Margin="8,0,0,1" VerticalAlignment="Bottom" Text="{Binding Favorites.Count}" />
+                        </StackPanel>
+                        <TextBlock Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Text="{l:T FavoritesHint}" Visibility="{Binding ShowFavoritesHint, Converter={StaticResource Visible}}" />
+                        <ItemsControl x:Name="FavoritesList" Focusable="False" ItemsSource="{Binding Favorites}" ItemTemplate="{StaticResource SoundTile}" ItemsPanel="{StaticResource Tiles}" AutomationProperties.Name="{l:T Favorites}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Style="{DynamicResource Heading}" Text="{l:T Library}" />
+                        <TextBlock Style="{DynamicResource Small}" Margin="8,0,0,1" VerticalAlignment="Bottom" Text="{Binding Sounds.Count}" />
+                    </StackPanel>
+                    <ItemsControl x:Name="LibraryList" Focusable="False" ItemsSource="{Binding Sounds}" ItemTemplate="{StaticResource SoundTile}" ItemsPanel="{StaticResource Tiles}" AutomationProperties.Name="{l:T Library}" />
+                </StackPanel>
+            </ScrollViewer>
+            <StackPanel Margin="48,0" MaxWidth="440" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasMatches}" Value="False"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
+                <TextBlock Style="{DynamicResource Heading}" TextWrapping="Wrap" Text="{Binding EmptyTitle}" />
+                <TextBlock Margin="0,6,0,16" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Text="{Binding EmptyText}" />
+                <Button x:Name="EmptyButton" HorizontalAlignment="Left" Style="{DynamicResource PrimaryButton}" Content="{Binding EmptyAction}" Command="{Binding EmptyCommand}" />
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</Window>
