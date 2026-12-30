@@ -37,7 +37,8 @@ Decisions:
 - [x] Public repository, so that anyone can download it and receive new versions
 
 ### Documentation
-- [ ] README for people installing it: what it does, requirements, installation, VB-CABLE and screenshots
+- [x] README with a section for users and another for developers
+- [ ] Screenshots in the README
 - [x] Developer documentation: build, test and publish a version
 - [x] User guide updated with the shortcuts and the noise suppression in games
 
