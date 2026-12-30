@@ -34,7 +34,7 @@ Decisions:
 
 ### Distribution
 - [ ] Publish the installer in GitHub Releases
-- [ ] Decide whether the repository becomes public: until then nobody else can download it or receive new versions
+- [x] Public repository, so that anyone can download it and receive new versions
 
 ### Documentation
 - [ ] README for people installing it: what it does, requirements, installation, VB-CABLE and screenshots
@@ -46,7 +46,7 @@ Decisions:
 - [ ] Error log in a file, and a clear message if the app closes because of a failure
 - [x] Version number visible in Settings
 - [ ] Notes for each version
-- [ ] Repository license and notices of the libraries used
+- [x] Repository license (MIT) and notices of the libraries used
 - [ ] Decide what to do about the Windows warning for unsigned programs
 - [ ] Keep the app in the system tray when minimized
 - [ ] Try the installation on another PC, without .NET or VB-CABLE

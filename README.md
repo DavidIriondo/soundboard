@@ -78,3 +78,7 @@ dotnet run -c Release --project src/Soundboard.Cli -- --diagnostic 30
 ## Límites actuales
 
 - Suena un solo sonido a la vez, de 10 minutos como máximo.
+
+## Licencia
+
+[MIT](LICENSE). Las librerías incluidas están en [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
