@@ -4,13 +4,13 @@ using Soundboard.App.Services;
 
 namespace Soundboard.App.ViewModels;
 
-/// <summary>Uno de los atajos propuestos. Si lo usa otro sonido, se ve pero no se puede elegir.</summary>
+/// <summary>One of the suggested shortcuts. If another sound uses it, it is shown but cannot be chosen.</summary>
 internal sealed record SuggestedShortcut(string Label, string? UsedBy, ICommand Choose)
 {
     public bool IsFree => UsedBy == null;
 }
 
-/// <summary>Elección del atajo de un sonido: uno de los propuestos o cualquier otra combinación.</summary>
+/// <summary>Choice of a sound's shortcut: one of the suggested ones or any other combination.</summary>
 internal sealed class ShortcutViewModel : Observable
 {
     private static Localizer L => Localizer.Instance;
@@ -20,8 +20,8 @@ internal sealed class ShortcutViewModel : Observable
     private Shortcut? _shortcut;
     private string? _error;
 
-    /// <param name="usedBy">Nombre del otro sonido que tiene un atajo, o null.</param>
-    /// <param name="isFree">Dice si ningún otro programa tiene ese atajo.</param>
+    /// <param name="usedBy">Name of the other sound that has a shortcut, or null.</param>
+    /// <param name="isFree">Says whether no other program has that shortcut.</param>
     public ShortcutViewModel(string soundName, Shortcut? current, Func<Shortcut, string?> usedBy, Func<Shortcut, bool> isFree)
     {
         SoundName = soundName;
@@ -35,7 +35,7 @@ internal sealed class ShortcutViewModel : Observable
     public bool HasCurrent { get; }
     public IReadOnlyList<SuggestedShortcut> Suggested { get; }
 
-    /// <summary>El último válido que se ha elegido.</summary>
+    /// <summary>The last valid one chosen.</summary>
     public Shortcut? Shortcut => _shortcut;
 
     public string Text => _shortcut?.ToText(L) ?? "";
@@ -60,7 +60,7 @@ internal sealed class ShortcutViewModel : Observable
             ShortcutProblem.TakenBySound => L.Format("ShortcutTakenBySound", text, other!),
             _ => L.Format("ShortcutTakenByProgram", text)
         };
-        // Se muestra lo pulsado aunque no valga, para que el motivo se entienda.
+        // What was pressed is shown even if it is not valid, so that the reason makes sense.
         _shortcut = shortcut;
         Notify(null);
     }

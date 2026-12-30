@@ -1,93 +1,93 @@
-# MVP 2: interfaz gráfica
+# MVP 2: graphical interface
 
-Lista viva de lo que entra en esta versión. El diseño está en [diseno/interfaz.html](diseno/interfaz.html).
+Living list of what goes into this version. The design is in [design/interface.html](design/interface.html).
 
-La fase 1 (consola, mezcla hacia VB-CABLE y control de la deriva de reloj) ya está terminada.
+Phase 1 (console, mixing into VB-CABLE and clock drift control) is already finished.
 
-## Funciones
+## Features
 
-### Favoritos y Biblioteca
-- [x] Elegir la carpeta que se usa como biblioteca
-- [x] Sección **Favoritos**, arriba, con los sonidos marcados con la estrella
-- [x] Sección **Biblioteca** con todos los sonidos, incluidos los favoritos
-- [x] Marcar y desmarcar favoritos, y recordarlos al cerrar
-- [x] Actualizar la lista cuando cambian los archivos de la carpeta
-- [x] Buscar por nombre en las dos secciones (`Ctrl+F`)
+### Favorites and Library
+- [x] Choose the folder used as the library
+- [x] **Favorites** section at the top, with the starred sounds
+- [x] **Library** section with every sound, favorites included
+- [x] Add and remove favorites, and remember them on closing
+- [x] Update the list when the files in the folder change
+- [x] Search by name in both sections (`Ctrl+F`)
 
-### Reproducir
-- [x] Reproducir con un clic y parar con otro clic, con el botón Parar o con `Esc`
-- [x] Ver qué suena, el tiempo y el progreso
+### Play
+- [x] Play with one click and stop with another, with the Stop button or with `Esc`
+- [x] See what is playing, the time and the progress
 
-### Añadir sonidos
-- [x] Elegir uno o varios MP3 o WAV y **copiarlos** a la biblioteca, sin mover los originales
-- [x] Si el nombre ya existe, guardar la copia como «nombre (2)» sin sobrescribir
-- [x] Avisar de los archivos que no se puedan leer
+### Add sounds
+- [x] Choose one or more MP3 or WAV files and **copy** them to the library, without moving the originals
+- [x] If the name already exists, save the copy as "name (2)" without overwriting
+- [x] Report the files that cannot be read
 
-### Eliminar sonidos
-- [x] Eliminar desde el menú de cada sonido, con confirmación
-- [x] Mover el archivo a la Papelera de reciclaje, para poder recuperarlo
-- [x] Si está sonando, pararlo antes; si es favorito, quitarlo de Favoritos
+### Delete sounds
+- [x] Delete from each sound's menu, with confirmation
+- [x] Move the file to the Recycle Bin, so that it can be restored
+- [x] If it is playing, stop it first; if it is a favorite, remove it from Favorites
 
-### Recortar
-- [x] Abrirlo desde el menú de cada sonido
-- [x] Elegir inicio y fin con dos tiradores o escribiendo el tiempo, con décimas de segundo
-- [x] Escuchar el tramo solo en tus auriculares
-- [x] Guardarlo como WAV en la biblioteca, sin tocar el original ni sobrescribir otro sonido
+### Trim
+- [x] Open it from each sound's menu
+- [x] Choose start and end with two handles or by typing the time, with tenths of a second
+- [x] Listen to the range only in your headphones
+- [x] Save it as WAV in the library, without touching the original or overwriting another sound
 
-### Volúmenes
-- [x] Tres volúmenes: tu voz, sonidos para los demás y sonidos para ti
-- [x] Dejar claro que el volumen para los demás no cambia lo que oyes tú
-- [x] Marca en el 100 % y doble clic para volver a él
-- [x] Silenciar tu voz sin perder su volumen
-- [x] Indicador de la señal que se envía al cable
+### Volumes
+- [x] Three volumes: your voice, sounds for others and sounds for you
+- [x] Make it clear that the volume for others does not change what you hear
+- [x] Mark at 100% and double-click to go back to it
+- [x] Mute your voice without losing its volume
+- [x] Indicator of the signal sent to the cable
 
-### Ajustes (solo ajustes)
-- [x] Elegir micrófono, auriculares, carpeta y protección contra cortes
-- [x] Cable virtual en **Ajustes avanzados**, al final, con una explicación; se detecta solo, también si se reinstala
-- [x] Explicar bajo «Protección contra cortes» qué hace y cuándo cambiarla
-- [x] Recordar los ajustes y los volúmenes al cerrar
-- [x] Tema claro u oscuro, según Windows
+### Settings (settings only)
+- [x] Choose microphone, headphones, folder and dropout protection
+- [x] Virtual cable under **Advanced settings**, at the end, with an explanation; it is detected automatically, even after a reinstall
+- [x] Explain under "Dropout protection" what it does and when to change it
+- [x] Remember settings and volumes on closing
+- [x] Light or dark theme, following Windows
 
-### Idioma
-- [x] Español e inglés en toda la interfaz, incluidos la Guía de uso, los avisos y los errores
-- [x] Elegirlo en Ajustes: igual que Windows, español o English
-- [x] Si Windows está en otro idioma, usar inglés
-- [x] Cambiarlo al momento, sin reiniciar ni cortar el audio
-- [x] Mostrar números y tiempos según el idioma (`12,5 s` o `12.5 s`) y aceptar coma y punto al escribirlos
-- [x] En la Guía, usar los nombres que muestra Discord en cada idioma, comprobados en Discord
+### Language
+- [x] Spanish and English across the interface, including the User guide, notices and errors
+- [x] Choose it in Settings: same as Windows, Español or English
+- [x] If Windows is in another language, use English
+- [x] Change it instantly, without restarting or interrupting the audio
+- [x] Show numbers and times according to the language (`12,5 s` or `12.5 s`) and accept both comma and period when typing
+- [x] In the guide, use the names Discord shows in each language, checked in Discord
 
-Reglas para el código, desde el principio:
-- Ningún texto visible escrito en las ventanas ni en el código: todos en `Strings.resx` (inglés) y `Strings.es.resx`.
-- El motor y la capa de Windows devuelven el tipo de error, no una frase; la interfaz lo traduce.
-- Frases completas con huecos (`{0} sonidos añadidos`), no trozos unidos, y singular y plural por separado.
-- Sin anchos fijos ajustados a un idioma.
-- Un test comprueba que los dos idiomas tienen los mismos textos y los mismos huecos.
+Rules for the code, from the start:
+- No visible text written in the windows or the code: all of it in `Strings.resx` (English) and `Strings.es.resx`.
+- The engine and the Windows layer return the kind of error, not a sentence; the interface translates it.
+- Whole sentences with placeholders (`{0} sounds added`), not joined pieces, with singular and plural kept apart.
+- No fixed widths tuned to one language.
+- A test checks that both languages have the same texts and the same placeholders.
 
-### Guía de uso
-- [x] Ventana propia, que puede quedarse abierta junto a Discord
-- [x] Apartado **Usar la aplicación**
-- [x] Apartado **Discord**: configuración necesaria, cómo comprobarla y qué hacer si falla
-- [x] Apartado **Juegos**: elegir CABLE Output en el chat de voz del juego o en Windows
+### User guide
+- [x] A window of its own, which can stay open next to Discord
+- [x] **Using the app** section
+- [x] **Discord** section: required settings, how to check them and what to do if something goes wrong
+- [x] **Games** section: choose CABLE Output in the game's voice chat or in Windows
 
-### Fallos
-- [x] Si se desconectan los auriculares, avisar y seguir enviando audio a los demás, y volver a usarlos solos al reconectarlos
-- [x] Si se desconecta el micro o el cable, avisar y permitir elegir otro sin reiniciar
-- [x] Avisar si VB-CABLE no está instalado
+### Failures
+- [x] If the headphones are disconnected, warn and keep sending audio to others, and use them again automatically once reconnected
+- [x] If the mic or the cable is disconnected, warn and allow choosing another without restarting
+- [x] Warn if VB-CABLE is not installed
 
-La desconexión se ha probado con dispositivos simulados; falta hacerlo desenchufando uno de verdad.
+Disconnection has been tested with simulated devices; unplugging a real one is still pending.
 
-## Cambios necesarios en el motor
-- [x] Reproducir solo en los auriculares
-- [x] Informar de la posición de reproducción y del nivel que sale por el cable
-- [x] Cambiar un dispositivo sin parar los demás
-- [x] Extraer un tramo de un sonido, con los bordes suavizados, y guardarlo en WAV
-- [x] Limitar los picos también en los auriculares
+## Engine changes needed
+- [x] Play only in the headphones
+- [x] Report the playback position and the level going out through the cable
+- [x] Change one device without stopping the others
+- [x] Extract a range of a sound, with smoothed edges, and save it as WAV
+- [x] Limit peaks in the headphones too
 
-## Siguiente versión
-El instalador, los atajos de teclado y el resto de la beta están en [mvp3.md](mvp3.md).
+## Next version
+The installer, the keyboard shortcuts and the rest of the beta are in [mvp3.md](mvp3.md).
 
-## Fuera de esta versión
-- Atajos de teclado globales (previstos en el MVP 3)
-- Varios sonidos a la vez
-- Onda de audio, zoom y ajuste fino al recortar
-- Archivos de más de 10 minutos
+## Out of this version
+- Global keyboard shortcuts (planned for MVP 3)
+- Several sounds at once
+- Waveform, zoom and fine adjustment when trimming
+- Files longer than 10 minutes

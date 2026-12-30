@@ -5,7 +5,7 @@ using Soundboard.Core;
 
 namespace Soundboard.Windows;
 
-/// <summary>Salida WASAPI en modo compartido, a la frecuencia propia del dispositivo.</summary>
+/// <summary>WASAPI output in shared mode, at the device's own sample rate.</summary>
 public sealed class WasapiOutput : IAudioOutput
 {
     private readonly MMDevice _device;

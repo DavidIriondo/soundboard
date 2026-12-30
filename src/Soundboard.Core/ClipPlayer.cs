@@ -1,15 +1,15 @@
 namespace Soundboard.Core;
 
 /// <summary>
-/// Reproduce un sonido con su propio cursor y volumen. Cada salida tiene el suyo, así que
-/// el cable y los auriculares van cada uno con su reloj y no necesitan sincronizarse.
-/// El sonido se convierte a la frecuencia de la salida mientras suena.
+/// Plays a sound with its own cursor and volume. Each output has its own player, so the
+/// cable and the headphones each follow their own clock and need no synchronization.
+/// The sound is converted to the output's sample rate as it plays.
 /// </summary>
 internal sealed class ClipPlayer(int outputRate, SmoothGain gain) : IAudioSource
 {
     private readonly int _fadeFrames = outputRate / 100;
 
-    /// <summary>Un sonido en marcha. Lo crea quien da la orden y solo lo avanza el hilo de audio.</summary>
+    /// <summary>A sound in progress. Whoever gives the order creates it, and only the audio thread advances it.</summary>
     private sealed class Voice
     {
         private readonly AudioClip _clip;
@@ -30,7 +30,7 @@ internal sealed class ClipPlayer(int outputRate, SmoothGain gain) : IAudioSource
         public bool Ended => _position >= _frames;
         public TimeSpan Position => TimeSpan.FromSeconds((double)Volatile.Read(ref _position) / _outputRate);
 
-        /// <summary>Suma el sonido a la salida, con un volumen que baja desde fadeLeft hasta cero.</summary>
+        /// <summary>Adds the sound to the output, with a volume that falls from fadeLeft to zero.</summary>
         public int AddTo(Span<float> stereo, int fadeLeft, int fadeLength)
         {
             int count = (int)Math.Min(stereo.Length / 2, _frames - _position);
@@ -55,14 +55,14 @@ internal sealed class ClipPlayer(int outputRate, SmoothGain gain) : IAudioSource
             if (start >= 0 && start + _kernel.Taps <= channel.Length)
                 return _kernel.Interpolate(channel.Slice(start, _kernel.Taps), fraction);
 
-            // Junto a los extremos, lo que falta del sonido es silencio.
+            // Near the edges, whatever is missing from the sound is silence.
             for (int i = 0; i < _edge.Length; i++)
                 _edge[i] = (uint)(start + i) < (uint)channel.Length ? channel[start + i] : 0;
             return _kernel.Interpolate(_edge, fraction);
         }
     }
 
-    /// <summary>Una orden de reproducir (Voice) o de parar (null).</summary>
+    /// <summary>An order to play (Voice) or to stop (null).</summary>
     private sealed record Command(Voice? Voice);
 
     private Command? _pending;
@@ -91,7 +91,7 @@ internal sealed class ClipPlayer(int outputRate, SmoothGain gain) : IAudioSource
         stereo.Clear();
         if (Interlocked.Exchange(ref _pending, null) is { } command)
         {
-            // Lo que sonaba se apaga en 10 ms para que no haga "clic".
+            // Whatever was playing fades out in 10 ms so that it does not click.
             if (_current != null) (_ending, _fadeLeft) = (_current, _fadeFrames);
             _current = command.Voice;
         }
@@ -101,7 +101,7 @@ internal sealed class ClipPlayer(int outputRate, SmoothGain gain) : IAudioSource
             _current.AddTo(stereo, 0, 0);
             if (_current.Ended)
             {
-                // Solo se anuncia el final si nadie ha dado otra orden entretanto.
+                // The end is only announced if nobody has given another order in the meantime.
                 Interlocked.CompareExchange(ref _playing, null, _current);
                 _current = null;
             }

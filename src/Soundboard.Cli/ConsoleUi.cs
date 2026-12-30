@@ -16,23 +16,23 @@ internal sealed class ConsoleUi(SoundboardEngine engine, Func<string?> failure)
         {
             var clip = SoundFile.Load(path);
             _clip = clip;
-            Console.WriteLine($"Cargado: {clip.Name} ({clip.Duration:mm\\:ss\\.f})");
+            Console.WriteLine($"Loaded: {clip.Name} ({clip.Duration:mm\\:ss\\.f})");
         }
         catch (SoundFileException e)
         {
-            Console.WriteLine("No se ha podido cargar: " + e.Error switch
+            Console.WriteLine("Could not load: " + e.Error switch
             {
-                SoundFileError.NotFound => $"no existe el archivo {path}",
-                SoundFileError.UnsupportedFormat => "solo se admiten archivos MP3 y WAV.",
-                SoundFileError.TooLong => $"dura más de {SoundFile.MaxDuration.TotalMinutes:0} minutos.",
-                SoundFileError.Empty => "el archivo no contiene audio.",
-                _ => "Windows no puede leer el archivo."
+                SoundFileError.NotFound => $"the file {path} does not exist",
+                SoundFileError.UnsupportedFormat => "only MP3 and WAV files are supported.",
+                SoundFileError.TooLong => $"it is longer than {SoundFile.MaxDuration.TotalMinutes:0} minutes.",
+                SoundFileError.Empty => "the file contains no audio.",
+                _ => "Windows cannot read the file."
             });
         }
     }
 
     /// <summary>
-    /// Quita lo que añade la terminal al arrastrar un archivo: "ruta", 'ruta' o &amp; 'ruta'.
+    /// Removes what the terminal adds when dragging a file: "path", 'path' or &amp; 'path'.
     /// </summary>
     private static string CleanPath(string path)
     {
@@ -42,7 +42,7 @@ internal sealed class ConsoleUi(SoundboardEngine engine, Func<string?> failure)
         return path[0] switch
         {
             '"' => path[1..^1],
-            '\'' => path[1..^1].Replace("''", "'"), // PowerShell duplica los apóstrofos.
+            '\'' => path[1..^1].Replace("''", "'"), // PowerShell doubles apostrophes.
             _ => path
         };
     }
@@ -51,9 +51,9 @@ internal sealed class ConsoleUi(SoundboardEngine engine, Func<string?> failure)
     {
         Console.WriteLine("""
 
-            A  abrir MP3 o WAV          P  reproducir desde el principio     S  parar
-            ↑ ↓  volumen en Discord     ← →  volumen en auriculares          + -  tu micro
-            Q  salir
+            O  open MP3 or WAV          P  play from the start              S  stop
+            ↑ ↓  volume in Discord      ← →  volume in headphones            + -  your mic
+            Q  quit
 
             """);
         if (_clip == null) AskFile();
@@ -62,7 +62,7 @@ internal sealed class ConsoleUi(SoundboardEngine engine, Func<string?> failure)
         {
             if (failure() is { } message)
             {
-                Console.WriteLine($"\n{message}. Vuelve a conectarlo y abre la aplicación de nuevo.");
+                Console.WriteLine($"\n{message}. Reconnect it and open the application again.");
                 return 1;
             }
             DrawStatus();
@@ -81,7 +81,7 @@ internal sealed class ConsoleUi(SoundboardEngine engine, Func<string?> failure)
         switch (key.Key)
         {
             case ConsoleKey.Q: return false;
-            case ConsoleKey.A: AskFile(); break;
+            case ConsoleKey.O: AskFile(); break;
             case ConsoleKey.P when _clip != null: engine.Play(_clip); break;
             case ConsoleKey.P: AskFile(); break;
             case ConsoleKey.S: engine.StopSound(); break;
@@ -97,14 +97,14 @@ internal sealed class ConsoleUi(SoundboardEngine engine, Func<string?> failure)
         return true;
     }
 
-    // Redondear evita que se acumule el error y no se llegue nunca a 0 exacto.
+    // Rounding keeps the error from building up and never reaching exactly 0.
     private static float Step(float volume, int direction) =>
         MathF.Round(volume / VolumeStep + direction) * VolumeStep;
 
     private void AskFile()
     {
         Console.WriteLine();
-        Console.Write("Ruta del MP3 o WAV (puedes arrastrarlo aquí): ");
+        Console.Write("Path of the MP3 or WAV (you can drag it here): ");
         Load(Console.ReadLine() ?? "");
     }
 
@@ -112,8 +112,8 @@ internal sealed class ConsoleUi(SoundboardEngine engine, Func<string?> failure)
     {
         var s = engine.GetStatus();
         string meter = new string('#', (int)Math.Min(10, MathF.Sqrt(s.MicPeak) * 10)).PadRight(10, '.');
-        string line = $"{(s.IsPlaying ? "Sonando" : "Parado ")} | Discord {engine.CableVolume,4:P0} | Auric. {engine.HeadphonesVolume,4:P0}" +
-                      $" | Micro {engine.MicVolume,4:P0} [{meter}] | {s.MicDelay.TotalMilliseconds:0} ms {s.ClockDriftPpm:+0;-0;0} ppm | Cortes {s.Glitches}";
+        string line = $"{(s.IsPlaying ? "Playing" : "Stopped")} | Discord {engine.CableVolume,4:P0} | Phones {engine.HeadphonesVolume,4:P0}" +
+                      $" | Mic {engine.MicVolume,4:P0} [{meter}] | {s.MicDelay.TotalMilliseconds:0} ms {s.ClockDriftPpm:+0;-0;0} ppm | Dropouts {s.Glitches}";
         int width = Math.Max(20, Console.WindowWidth - 1);
         Console.Write('\r' + (line.Length > width ? line[..width] : line.PadRight(width)));
     }

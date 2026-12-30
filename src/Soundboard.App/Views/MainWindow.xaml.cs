@@ -69,7 +69,7 @@ internal partial class MainWindow : Window, IDialogs
 
     public void ShowSettings() => Open(new SettingsWindow(_model));
 
-    // No bloquea la aplicación, para poder seguir los pasos con la guía a la vista.
+    // It does not block the application, so the steps can be followed with the guide in view.
     public void ShowGuide()
     {
         if (_guide == null)
@@ -89,7 +89,7 @@ internal partial class MainWindow : Window, IDialogs
         return window;
     }
 
-    // Se espera a que la lista haya creado la casilla.
+    // Wait for the list to have created the tile.
     public void Reveal(SoundItem item) => Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
     {
         if (LibraryList.ItemContainerGenerator.ContainerFromItem(item) is not ContentPresenter cell) return;
@@ -113,7 +113,7 @@ internal partial class MainWindow : Window, IDialogs
         var button = (Button)sender;
         var cell = (FrameworkElement)((FrameworkElement)button.Parent).Parent;
         var menu = cell.ContextMenu!;
-        // Colocado bajo el botón solo esta vez: con clic derecho debe salir junto al ratón.
+        // Placed under the button only this time: with a right click it must appear next to the mouse.
         menu.PlacementTarget = button;
         menu.Placement = PlacementMode.Bottom;
         menu.Closed += Restore;
@@ -133,7 +133,7 @@ internal partial class MainWindow : Window, IDialogs
         e.Handled = true;
     }
 
-    // Los lectores de pantalla anuncian el mensaje aunque no tenga el foco.
+    // Screen readers announce the message even though it does not have the focus.
     private void OnModelChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName != nameof(MainViewModel.Message) || _model.Message == null) return;

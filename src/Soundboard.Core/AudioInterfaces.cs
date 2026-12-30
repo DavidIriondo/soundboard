@@ -1,37 +1,37 @@
 namespace Soundboard.Core;
 
-/// <summary>Fuente continua de audio estéreo intercalado (L, R, L, R...).</summary>
+/// <summary>Continuous source of interleaved stereo audio (L, R, L, R...).</summary>
 public interface IAudioSource
 {
     /// <summary>
-    /// Rellena todo el búfer; donde no hay audio escribe silencio.
-    /// Se llama desde el hilo de audio: no debe bloquear ni reservar memoria.
+    /// Fills the whole buffer, writing silence where there is no audio.
+    /// Called from the audio thread: it must not block or allocate memory.
     /// </summary>
     void Read(Span<float> stereo);
 }
 
-/// <summary>Un destino de audio. La salida marca el ritmo: pide muestras cuando las necesita.</summary>
+/// <summary>An audio destination. The output sets the pace: it asks for samples when it needs them.</summary>
 public interface IAudioOutput : IDisposable
 {
     string Name { get; }
 
-    /// <summary>Frecuencia a la que la salida pide las muestras.</summary>
+    /// <summary>Rate at which the output asks for samples.</summary>
     int SampleRate { get; }
 
-    /// <summary>Audio que la salida guarda por delante. Si pasa más tiempo sin leer, hay un corte.</summary>
+    /// <summary>Audio the output keeps queued. If it goes longer than this without reading, there is a dropout.</summary>
     TimeSpan BufferDuration { get; }
 
     void Start(IAudioSource source);
     void Stop();
 
-    /// <summary>La salida se ha parado sola, por ejemplo al desconectar el dispositivo.</summary>
+    /// <summary>The output stopped by itself, for example because the device was unplugged.</summary>
     event Action<Exception?>? Failed;
 }
 
-/// <summary>Recibe audio mono. El span solo es válido durante la llamada.</summary>
+/// <summary>Receives mono audio. The span is only valid during the call.</summary>
 public delegate void AudioCapturedHandler(ReadOnlySpan<float> mono);
 
-/// <summary>Una entrada de audio, normalmente un micrófono.</summary>
+/// <summary>An audio input, usually a microphone.</summary>
 public interface IAudioInput : IDisposable
 {
     string Name { get; }

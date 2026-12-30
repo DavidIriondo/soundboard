@@ -17,18 +17,18 @@ public sealed class ShortcutTests : TempFolder
     [InlineData(ModifierKeys.Control, Key.V, "Reserved")]
     [InlineData(ModifierKeys.Alt, Key.F4, "Reserved")]
     [InlineData(ModifierKeys.Windows, Key.D1, "Reserved")]
-    public void Solo_acepta_combinaciones_que_no_estorban(ModifierKeys modifiers, Key key, string expected) =>
+    public void Only_accepts_combinations_that_do_not_get_in_the_way(ModifierKeys modifiers, Key key, string expected) =>
         Assert.Equal(expected, new Shortcut(modifiers, key).Check().ToString());
 
     [Fact]
-    public void Los_propuestos_son_cinco_y_todos_valen()
+    public void There_are_five_suggestions_and_all_are_valid()
     {
         Assert.Equal(5, Shortcut.Suggested.Count);
         Assert.All(Shortcut.Suggested, s => Assert.Equal(ShortcutProblem.None, s.Check()));
     }
 
     [Fact]
-    public void Se_guardan_y_se_recuperan_sin_distinguir_mayusculas_en_la_ruta()
+    public void They_are_saved_and_loaded_ignoring_case_in_the_path()
     {
         var store = new SettingsStore(new AppPaths(Folder));
         var settings = new AppSettings { Theme = AppTheme.Dark };
@@ -41,14 +41,14 @@ public sealed class ShortcutTests : TempFolder
     }
 
     [Fact]
-    public void No_deja_repetir_el_de_otro_sonido_ni_el_de_otro_programa()
+    public void Does_not_allow_one_used_by_another_sound_or_program()
     {
         var (ours, theirs, free) = (Shortcut.Suggested[0], Shortcut.Suggested[1], Shortcut.Suggested[2]);
-        var model = new ShortcutViewModel("Prueba", null, s => s == ours ? "Grillos" : null, s => s != theirs);
+        var model = new ShortcutViewModel("Test", null, s => s == ours ? "Crickets" : null, s => s != theirs);
         Assert.False(model.CanSave);
         Assert.False(model.Suggested[0].IsFree);
         model.Try(ours);
-        Assert.Contains("Grillos", model.Error);
+        Assert.Contains("Crickets", model.Error);
         model.Try(theirs);
         Assert.NotNull(model.Error);
         Assert.False(model.CanSave);

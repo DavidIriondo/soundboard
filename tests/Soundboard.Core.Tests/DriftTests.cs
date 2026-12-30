@@ -14,8 +14,8 @@ public class DriftTests
     private sealed record Result(int Underruns, int Resyncs, double MinMs, double MaxMs, double Ppm, float MaxJump);
 
     /// <summary>
-    /// Simula dos relojes independientes: el micro entrega paquetes de 10 ms de un tono de 440 Hz
-    /// y el cable los pide a otro ritmo. Los hilos se despiertan con hasta 3 ms de retraso.
+    /// Simulates two independent clocks: the mic delivers 10 ms packets of a 440 Hz tone
+    /// and the cable asks for them at another pace. The threads wake up to 3 ms late.
     /// </summary>
     private static Result Simulate(double minutes, double micPpm, double cablePpm,
         int micRate = 48000, int cableRate = 48000, double maxCorrectionPpm = 3000)
@@ -69,7 +69,7 @@ public class DriftTests
     [InlineData(80, -40, 44100, 48000)]
     [InlineData(-80, 40, 16000, 48000)]
     [InlineData(60, 0, 96000, 44100)]
-    public void Treinta_minutos_sin_cortes_ni_retraso_acumulado(double micPpm, double cablePpm, int micRate, int cableRate)
+    public void Thirty_minutes_without_dropouts_or_accumulated_delay(double micPpm, double cablePpm, int micRate, int cableRate)
     {
         var r = Simulate(30, micPpm, cablePpm, micRate, cableRate);
 
@@ -78,21 +78,21 @@ public class DriftTests
         Assert.InRange(r.MinMs, 38, 42);
         Assert.InRange(r.MaxMs, 38, 42);
         Assert.InRange(r.Ppm, micPpm - cablePpm - 60, micPpm - cablePpm + 60);
-        // La pendiente máxima de un tono de 440 Hz; un salto mayor sería un chasquido.
-        Assert.True(r.MaxJump < 0.5 * 2 * Math.PI * 440 / cableRate * 1.05, $"Salto de {r.MaxJump}");
+        // The maximum slope of a 440 Hz tone; a larger jump would be a click.
+        Assert.True(r.MaxJump < 0.5 * 2 * Math.PI * 440 / cableRate * 1.05, $"Jump of {r.MaxJump}");
     }
 
     [Theory]
     [InlineData(-100, 100)]
     [InlineData(100, -100)]
-    public void Sin_compensacion_la_misma_simulacion_falla(double micPpm, double cablePpm)
+    public void Without_compensation_the_same_simulation_fails(double micPpm, double cablePpm)
     {
         var r = Simulate(30, micPpm, cablePpm, maxCorrectionPpm: 0);
         Assert.True(r.Underruns + r.Resyncs > 0);
     }
 
     [Fact]
-    public void Si_el_micro_se_para_hay_silencio_y_luego_se_recupera()
+    public void If_the_mic_stops_there_is_silence_and_then_it_recovers()
     {
         var time = new FakeTime();
         var buffer = new DriftCompensatedBuffer(48000, 48000, TimeSpan.FromMilliseconds(40), time);
@@ -120,7 +120,7 @@ public class DriftTests
     }
 
     [Fact]
-    public void Si_la_salida_se_atasca_se_descarta_el_retraso()
+    public void If_the_output_stalls_the_delay_is_dropped()
     {
         var time = new FakeTime();
         var buffer = new DriftCompensatedBuffer(48000, 48000, TimeSpan.FromMilliseconds(40), time);

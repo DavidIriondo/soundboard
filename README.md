@@ -28,16 +28,16 @@ Requisitos: Windows y el SDK de .NET 10.
 dotnet run -c Release --project src/Soundboard.App
 ```
 
-Con `-- --datos <carpeta>` usa otra configuración, útil para hacer pruebas. También hay una versión de
-consola con opciones de diagnóstico: `dotnet run -c Release --project src/Soundboard.Cli -- --ayuda`.
+Con `-- --data <carpeta>` usa otra configuración, útil para hacer pruebas. También hay una versión de
+consola con opciones de diagnóstico: `dotnet run -c Release --project src/Soundboard.Cli -- --help`.
 
 ### Publicar una versión
 
 1. Cambia `Version` en `Directory.Build.props`.
-2. Genera el instalador, que queda en `publicar/instalador`:
+2. Genera el instalador, que queda en `publish/installer`:
 
    ```powershell
-   powershell -ExecutionPolicy Bypass -File tools/crear-instalador.ps1
+   powershell -ExecutionPolicy Bypass -File tools/build-installer.ps1
    ```
 
 3. Crea una *release* en GitHub con la etiqueta `v` y el número, y sube **todos** los archivos de esa carpeta
@@ -72,7 +72,7 @@ dotnet test -c Release
 Prueba real de 30 minutos, en silencio, con tus dispositivos:
 
 ```powershell
-dotnet run -c Release --project src/Soundboard.Cli -- --diagnostico 30
+dotnet run -c Release --project src/Soundboard.Cli -- --diagnostic 30
 ```
 
 ## Límites actuales

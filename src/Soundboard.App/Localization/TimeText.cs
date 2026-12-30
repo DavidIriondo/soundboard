@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 
 namespace Soundboard.App.Localization;
 
-/// <summary>Tiempos como «3:23» o, con décimas, «1:12,5» (o «1:12.5» en inglés).</summary>
+/// <summary>Times such as "3:23" or, with tenths, "1:12.5" ("1:12,5" in Spanish).</summary>
 internal static partial class TimeText
 {
     public static string Short(TimeSpan time)
@@ -18,7 +18,7 @@ internal static partial class TimeText
         return $"{tenths / 600}:{tenths / 10 % 60:00}{culture.NumberFormat.NumberDecimalSeparator}{tenths % 10}";
     }
 
-    /// <summary>Acepta «72», «1:12», «1:12,5» y «1:12.5», sea cual sea el idioma.</summary>
+    /// <summary>Accepts "72", "1:12", "1:12,5" and "1:12.5", whatever the language.</summary>
     public static TimeSpan? Parse(string text)
     {
         var match = Pattern().Match(text.Trim());

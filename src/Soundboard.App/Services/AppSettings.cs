@@ -4,7 +4,7 @@ using System.Text.Json.Serialization;
 
 namespace Soundboard.App.Services;
 
-/// <summary>Un dispositivo elegido. El nombre sirve para mencionarlo cuando no está conectado.</summary>
+/// <summary>A chosen device. The name is used to mention it while it is not connected.</summary>
 internal sealed record SavedDevice(string Id, string Name);
 
 internal enum AppLanguage { System, Spanish, English }
@@ -27,17 +27,17 @@ internal sealed class AppSettings
     public AppLanguage Language { get; set; }
     public AppTheme Theme { get; set; }
 
-    /// <summary>Rutas completas de los sonidos favoritos.</summary>
+    /// <summary>Full paths of the favorite sounds.</summary>
     public HashSet<string> Favorites { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>Atajo de teclado de cada sonido, por su ruta completa.</summary>
+    /// <summary>Keyboard shortcut of each sound, by its full path.</summary>
     public Dictionary<string, Shortcut> Shortcuts { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     [JsonIgnore]
     public TimeSpan Buffer => TimeSpan.FromMilliseconds(HighProtection ? HighBufferMs : NormalBufferMs);
 }
 
-/// <summary>Guarda los ajustes en un archivo JSON.</summary>
+/// <summary>Stores the settings in a JSON file.</summary>
 internal sealed class SettingsStore(AppPaths paths)
 {
     private static readonly JsonSerializerOptions Options = new()
@@ -52,7 +52,7 @@ internal sealed class SettingsStore(AppPaths paths)
         {
             if (!File.Exists(paths.SettingsFile)) return new AppSettings();
             var settings = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(paths.SettingsFile), Options) ?? new AppSettings();
-            // El lector de JSON crea las colecciones sin el comparador que ignora mayúsculas.
+            // The JSON reader creates the collections without the case-insensitive comparer.
             settings.Favorites = new HashSet<string>(settings.Favorites ?? [], StringComparer.OrdinalIgnoreCase);
             settings.Shortcuts = new Dictionary<string, Shortcut>(settings.Shortcuts ?? [], StringComparer.OrdinalIgnoreCase);
             settings.MicVolume = Math.Clamp(settings.MicVolume, 0, 200);
@@ -62,7 +62,7 @@ internal sealed class SettingsStore(AppPaths paths)
         }
         catch (JsonException)
         {
-            // Archivo dañado: se aparta para no perderlo y se empieza de cero.
+            // Damaged file: it is set aside so that it is not lost, and we start from scratch.
             File.Move(paths.SettingsFile, paths.SettingsFile + ".bak", overwrite: true);
             return new AppSettings();
         }

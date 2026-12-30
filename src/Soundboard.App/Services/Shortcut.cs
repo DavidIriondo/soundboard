@@ -5,23 +5,23 @@ using Soundboard.App.Localization;
 
 namespace Soundboard.App.Services;
 
-/// <summary>Por qué no se puede usar una combinación.</summary>
+/// <summary>Why a combination cannot be used.</summary>
 internal enum ShortcutProblem { None, NeedsModifier, Typing, Reserved, TakenBySound, TakenByProgram }
 
-/// <summary>Una combinación de teclas.</summary>
+/// <summary>A key combination.</summary>
 internal sealed record Shortcut(ModifierKeys Modifiers, Key Key)
 {
     /// <summary>
-    /// Las que se proponen: se pulsan con la mano izquierda sin soltar WASD. No llevan Ctrl+Alt
-    /// porque en muchos teclados, como el español, equivale a AltGr y dejaría sin escribir «@» o «#».
+    /// The suggested ones: pressed with the left hand without letting go of WASD. They avoid Ctrl+Alt
+    /// because on many keyboards, such as the Spanish one, it equals AltGr and would block "@" or "#".
     /// </summary>
     public static IReadOnlyList<Shortcut> Suggested { get; } =
         [.. new[] { Key.D1, Key.D2, Key.D3, Key.D4, Key.D5 }.Select(k => new Shortcut(ModifierKeys.Alt, k))];
 
-    /// <summary>Para el sonido, sea cual sea. Es fijo y ningún sonido lo puede usar.</summary>
+    /// <summary>Stops the sound, whichever it is. It is fixed and no sound can use it.</summary>
     public static Shortcut Stop { get; } = new(ModifierKeys.Alt, Key.D0);
 
-    // Un atajo global deja de llegar a los demás programas: quitarles estos sería un estropicio.
+    // A global shortcut stops reaching other programs: taking these from them would break things.
     private static readonly HashSet<Shortcut> Protected =
     [
         .. new[] { Key.A, Key.C, Key.S, Key.V, Key.X, Key.Y, Key.Z }.Select(k => new Shortcut(ModifierKeys.Control, k)),
@@ -33,10 +33,10 @@ internal sealed record Shortcut(ModifierKeys Modifiers, Key Key)
     public static bool IsModifier(Key key) => key is Key.LeftCtrl or Key.RightCtrl or Key.LeftAlt or Key.RightAlt
         or Key.LeftShift or Key.RightShift or Key.LWin or Key.RWin or Key.None;
 
-    /// <summary>Comprueba la combinación en sí, sin mirar quién la usa.</summary>
+    /// <summary>Checks the combination itself, regardless of who uses it.</summary>
     public ShortcutProblem Check()
     {
-        // F12 la reserva Windows para los depuradores.
+        // Windows reserves F12 for debuggers.
         if (Modifiers.HasFlag(ModifierKeys.Windows) || Key == Key.F12 || Protected.Contains(this)) return ShortcutProblem.Reserved;
         bool alone = Key is >= Key.F1 and <= Key.F24 or >= Key.NumPad0 and <= Key.Divide;
         if ((Modifiers & (ModifierKeys.Control | ModifierKeys.Alt)) == 0 && !alone) return ShortcutProblem.NeedsModifier;
@@ -61,13 +61,13 @@ internal sealed record Shortcut(ModifierKeys Modifiers, Key Key)
             Key.Divide => texts.Format("KeyNumpad", "/"),
             Key.Decimal => texts.Format("KeyNumpad", "."),
             >= Key.A and <= Key.Z or >= Key.F1 and <= Key.F24 => Key.ToString(),
-            // Las demás dependen del teclado: Ñ, º, +...
+            // The rest depend on the keyboard: Ñ, º, +...
             _ => Typed(control: false, shift: false)?.ToUpper(texts.Culture) is { } t && !string.IsNullOrWhiteSpace(t) ? t : Key.ToString()
         });
         return string.Join("+", parts);
     }
 
-    /// <summary>Lo que escribe la tecla en el teclado actual, o null si nada. Con Ctrl equivale a AltGr.</summary>
+    /// <summary>What the key types on the current keyboard, or null if nothing. With Ctrl it equals AltGr.</summary>
     private string? Typed(bool control, bool shift)
     {
         const int VkShift = 0x10, VkControl = 0x11, VkAlt = 0x12;
@@ -78,7 +78,7 @@ internal sealed record Shortcut(ModifierKeys Modifiers, Key Key)
         uint key = (uint)KeyInterop.VirtualKeyFromKey(Key);
         const uint keepKeyboardState = 4;
         int length = ToUnicodeEx(key, MapVirtualKey(key, 0), state, text, text.Capacity, keepKeyboardState, GetKeyboardLayout(0));
-        // Negativo: es una tecla muerta, como «´» o «~».
+        // Negative: it is a dead key, such as "´" or "~".
         return length == 0 || length > 0 && char.IsControl(text[0]) ? null : text.ToString(0, Math.Max(1, length));
     }
 

@@ -7,7 +7,7 @@ namespace Soundboard.App.ViewModels;
 
 internal enum SoundState { Idle, Loading, Playing }
 
-/// <summary>Un sonido de la biblioteca. Si es favorito, el mismo objeto aparece en las dos secciones.</summary>
+/// <summary>A sound in the library. If it is a favorite, the same object appears in both sections.</summary>
 internal sealed class SoundItem : Observable
 {
     private static Localizer L => Localizer.Instance;
@@ -37,7 +37,7 @@ internal sealed class SoundItem : Observable
     public ICommand TrimCommand { get; }
     public ICommand DeleteCommand { get; }
 
-    /// <summary>Null hasta que se ha podido leer.</summary>
+    /// <summary>Null until it has been read.</summary>
     public TimeSpan? Duration
     {
         get => _duration;

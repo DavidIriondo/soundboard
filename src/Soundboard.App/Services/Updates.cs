@@ -4,7 +4,7 @@ using Velopack.Sources;
 
 namespace Soundboard.App.Services;
 
-/// <summary>Versiones nuevas. Solo funciona con la aplicación instalada, no al ejecutarla desde el código.</summary>
+/// <summary>New versions. Only works when the application is installed, not when run from source.</summary>
 internal sealed class Updates
 {
     private UpdateManager? _manager;
@@ -13,7 +13,7 @@ internal sealed class Updates
     public static string CurrentVersion { get; } =
         typeof(Updates).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion.Split('+')[0];
 
-    /// <summary>Devuelve el número de la versión nueva, o null si no hay o no se puede saber.</summary>
+    /// <summary>Returns the number of the new version, or null if there is none or it cannot be known.</summary>
     public async Task<string?> CheckAsync()
     {
         try
@@ -28,12 +28,12 @@ internal sealed class Updates
         }
         catch (Exception)
         {
-            // Sin conexión o sin acceso: no es un problema del usuario; se volverá a mirar al abrir la app.
+            // No connection or no access: not the user's problem; it is checked again next time the app opens.
             return null;
         }
     }
 
-    /// <summary>Descarga la versión nueva y la deja lista para instalarse al cerrar la aplicación.</summary>
+    /// <summary>Downloads the new version and leaves it ready to install when the application closes.</summary>
     public async Task<bool> PrepareAsync()
     {
         try

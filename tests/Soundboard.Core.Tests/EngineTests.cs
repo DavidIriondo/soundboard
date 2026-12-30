@@ -7,7 +7,7 @@ public class EngineTests
     private sealed class FakeOutput(int rate = 48000) : IAudioOutput
     {
         private IAudioSource? _source;
-        public string Name => "salida";
+        public string Name => "output";
         public int SampleRate => rate;
         public TimeSpan BufferDuration => TimeSpan.FromHours(1);
         public event Action<Exception?>? Failed;
@@ -28,7 +28,7 @@ public class EngineTests
     private sealed class FakeInput : IAudioInput
     {
         private AudioCapturedHandler? _handler;
-        public string Name => "micro";
+        public string Name => "mic";
         public int SampleRate => 48000;
         public event Action<Exception?>? Failed;
         public void Start(AudioCapturedHandler onCaptured) => _handler = onCaptured;
@@ -61,11 +61,11 @@ public class EngineTests
     {
         var data = new float[frames];
         Array.Fill(data, value);
-        return new AudioClip("prueba", rate, data, data);
+        return new AudioClip("test", rate, data, data);
     }
 
     [Fact]
-    public void El_cable_lleva_micro_y_sonido_y_los_auriculares_solo_sonido()
+    public void The_cable_carries_mic_and_sound_and_the_headphones_only_sound()
     {
                 _engine.Play(Constant(0.25f));
         _mic.Push(0.5f);
@@ -74,7 +74,7 @@ public class EngineTests
     }
 
     [Fact]
-    public void Los_volumenes_son_independientes()
+    public void The_volumes_are_independent()
     {
         _engine.CableVolume = 0.5f;
         _engine.HeadphonesVolume = 0.1f;
@@ -86,7 +86,7 @@ public class EngineTests
     }
 
     [Fact]
-    public void Parar_apaga_el_sonido_sin_salto_y_deja_el_micro()
+    public void Stopping_fades_the_sound_without_a_jump_and_keeps_the_mic()
     {
                 _engine.Play(Constant(0.4f));
         _headphones.Pull();
@@ -103,7 +103,7 @@ public class EngineTests
     }
 
     [Fact]
-    public void La_mezcla_nunca_satura()
+    public void The_mix_never_clips()
     {
                 _engine.CableVolume = 2;
         _engine.Play(Constant(1f));
@@ -112,12 +112,12 @@ public class EngineTests
     }
 
     [Fact]
-    public void Un_sonido_a_44100_conserva_duracion_y_forma()
+    public void A_sound_at_44100_keeps_its_duration_and_shape()
     {
-        // 1 s de un tono de 1 kHz a 44100 debe salir como 1 s del mismo tono a 48000.
+        // 1 s of a 1 kHz tone at 44100 must come out as 1 s of the same tone at 48000.
         var data = new float[44100];
         for (int i = 0; i < data.Length; i++) data[i] = 0.5f * (float)Math.Sin(2 * Math.PI * 1000 * i / 44100);
-        _engine.Play(new AudioClip("tono", 44100, data, data));
+        _engine.Play(new AudioClip("tone", 44100, data, data));
 
         var output = new List<float>();
         while (output.Count < 48000) output.AddRange(_headphones.Pull().Where((_, i) => i % 2 == 0));
@@ -129,7 +129,7 @@ public class EngineTests
     }
 
     [Fact]
-    public void La_escucha_privada_no_llega_al_cable()
+    public void Private_listening_does_not_reach_the_cable()
     {
         _engine.Play(Constant(0.4f));
         _cable.Pull();
@@ -141,7 +141,7 @@ public class EngineTests
     }
 
     [Fact]
-    public void Los_auriculares_tampoco_saturan()
+    public void The_headphones_never_clip_either()
     {
         _engine.HeadphonesVolume = 2;
         _engine.Play(Constant(1f));
@@ -149,7 +149,7 @@ public class EngineTests
     }
 
     [Fact]
-    public void Informa_de_la_posicion_y_del_nivel_del_cable()
+    public void Reports_the_position_and_the_cable_level()
     {
         _engine.Play(Constant(0.5f));
         _cable.Pull(24000);
@@ -160,7 +160,7 @@ public class EngineTests
     }
 
     [Fact]
-    public async Task Si_fallan_los_auriculares_el_cable_sigue_y_se_pueden_cambiar()
+    public async Task If_the_headphones_fail_the_cable_carries_on_and_they_can_be_changed()
     {
         var failed = new TaskCompletionSource<DeviceRole>();
         _engine.DeviceFailed += (role, _) => failed.TrySetResult(role);
@@ -178,7 +178,7 @@ public class EngineTests
     }
 
     [Fact]
-    public void Cambiar_el_cable_mantiene_micro_y_volumenes()
+    public void Changing_the_cable_keeps_the_mic_and_the_volumes()
     {
         _engine.MicVolume = 0.5f;
         var other = new FakeOutput(44100);
@@ -190,7 +190,7 @@ public class EngineTests
     }
 
     [Fact]
-    public void Sin_micro_el_sonido_sigue_llegando_al_cable()
+    public void Without_a_mic_the_sound_still_reaches_the_cable()
     {
         _engine.SetMic(null);
         Assert.True(_mic.Disposed);
@@ -199,7 +199,7 @@ public class EngineTests
     }
 
     [Fact]
-    public void Un_tramo_mide_lo_pedido_y_no_empieza_ni_acaba_con_un_salto()
+    public void A_range_has_the_requested_length_and_no_jump_at_either_end()
     {
         var slice = Constant(0.5f).Slice(TimeSpan.FromSeconds(0.2), TimeSpan.FromSeconds(0.7));
         Assert.Equal(24000, slice.Frames);

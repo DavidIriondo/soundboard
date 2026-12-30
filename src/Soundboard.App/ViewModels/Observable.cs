@@ -16,7 +16,7 @@ internal abstract class Observable : INotifyPropertyChanged
         return true;
     }
 
-    /// <summary>Con null avisa de que ha cambiado todo; se usa al cambiar de idioma.</summary>
+    /// <summary>With null it says that everything has changed; used when switching language.</summary>
     protected void Notify(string? name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 }
 

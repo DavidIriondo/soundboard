@@ -3,7 +3,7 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <AssemblyName>soundboard</AssemblyName>
-    <!-- Sin compilación por niveles no hay parones de JIT en los hilos de audio. -->
+    <!-- Without tiered compilation there are no JIT pauses on the audio threads. -->
     <TieredCompilation>false</TieredCompilation>
   </PropertyGroup>
   <ItemGroup>

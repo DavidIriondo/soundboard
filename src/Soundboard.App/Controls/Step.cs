@@ -3,7 +3,7 @@ using System.Windows.Controls;
 
 namespace Soundboard.App.Controls;
 
-/// <summary>Un paso numerado de la guía.</summary>
+/// <summary>A numbered step of the guide.</summary>
 internal sealed class Step : DockPanel
 {
     public static readonly DependencyProperty TextProperty = DependencyProperty.Register(nameof(Text), typeof(string), typeof(Step),

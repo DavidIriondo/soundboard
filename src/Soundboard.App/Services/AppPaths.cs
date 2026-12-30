@@ -3,23 +3,23 @@ using System.IO;
 namespace Soundboard.App.Services;
 
 /// <summary>
-/// Único sitio donde se decide en qué carpetas trabaja la aplicación. Ninguna puede estar en
-/// %LOCALAPPDATA%\DavidIriondo.Soundboard: es la del programa y se borra al desinstalar.
+/// The only place that decides which folders the application works in. None of them may be inside
+/// %LOCALAPPDATA%\DavidIriondo.Soundboard: that one belongs to the program and is deleted on uninstall.
 /// </summary>
 internal sealed class AppPaths(string? dataFolder = null)
 {
-    /// <summary>Configuración del usuario.</summary>
+    /// <summary>User settings.</summary>
     public string DataFolder { get; } = dataFolder ??
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Soundboard");
 
     public string SettingsFile => Path.Combine(DataFolder, "settings.json");
 
-    /// <summary>Biblioteca que se usa mientras el usuario no elija otra.</summary>
+    /// <summary>Library used until the user picks another one.</summary>
     public string DefaultLibraryFolder { get; } = dataFolder != null
-        ? Path.Combine(dataFolder, "Biblioteca")
+        ? Path.Combine(dataFolder, "Library")
         : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyMusic), "Soundboard");
 
-    /// <summary>Crea la biblioteca por defecto. Devuelve null si no se puede, y entonces la elige el usuario.</summary>
+    /// <summary>Creates the default library. Returns null if it cannot, and then the user picks one.</summary>
     public string? CreateDefaultLibrary()
     {
         try

@@ -18,8 +18,8 @@ public partial class App : Application
         base.OnStartup(e);
         GCSettings.LatencyMode = GCLatencyMode.SustainedLowLatency;
 
-        // --datos <carpeta> usa otra configuración; sirve para hacer pruebas sin tocar la del usuario.
-        int option = Array.IndexOf(e.Args, "--datos");
+        // --data <folder> uses another configuration, to run tests without touching the user's.
+        int option = Array.IndexOf(e.Args, "--data");
         string? dataFolder = option >= 0 && option + 1 < e.Args.Length ? e.Args[option + 1] : null;
         var paths = new AppPaths(dataFolder);
         var store = new SettingsStore(paths);
@@ -27,14 +27,14 @@ public partial class App : Application
         Localizer.Instance.SetLanguage(settings.Language);
 
         ThemeManager.Start(this, settings.Theme);
-        // Después del tema, porque los estilos propios parten de los de Fluent.
+        // After the theme, because our own styles build on the Fluent ones.
         Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/Soundboard;component/Themes/Controls.xaml", UriKind.Relative) });
 
-        // Dos copias a la vez enviarían la voz por duplicado.
+        // Two copies at once would send the voice twice.
         _instance = new Mutex(true, dataFolder == null ? "Soundboard.SingleInstance" : "Soundboard.SingleInstance.Test", out bool isFirst);
         if (!isFirst)
         {
-            // Se suelta ya: si no, este aviso abierto impediría volver a abrir la aplicación.
+            // Released now: otherwise this open message would prevent the application from being opened again.
             _instance.Dispose();
             MessageBox.Show(Localizer.Instance["AlreadyOpen"], "Soundboard", MessageBoxButton.OK, MessageBoxImage.Information);
             Shutdown();

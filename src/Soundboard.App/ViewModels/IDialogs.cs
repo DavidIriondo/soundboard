@@ -3,22 +3,22 @@ using Soundboard.Core;
 
 namespace Soundboard.App.ViewModels;
 
-/// <summary>Ventanas que el modelo necesita abrir. Las implementa la ventana principal.</summary>
+/// <summary>Windows the model needs to open. The main window implements them.</summary>
 internal interface IDialogs
 {
     string? PickFolder(string? current);
     IReadOnlyList<string> PickSounds();
     bool ConfirmDelete(string name, bool permanently);
 
-    /// <summary>Devuelve la ruta del recorte guardado, o null si se ha cancelado.</summary>
+    /// <summary>Returns the path of the saved clip, or null if cancelled.</summary>
     string? Trim(SoundItem item, AudioClip clip);
 
-    /// <summary>Devuelve false si se ha cancelado. Un atajo null quita el que había.</summary>
+    /// <summary>Returns false if cancelled. A null shortcut removes the existing one.</summary>
     bool PickShortcut(ShortcutViewModel model, out Shortcut? shortcut);
 
     void ShowSettings();
     void ShowGuide();
 
-    /// <summary>Desplaza la lista hasta un sonido y le da el foco.</summary>
+    /// <summary>Scrolls the list to a sound and gives it the focus.</summary>
     void Reveal(SoundItem item);
 }

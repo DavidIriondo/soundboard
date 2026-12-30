@@ -6,10 +6,10 @@ using Soundboard.Core;
 
 namespace Soundboard.App.ViewModels;
 
-/// <summary>Recorte de un sonido por tiempos. Lo que se escucha aquí nunca llega a los demás.</summary>
+/// <summary>Trims a sound by time. What is heard here never reaches the others.</summary>
 internal sealed class TrimViewModel : Observable, IDisposable
 {
-    /// <summary>El clip más corto que se puede marcar, en segundos. Los tiempos van de décima en décima.</summary>
+    /// <summary>The shortest clip that can be marked, in seconds. Times go in steps of a tenth.</summary>
     public const double MinLength = 0.1;
 
     private static Localizer L => Localizer.Instance;
@@ -30,7 +30,7 @@ internal sealed class TrimViewModel : Observable, IDisposable
         _clip = clip;
         SoundName = name;
         CanListen = canListen;
-        // Hacia abajo, para no pasarse del final del sonido.
+        // Rounded down, so as not to go past the end of the sound.
         Duration = Math.Max(MinLength, Math.Floor(clip.Duration.TotalSeconds * 10 + 1e-6) / 10);
         _end = Duration;
         _name = library.FreeName(L.Format("DefaultClipName", name));
@@ -53,7 +53,7 @@ internal sealed class TrimViewModel : Observable, IDisposable
         set => Change(ref _end, value, _start + MinLength, Duration, nameof(End), nameof(EndText));
     }
 
-    /// <summary>Un tiempo que no se entiende se descarta y vuelve a verse el anterior.</summary>
+    /// <summary>A time that cannot be understood is discarded and the previous one is shown again.</summary>
     public string StartText
     {
         get => Text(_start);
@@ -104,7 +104,7 @@ internal sealed class TrimViewModel : Observable, IDisposable
 
     public string ListenText => L[IsListening ? "Stop" : "Listen"];
 
-    /// <summary>Segundo del sonido original por el que va la escucha; negativo si está parada.</summary>
+    /// <summary>Second of the original sound being listened to; negative when stopped.</summary>
     public double Position
     {
         get => _position;
@@ -132,7 +132,7 @@ internal sealed class TrimViewModel : Observable, IDisposable
         Position = -1;
     }
 
-    /// <summary>Devuelve la ruta del clip, o null si no se ha guardado y <see cref="Error"/> dice por qué.</summary>
+    /// <summary>Returns the path of the clip, or null if it was not saved and <see cref="Error"/> says why.</summary>
     public async Task<string?> SaveAsync()
     {
         if (_isSaving) return null;
@@ -168,7 +168,7 @@ internal sealed class TrimViewModel : Observable, IDisposable
 
     public void Dispose() => StopListening();
 
-    // Con el final sin tocar se conserva el sonido entero, no solo hasta la última décima.
+    // With the end untouched, the whole sound is kept, not just up to the last tenth.
     private AudioClip Selected() =>
         _clip.Slice(TimeSpan.FromSeconds(_start), _end >= Duration ? _clip.Duration : TimeSpan.FromSeconds(_end));
 

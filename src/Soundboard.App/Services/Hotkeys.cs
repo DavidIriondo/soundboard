@@ -4,21 +4,21 @@ using System.Windows.Interop;
 
 namespace Soundboard.App.Services;
 
-/// <summary>Atajos que funcionan aunque la aplicación no esté delante.</summary>
+/// <summary>Shortcuts that work even when the application is not in front.</summary>
 internal interface IHotkeys : IDisposable
 {
     event Action<Shortcut>? Pressed;
 
-    /// <summary>Sustituye los atajos activos y devuelve los que ya tiene otro programa.</summary>
+    /// <summary>Replaces the active shortcuts and returns those already taken by another program.</summary>
     IReadOnlyList<Shortcut> Use(IEnumerable<Shortcut> shortcuts);
 
-    /// <summary>Dice si ningún otro programa lo tiene.</summary>
+    /// <summary>Says whether no other program has it.</summary>
     bool IsFree(Shortcut shortcut);
 }
 
 /// <summary>
-/// Usa el registro de atajos de Windows, que no lee el teclado ni toca el juego. A cambio,
-/// la combinación deja de llegar a los demás programas mientras esté registrada.
+/// Uses the Windows hotkey registration, which does not read the keyboard or touch the game.
+/// In exchange, the combination stops reaching other programs while it is registered.
 /// </summary>
 internal sealed class WindowsHotkeys : IHotkeys
 {
@@ -72,7 +72,7 @@ internal sealed class WindowsHotkeys : IHotkeys
         return 0;
     }
 
-    // Los valores de ModifierKeys coinciden con los MOD_ de Windows.
+    // The values of ModifierKeys match the Windows MOD_ ones.
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool RegisterHotKey(nint window, int id, uint modifiers, uint key);

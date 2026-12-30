@@ -1,6 +1,6 @@
 namespace Soundboard.Core;
 
-/// <summary>Volumen que cambia en rampa a lo largo de un bloque, sin chasquidos.</summary>
+/// <summary>Volume that ramps across a block, without clicks.</summary>
 internal sealed class SmoothGain
 {
     private volatile float _target = 1;

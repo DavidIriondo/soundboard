@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Soundboard: diseño de la interfaz</title>
+<title>Soundboard: interface design</title>
 <style>
-/* Tokens: en WPF serán recursos de un ResourceDictionary por tema. */
+/* Tokens: in WPF they will be resources of one ResourceDictionary per theme. */
 :root {
   --desk:#dfe4e5; --window:#f4f6f6; --surface:#ffffff; --hover:#eaeeef; --line:#d5dbdc; --control:#7c878a;
   --text:#1a2022; --muted:#566164; --accent:#0f6070; --on-accent:#ffffff; --playing:#dcecef;
@@ -28,12 +28,12 @@ h2,h3 { font-size:16px; line-height:22px; font-weight:600; }
 .icon { font:16px/1 "Segoe Fluent Icons","Segoe MDL2 Assets"; }
 :focus-visible { outline:2px solid var(--text); outline-offset:2px; }
 
-/* Controles del prototipo, fuera de la aplicación */
+/* Prototype controls, outside the application */
 .demo { max-width:1000px; margin:0 auto 14px; display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; color:var(--muted); }
 .demo label { display:flex; gap:8px; align-items:center; }
 .demo select { padding:4px 8px; background:var(--surface); border:1px solid var(--line); border-radius:4px; }
 
-/* Ventana */
+/* Window */
 .window { container-type:inline-size; position:relative; display:flex; flex-direction:column; width:1000px; max-width:100%; height:660px;
   min-height:480px; margin:0 auto; background:var(--window); border:1px solid var(--control); border-radius:8px; overflow:hidden; resize:both; }
 .titlebar { flex:none; display:flex; align-items:center; height:32px; padding-left:16px; font-size:12px; }
@@ -84,7 +84,7 @@ h2,h3 { font-size:16px; line-height:22px; font-weight:600; }
 .bar { flex:1; height:4px; border-radius:2px; background:var(--line); overflow:hidden; }
 .bar i { display:block; height:100%; width:0; background:var(--accent); }
 
-/* Quién oye qué */
+/* Who hears what */
 .mix { min-height:0; overflow:auto; display:flex; flex-direction:column; padding:8px 20px 12px; background:var(--surface); border-left:1px solid var(--line); }
 .listener { padding-bottom:20px; }
 .listener + .listener { padding-top:20px; border-top:1px solid var(--line); }
@@ -102,10 +102,10 @@ h2,h3 { font-size:16px; line-height:22px; font-weight:600; }
 .volume .tick { width:1px; height:4px; margin:0 auto; background:var(--control); }
 .settings-link { justify-content:flex-start; background:transparent; border-color:transparent; margin-left:-12px; }
 
-/* Ajustes */
+/* Settings */
 dialog { width:500px; max-width:calc(100% - 32px); max-height:calc(100% - 32px); padding:0; color:var(--text); background:var(--window); border:1px solid var(--control); border-radius:8px; }
 
-/* Acciones de cada sonido */
+/* Actions of each sound */
 .cell { position:relative; display:grid; }
 .cell .act { position:absolute; bottom:4px; width:28px; min-height:28px; padding:0; background:transparent; border-color:transparent; opacity:0; }
 .cell .act .icon { font-size:14px; }
@@ -125,7 +125,7 @@ dialog { width:500px; max-width:calc(100% - 32px); max-height:calc(100% - 32px);
 #remove { width:420px; }
 .links { margin-top:auto; padding-top:16px; display:grid; justify-items:start; }
 
-/* Guía de uso */
+/* User guide */
 #guide { width:600px; height:600px; }
 #guide form { height:100%; display:flex; flex-direction:column; }
 .guide-head { flex:none; padding:20px 24px 0; border-bottom:1px solid var(--line); }
@@ -143,7 +143,7 @@ dialog { width:500px; max-width:calc(100% - 32px); max-height:calc(100% - 32px);
 .guide-body dt { font-weight:600; }
 .guide-body dd { margin:0 0 12px; color:var(--muted); }
 
-/* Recortar */
+/* Trim */
 .source { color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .times { display:flex; justify-content:space-between; gap:16px; }
 .times .field { width:112px; }
@@ -152,7 +152,7 @@ dialog { width:500px; max-width:calc(100% - 32px); max-height:calc(100% - 32px);
 .range { position:relative; height:28px; --a:0%; --b:100%; }
 .range .rail, .range .chosen, .range .head { position:absolute; top:12px; height:4px; border-radius:2px; pointer-events:none; }
 .range .rail { left:0; right:0; background:var(--line); }
-/* Los tiradores miden 20 px: el centro va de 10 px a (ancho - 10 px). */
+/* The handles are 20 px wide: the center goes from 10 px to (width - 10 px). */
 .range .chosen { left:calc(10px + (100% - 20px) * var(--a)); right:calc(10px + (100% - 20px) * (1 - var(--b))); background:var(--accent); }
 .range .head { top:4px; width:2px; height:20px; left:calc(9px + (100% - 20px) * var(--p)); background:var(--text); }
 .range input { position:absolute; inset:4px 0 auto; width:100%; height:20px; margin:0; background:none; appearance:none; pointer-events:none; }
@@ -191,82 +191,82 @@ dialog::backdrop { background:rgb(0 0 0 / .35); }
 <body>
 
 <div class="demo">
-  <span>Controles del prototipo:</span>
-  <label>Situación
+  <span>Prototype controls:</span>
+  <label>Situation
     <select id="state">
-      <option value="normal">Uso normal</option>
-      <option value="first">Primera vez, sin carpeta</option>
-      <option value="empty">Biblioteca vacía</option>
-      <option value="lost">Auriculares desconectados</option>
+      <option value="normal">Normal use</option>
+      <option value="first">First run, no folder</option>
+      <option value="empty">Empty library</option>
+      <option value="lost">Headphones disconnected</option>
     </select></label>
-  <label>Tema
-    <select id="theme"><option value="light">Claro</option><option value="dark">Oscuro</option></select></label>
+  <label>Theme
+    <select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
 </div>
 
-<main class="window" aria-label="Ventana de Soundboard">
+<main class="window" aria-label="Soundboard window">
   <div class="titlebar" aria-hidden="true"><span>Soundboard</span><span class="icon">&#xE921;</span><span class="icon">&#xE922;</span><span class="icon">&#xE8BB;</span></div>
 
   <div class="notice" id="notice" role="alert" hidden>
     <span class="icon" aria-hidden="true">&#xE7BA;</span>
-    <p>Los auriculares se han desconectado. Los demás te siguen oyendo.</p>
-    <button class="button" data-settings>Elegir otros</button>
+    <p>Your headphones are disconnected. Others can still hear you.</p>
+    <button class="button" data-settings>Choose another</button>
   </div>
 
   <div class="body">
-    <section class="library" aria-label="Sonidos">
+    <section class="library" aria-label="Sounds">
       <div class="toolbar" id="toolbar">
         <div class="search"><span class="icon" aria-hidden="true">&#xE721;</span>
-          <input id="search" type="text" placeholder="Buscar un sonido (Ctrl+F)" aria-label="Buscar un sonido"></div>
-        <button class="button" id="add"><span class="icon" aria-hidden="true">&#xE710;</span>Añadir sonidos</button>
+          <input id="search" type="text" placeholder="Search sounds (Ctrl+F)" aria-label="Search sounds"></div>
+        <button class="button" id="add"><span class="icon" aria-hidden="true">&#xE710;</span>Add sounds</button>
         <input type="file" id="files" accept=".mp3,.wav" multiple hidden>
       </div>
       <div class="shelves" id="shelves">
         <section class="shelf" id="favs-shelf" aria-labelledby="favs-title">
-          <h2 id="favs-title">Favoritos <span id="favs-count"></span></h2>
-          <p class="hint" id="favs-hint">Pulsa la estrella de un sonido para tenerlo aquí.</p>
+          <h2 id="favs-title">Favorites <span id="favs-count"></span></h2>
+          <p class="hint" id="favs-hint">Select the star on a sound to keep it here.</p>
           <div class="sounds" id="favs"></div>
         </section>
         <section class="shelf" aria-labelledby="all-title">
-          <h2 id="all-title">Biblioteca <span id="all-count"></span></h2>
+          <h2 id="all-title">Library <span id="all-count"></span></h2>
           <div class="sounds" id="all"></div>
         </section>
       </div>
       <div class="empty" id="empty" hidden><h2></h2><p></p><button class="button primary"></button></div>
       <div class="status" id="status" role="status" hidden><span class="icon" aria-hidden="true">&#xE946;</span><span id="status-text"></span></div>
       <div class="player">
-        <div class="title idle" id="title">Nada en reproducción</div>
-        <button class="button primary" id="stop" title="Parar (Esc)" disabled><span class="icon" aria-hidden="true">&#xEE95;</span>Parar</button>
+        <div class="title idle" id="title">Nothing playing</div>
+        <button class="button primary" id="stop" title="Stop (Esc)" disabled><span class="icon" aria-hidden="true">&#xEE95;</span>Stop</button>
         <div class="track"><span id="now">0:00</span><div class="bar"><i id="progress"></i></div><span id="total">0:00</span></div>
       </div>
     </section>
 
-    <aside class="mix" aria-label="Volúmenes">
+    <aside class="mix" aria-label="Volumes">
       <section class="listener">
-        <h2>Los demás oyen</h2>
-        <p class="device">Por CABLE Input</p>
+        <h2>Others hear</h2>
+        <p class="device">Through CABLE Input</p>
         <div class="bar meter" aria-hidden="true"><i id="meter"></i></div>
-        <p class="signal" id="signal">Sin señal</p>
+        <p class="signal" id="signal">No signal</p>
         <div class="volume">
-          <div class="row"><label for="v-mic">Tu voz</label><span class="right"><output id="o-mic">100 %</output>
-            <button class="button mute" id="mute" aria-pressed="false" aria-label="Silenciar tu voz" title="Silenciar tu voz"><span class="icon" aria-hidden="true">&#xE720;</span></button></span></div>
+          <div class="row"><label for="v-mic">Your voice</label><span class="right"><output id="o-mic">100%</output>
+            <button class="button mute" id="mute" aria-pressed="false" aria-label="Mute your voice" title="Mute your voice"><span class="icon" aria-hidden="true">&#xE720;</span></button></span></div>
           <input type="range" id="v-mic" min="0" max="200" step="5" value="100"><div class="tick"></div>
         </div>
         <div class="volume">
-          <div class="row"><label for="v-cable">Sonidos</label><output id="o-cable">100 %</output></div>
+          <div class="row"><label for="v-cable">Sounds</label><output id="o-cable">100%</output></div>
           <input type="range" id="v-cable" min="0" max="200" step="5" value="100"><div class="tick"></div>
         </div>
       </section>
       <section class="listener">
-        <h2>Tú oyes</h2>
-        <p class="device" id="hp-device">Por HyperX Cloud III S Wireless</p>
+        <h2>You hear</h2>
+        <p class="device" id="hp-device">Through HyperX Cloud III S Wireless</p>
         <div class="volume">
-          <div class="row"><label for="v-hp">Sonidos</label><output id="o-hp">65 %</output></div>
+          <div class="row"><label for="v-hp">Sounds</label><output id="o-hp">65%</output></div>
           <input type="range" id="v-hp" min="0" max="200" step="5" value="65"><div class="tick"></div>
         </div>
       </section>
       <div class="links">
-        <button class="button settings-link" id="open-guide"><span class="icon" aria-hidden="true">&#xE897;</span>Guía de uso</button>
-        <button class="button settings-link" data-settings><span class="icon" aria-hidden="true">&#xE713;</span>Ajustes</button>
+        <button class="button settings-link" id="open-guide"><span class="icon" aria-hidden="true">&#xE897;</span>User guide</button>
+        <button class="button settings-link" data-settings><span class="icon" aria-hidden="true">&#xE713;</span>Settings</button>
       </div>
     </aside>
   </div>
@@ -275,144 +275,144 @@ dialog::backdrop { background:rgb(0 0 0 / .35); }
 <dialog id="settings" aria-labelledby="settings-title">
   <form method="dialog">
     <div class="settings">
-      <h2 id="settings-title">Ajustes</h2>
-      <div class="field"><label for="d-mic">Tu micrófono</label>
+      <h2 id="settings-title">Settings</h2>
+      <div class="field"><label for="d-mic">Your microphone</label>
         <select id="d-mic"><option>HyperX Cloud III S Wireless</option><option>XWF 1080P PC Camera</option><option>Realtek Audio</option></select></div>
-      <div class="field"><label for="d-cable">Cable virtual</label>
+      <div class="field"><label for="d-cable">Virtual cable</label>
         <select id="d-cable"><option>CABLE Input (VB-Audio Virtual Cable)</option></select>
-        <small>Lleva tu voz y los sonidos a los demás.</small></div>
-      <div class="field"><label for="d-hp">Tus auriculares</label>
+        <small>Carries your voice and the sounds to others.</small></div>
+      <div class="field"><label for="d-hp">Your headphones</label>
         <select id="d-hp"><option>HyperX Cloud III S Wireless</option><option>Realtek Audio</option></select></div>
-      <div class="field"><span>Carpeta de la biblioteca</span>
-        <div class="pathrow"><div class="path">C:\Users\david\dev\projects\Sounboard music library</div><button class="button" type="button">Cambiar</button></div></div>
-      <div class="field"><label for="d-buf">Protección contra cortes</label>
-        <select id="d-buf" aria-describedby="d-buf-help"><option>Normal (40 ms de retraso)</option><option>Alta (80 ms de retraso)</option></select>
-        <small id="d-buf-help">Guarda un poco de audio por adelantado para que no haya saltos si el PC va cargado. Usa Normal y cambia a Alta solo si se oyen cortes: tu voz llegará un poco más tarde.</small></div>
-      <div class="field"><label for="d-lang">Idioma</label>
-        <select id="d-lang"><option>Igual que Windows</option><option lang="es">Español</option><option lang="en">English</option></select></div>
+      <div class="field"><span>Library folder</span>
+        <div class="pathrow"><div class="path">C:\Users\you\Music\Soundboard</div><button class="button" type="button">Change</button></div></div>
+      <div class="field"><label for="d-buf">Dropout protection</label>
+        <select id="d-buf" aria-describedby="d-buf-help"><option>Normal (40 ms delay)</option><option>High (80 ms delay)</option></select>
+        <small id="d-buf-help">Keeps a little audio ready so it doesn’t skip when your PC is busy. Use Normal, and switch to High only if you hear dropouts: your voice will arrive slightly later.</small></div>
+      <div class="field"><label for="d-lang">Language</label>
+        <select id="d-lang"><option>Same as Windows</option><option lang="es">Español</option><option lang="en">English</option></select></div>
     </div>
-    <div class="actions"><button class="button primary">Cerrar</button></div>
+    <div class="actions"><button class="button primary">Close</button></div>
   </form>
 </dialog>
 
 <dialog id="guide" aria-labelledby="guide-title">
   <form method="dialog">
-    <div class="guide-head"><h2 id="guide-title">Guía de uso</h2>
+    <div class="guide-head"><h2 id="guide-title">User guide</h2>
       <div class="tabs" role="tablist">
-        <button type="button" role="tab" id="tab-app" aria-controls="page-app" aria-selected="true">Usar la aplicación</button>
+        <button type="button" role="tab" id="tab-app" aria-controls="page-app" aria-selected="true">Using the app</button>
         <button type="button" role="tab" id="tab-discord" aria-controls="page-discord" aria-selected="false" tabindex="-1">Discord</button>
       </div></div>
     <div class="guide-body" id="page-app" role="tabpanel" aria-labelledby="tab-app" tabindex="0">
-      <h3>Antes de empezar</h3>
+      <h3>Before you start</h3>
       <ol>
-        <li>Instala VB-CABLE desde vb-audio.com/Cable.</li>
-        <li>En Ajustes, elige tu micrófono, CABLE Input como cable virtual y tus auriculares.</li>
-        <li>Elige la carpeta donde quieres guardar tu biblioteca.</li>
+        <li>Install VB-CABLE from vb-audio.com/Cable.</li>
+        <li>In Settings, choose your microphone, CABLE Input as the virtual cable, and your headphones.</li>
+        <li>Choose the folder where you want to keep your library.</li>
       </ol>
-      <h3>Reproducir</h3>
-      <p>Haz clic en un sonido para reproducirlo y otra vez para pararlo. También puedes pararlo con Esc. Suena un solo sonido a la vez.</p>
-      <h3>Favoritos</h3>
-      <p>Pulsa la estrella de un sonido para tenerlo arriba, en Favoritos. Seguirá también en Biblioteca.</p>
-      <h3>Añadir y eliminar</h3>
-      <p>Añadir sonidos copia los MP3 o WAV que elijas a tu biblioteca; los originales se quedan donde estaban. Para eliminar uno, abre su menú con el botón de los tres puntos o con clic derecho. Irá a la Papelera de reciclaje.</p>
-      <h3>Recortar</h3>
-      <p>En el mismo menú, elige Recortar, marca el inicio y el fin y guarda el clip. El sonido original no cambia.</p>
-      <h3>Volúmenes</h3>
-      <p>«Los demás oyen» controla lo que envías. «Tú oyes» controla solo tus auriculares. Haz doble clic en un volumen para volver al 100 %.</p>
+      <h3>Play</h3>
+      <p>Select a sound to play it and select it again to stop it. You can also stop it with Esc. Only one sound plays at a time.</p>
+      <h3>Favorites</h3>
+      <p>Select the star on a sound to keep it at the top, in Favorites. It stays in Library too.</p>
+      <h3>Add and delete</h3>
+      <p>Add sounds copies the MP3 or WAV files you choose to your library; the originals stay where they were. To delete a sound, open its menu with the three-dot button or by right-clicking it. It goes to the Recycle Bin.</p>
+      <h3>Trim</h3>
+      <p>In the same menu, choose Trim, set the start and the end, and save the clip. The original sound doesn’t change.</p>
+      <h3>Volume</h3>
+      <p>“Others hear” controls what you send. “You hear” controls only your headphones. Double-click a volume to go back to 100%.</p>
     </div>
     <div class="guide-body" id="page-discord" role="tabpanel" aria-labelledby="tab-discord" tabindex="0" hidden>
-      <h3>Configurar Discord</h3>
-      <p style="margin-bottom:6px">En Discord, abre Ajustes y entra en Voz y vídeo.</p>
+      <h3>Set up Discord</h3>
+      <p style="margin-bottom:6px">In Discord, open User Settings and go to Voice &amp; Video.</p>
       <ol>
-        <li>En <b>Micrófono</b>, elige CABLE Output (VB-Audio Virtual Cable).</li>
-        <li>En <b>Altavoces</b>, elige tus auriculares, nunca el cable.</li>
-        <li>En <b>Perfil de entrada</b>, elige Estudio.</li>
+        <li>Under <b>Microphone</b>, choose CABLE Output (VB-Audio Virtual Cable).</li>
+        <li>Under <b>Speaker</b>, choose your headphones, never the cable.</li>
+        <li>Under <b>Input Profile</b>, choose Studio.</li>
       </ol>
-      <h3>Comprobar que funciona</h3>
-      <p>Entra en un canal de voz y reproduce un sonido sin hablar. El borde verde de tu avatar debe seguir encendido mientras suena.</p>
-      <h3>Si prefieres el perfil Personalizado</h3>
+      <h3>Check that it works</h3>
+      <p>Join a voice channel and play a sound without talking. The green ring around your avatar should stay on while it plays.</p>
+      <h3>If you prefer the Custom profile</h3>
       <ul>
-        <li>Desactiva Ajustar automáticamente la sensibilidad de entrada y lleva el control al mínimo.</li>
-        <li>Desactiva Actividad de voz avanzada, Cancelación de eco y Control automático de ganancia.</li>
-        <li>En Supresión de ruido, elige Ninguno.</li>
+        <li>Turn off automatic input sensitivity and move the slider to the minimum.</li>
+        <li>Turn off Advanced Voice Activity, Echo Cancellation and Automatic Gain Control.</li>
+        <li>Under Noise Suppression, choose None.</li>
       </ul>
-      <h3>Si algo falla</h3>
+      <h3>If something goes wrong</h3>
       <dl>
-        <dt>El sonido solo se oye cuando hablas, o llega a trozos</dt>
-        <dd>Discord está filtrando lo que no parece voz. Elige el perfil Estudio.</dd>
-        <dt>No te oye nadie</dt>
-        <dd>Comprueba que esta aplicación está abierta y que Discord usa CABLE Output como micrófono.</dd>
-        <dt>Se oye tu ruido de fondo</dt>
-        <dd>Con Estudio, el micrófono está siempre abierto. Silencia tu voz aquí cuando no hables.</dd>
+        <dt>The sound is only heard while you talk, or it breaks up</dt>
+        <dd>Discord is filtering out what doesn’t sound like a voice. Choose the Studio profile.</dd>
+        <dt>Nobody can hear you</dt>
+        <dd>Check that this app is open and that Discord uses CABLE Output as its microphone.</dd>
+        <dt>Your background noise can be heard</dt>
+        <dd>With Studio, the microphone is always open. Mute your voice here when you’re not talking.</dd>
       </dl>
     </div>
-    <div class="actions"><button class="button primary">Cerrar</button></div>
+    <div class="actions"><button class="button primary">Close</button></div>
   </form>
 </dialog>
 
 <dialog id="remove" aria-labelledby="remove-title">
   <form method="dialog">
-    <div class="settings"><h2 id="remove-title">¿Eliminar este sonido?</h2>
+    <div class="settings"><h2 id="remove-title">Delete this sound?</h2>
       <p><b id="remove-name" style="overflow-wrap:anywhere"></b></p>
-      <p>Se moverá a la Papelera de reciclaje. Podrás recuperarlo desde allí.</p></div>
-    <div class="actions"><button class="button" autofocus>Cancelar</button><button class="button danger" type="button" id="remove-ok">Eliminar</button></div>
+      <p>It will be moved to the Recycle Bin. You can restore it from there.</p></div>
+    <div class="actions"><button class="button" autofocus>Cancel</button><button class="button danger" type="button" id="remove-ok">Delete</button></div>
   </form>
 </dialog>
 
 <dialog id="trim" aria-labelledby="trim-title">
   <form id="trim-form">
     <div class="settings">
-      <div><h2 id="trim-title">Recortar</h2><p class="source" id="trim-source"></p></div>
+      <div><h2 id="trim-title">Trim</h2><p class="source" id="trim-source"></p></div>
       <div>
         <div class="times">
-          <div class="field"><label for="t-start">Inicio</label><input type="text" id="t-start" autocomplete="off"></div>
-          <div class="field"><label for="t-end">Fin</label><input type="text" id="t-end" autocomplete="off"></div>
+          <div class="field"><label for="t-start">Start</label><input type="text" id="t-start" autocomplete="off"></div>
+          <div class="field"><label for="t-end">End</label><input type="text" id="t-end" autocomplete="off"></div>
         </div>
         <div class="range" id="range" style="margin-top:12px">
           <div class="rail"></div><div class="chosen"></div>
-          <input type="range" id="r-start" min="0" step="0.1" aria-label="Inicio del clip">
-          <input type="range" id="r-end" min="0" step="0.1" aria-label="Fin del clip">
+          <input type="range" id="r-start" min="0" step="0.1" aria-label="Clip start">
+          <input type="range" id="r-end" min="0" step="0.1" aria-label="Clip end">
           <div class="head" id="head" hidden></div>
         </div>
         <div class="ends"><span>0:00</span><span id="trim-length"></span><span id="trim-total"></span></div>
       </div>
-      <div class="listen"><button class="button" type="button" id="listen"><span class="icon" aria-hidden="true"></span><span></span></button><span>Solo lo oyes tú.</span></div>
-      <div class="field"><label for="t-name">Nombre del clip</label><input type="text" id="t-name" autocomplete="off" aria-describedby="t-error">
+      <div class="listen"><button class="button" type="button" id="listen"><span class="icon" aria-hidden="true"></span><span></span></button><span>Only you can hear it.</span></div>
+      <div class="field"><label for="t-name">Clip name</label><input type="text" id="t-name" autocomplete="off" aria-describedby="t-error">
         <p class="error" id="t-error" role="alert"></p></div>
     </div>
-    <div class="actions"><button class="button" type="button" id="trim-cancel">Cancelar</button><button class="button primary" id="trim-save">Guardar clip</button></div>
+    <div class="actions"><button class="button" type="button" id="trim-cancel">Cancel</button><button class="button primary" id="trim-save">Save clip</button></div>
   </form>
 </dialog>
 
 <section class="notes">
-  <h2>Cómo se construye en WPF</h2>
+  <h2>How it is built in WPF</h2>
   <table>
-    <tr><td>Ventana, temas y tipografía</td><td>Tema Fluent de .NET (<code>ThemeMode="System"</code>), Segoe UI Variable e iconos Segoe Fluent Icons</td></tr>
-    <tr><td>Favoritos y Biblioteca</td><td>Dos <code>ItemsControl</code> con <code>UniformGrid</code>; las columnas se calculan según el ancho</td></tr>
-    <tr><td>Volúmenes, señal y progreso</td><td><code>Slider</code> con marca en 100 y <code>ProgressBar</code></td></tr>
-    <tr><td>Silenciar tu voz</td><td><code>ToggleButton</code></td></tr>
-    <tr><td>Ajustes</td><td><code>Window</code> modal con <code>ComboBox</code> y <code>OpenFolderDialog</code></td></tr>
-    <tr><td>Recortar</td><td><code>Window</code> modal con dos <code>TextBox</code> y un control propio de dos tiradores (<code>Thumb</code>)</td></tr>
-    <tr><td>Menú de cada sonido</td><td><code>ContextMenu</code></td></tr>
-    <tr><td>Añadir y eliminar</td><td><code>OpenFileDialog</code> con selección múltiple y borrado a la Papelera de reciclaje</td></tr>
-    <tr><td>Idioma</td><td>Archivos de recursos <code>.resx</code>, uno por idioma</td></tr>
-    <tr><td>Guía de uso</td><td><code>Window</code> aparte con <code>TabControl</code>, que puede quedarse abierta junto a Discord</td></tr>
-    <tr><td>Aviso de desconexión</td><td><code>Border</code> con texto y botón</td></tr>
+    <tr><td>Window, themes and typography</td><td>.NET Fluent theme (<code>ThemeMode="System"</code>), Segoe UI Variable and Segoe Fluent Icons</td></tr>
+    <tr><td>Favorites and Library</td><td>Two <code>ItemsControl</code> with <code>UniformGrid</code>; the columns depend on the width</td></tr>
+    <tr><td>Volumes, signal and progress</td><td><code>Slider</code> with a mark at 100 and <code>ProgressBar</code></td></tr>
+    <tr><td>Mute your voice</td><td><code>ToggleButton</code></td></tr>
+    <tr><td>Settings</td><td><code>Window</code>, modal, with <code>ComboBox</code> and <code>OpenFolderDialog</code></td></tr>
+    <tr><td>Trim</td><td><code>Window</code>, modal, with two <code>TextBox</code> and a custom control with two handles (<code>Thumb</code>)</td></tr>
+    <tr><td>Menu of each sound</td><td><code>ContextMenu</code></td></tr>
+    <tr><td>Add and delete</td><td><code>OpenFileDialog</code> with multiple selection, and deletion to the Recycle Bin</td></tr>
+    <tr><td>Language</td><td><code>.resx</code> resource files, one per language</td></tr>
+    <tr><td>User guide</td><td><code>Window</code> of its own with <code>TabControl</code>, which can stay open next to Discord</td></tr>
+    <tr><td>Disconnection notice</td><td><code>Border</code> with text and a button</td></tr>
   </table>
 </section>
 
 <script>
 const $ = id => document.getElementById(id);
 const sounds = [
-  ["Alan Silvestri - Portals (From Avengers EndgameAudio Only)",203],["Aplausos",6],["Redoble de tambor",4],["Grillos",5],
-  ["Bocina de aire",2],["Risas del público",7],["Violín triste",12],["Campana de boxeo",3],["Error de Windows XP",2],
-  ["Trombón de fracaso",4],["Puerta que chirría",5],["Música de ascensor",48]
+  ["Alan Silvestri - Portals (From Avengers EndgameAudio Only)",203],["Applause",6],["Drum roll",4],["Crickets",5],
+  ["Air horn",2],["Audience laughter",7],["Sad violin",12],["Boxing bell",3],["Windows XP error",2],
+  ["Fail trombone",4],["Creaky door",5],["Elevator music",48]
 ].map(([name,length]) => ({name,length}));
 let current = null, time = 0, state = "normal";
 const clock = s => Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0");
 
-sounds.forEach(s => s.favorite = ["Aplausos","Bocina de aire"].includes(s.name) || s.name.startsWith("Alan"));
-const fold = text => text.toLocaleLowerCase("es");
+sounds.forEach(s => s.favorite = ["Applause","Air horn"].includes(s.name) || s.name.startsWith("Alan"));
+const fold = text => text.toLocaleLowerCase("en");
 const iconButton = (className, icon, label) => {
   const b = document.createElement("button");
   b.className = "button act " + className;
@@ -431,18 +431,18 @@ function tile(s, list) {
   cell.sound = s;
   b.className = "sound" + (on ? " playing" : "");
   b.title = s.name;
-  b.setAttribute("aria-label", (on ? "Parar " : "Reproducir ") + s.name);
+  b.setAttribute("aria-label", (on ? "Stop " : "Play ") + s.name);
   b.innerHTML = '<span class="name"></span><span class="meta"><span></span><span class="icon" aria-hidden="true"></span></span>';
   b.querySelector(".name").textContent = s.name;
-  b.querySelector(".meta span").textContent = on ? "Sonando" : clock(s.length);
+  b.querySelector(".meta span").textContent = on ? "Playing" : clock(s.length);
   b.querySelector(".icon").textContent = on ? "\uEE95" : "\uE768";
   b.onclick = () => { on ? stop() : play(s); focusSound(s, list); };
-  const fav = iconButton("fav", s.favorite ? "\uE735" : "\uE734", s.favorite ? "Quitar de Favoritos" : "Añadir a Favoritos");
-  fav.setAttribute("aria-label", "Favorito: " + s.name);
+  const fav = iconButton("fav", s.favorite ? "\uE735" : "\uE734", s.favorite ? "Remove from Favorites" : "Add to Favorites");
+  fav.setAttribute("aria-label", "Favorite: " + s.name);
   fav.setAttribute("aria-pressed", s.favorite);
   fav.onclick = () => toggleFavorite(s, list);
-  const more = iconButton("more", "\uE712", "Más opciones");
-  more.setAttribute("aria-label", "Más opciones de " + s.name);
+  const more = iconButton("more", "\uE712", "More options");
+  more.setAttribute("aria-label", "More options for " + s.name);
   more.setAttribute("aria-haspopup", "menu");
   more.onclick = e => { e.stopPropagation(); const r = more.getBoundingClientRect(); openMenu(s, list, r.left, r.bottom + 4, more); };
   cell.oncontextmenu = e => { e.preventDefault(); const r = more.getBoundingClientRect(); e.clientX ? openMenu(s, list, e.clientX, e.clientY, more) : openMenu(s, list, r.left, r.bottom, more); };
@@ -467,9 +467,9 @@ function draw() {
   if (found.length) return;
   const [h,p,b] = $("empty").children;
   [h.textContent, p.textContent, b.textContent, b.onclick] =
-    state === "first" ? ["Elige la carpeta de tu biblioteca", "Aquí aparecerán todos los MP3 y WAV que contenga.", "Elegir carpeta", () => { $("state").value = "normal"; setState("normal"); }]
-    : none ? ["Tu biblioteca está vacía", "Añade archivos MP3 o WAV. Se copiarán a tu carpeta.", "Añadir sonidos", () => $("files").click()]
-    : ["Ningún sonido coincide", "Prueba con otra palabra.", "Borrar búsqueda", () => { $("search").value = ""; draw(); $("search").focus(); }];
+    state === "first" ? ["Choose your library folder", "All the MP3 and WAV files in it will appear here.", "Choose folder", () => { $("state").value = "normal"; setState("normal"); }]
+    : none ? ["Your library is empty", "Add MP3 or WAV files. They’ll be copied to your folder.", "Add sounds", () => $("files").click()]
+    : ["No sounds match", "Try another word.", "Clear search", () => { $("search").value = ""; draw(); $("search").focus(); }];
 }
 function toggleFavorite(s, list) { s.favorite = !s.favorite; draw(); focusSound(s, list, ".fav"); }
 
@@ -492,8 +492,8 @@ function openMenu(s, list, x, y, owner) {
     b.onclick = () => { closeMenu(true); action(); };
     return b;
   };
-  menu.append(item(s.favorite ? "\uE8D9" : "\uE734", s.favorite ? "Quitar de Favoritos" : "Añadir a Favoritos", () => toggleFavorite(s, list)),
-    item("\uE8C6", "Recortar", () => openTrim(s)), document.createElement("hr"), item("\uE74D", "Eliminar", () => askRemove(s)));
+  menu.append(item(s.favorite ? "\uE8D9" : "\uE734", s.favorite ? "Remove from Favorites" : "Add to Favorites", () => toggleFavorite(s, list)),
+    item("\uE8C6", "Trim", () => openTrim(s)), document.createElement("hr"), item("\uE74D", "Delete", () => askRemove(s)));
   menu.onkeydown = e => {
     const items = [...menu.querySelectorAll("button")], i = items.indexOf(document.activeElement);
     if (e.key === "Escape" || e.key === "Tab") { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
@@ -520,10 +520,10 @@ function removeSound() {
   sounds.splice(i, 1);
   $("remove").close();
   removing === current ? stop() : draw();
-  announce("«" + name + "» está en la Papelera de reciclaje.");
+  announce("“" + name + "” was moved to the Recycle Bin.");
   if (sounds.length) focusSound(sounds[Math.min(i, sounds.length - 1)], "all");
 }
-// Nunca se sobrescribe: si el nombre existe, la copia se llama «nombre (2)».
+// Nothing is ever overwritten: if the name exists, the copy is called "name (2)".
 function freeName(name) {
   const taken = n => sounds.some(s => fold(s.name) === fold(n));
   let result = name;
@@ -551,14 +551,14 @@ async function addFiles(files) {
     document.activeElement.scrollIntoView({ block:"nearest" });
   }
   const parts = [];
-  if (added.length) parts.push(added.length === 1 ? "«" + added[0].name + "» se ha añadido a tu biblioteca." : added.length + " sonidos añadidos a tu biblioteca.");
-  if (failed.length) parts.push("No se ha podido leer: " + failed.join(", ") + ".");
+  if (added.length) parts.push(added.length === 1 ? "“" + added[0].name + "” was added to your library." : added.length + " sounds were added to your library.");
+  if (failed.length) parts.push("Couldn’t read: " + failed.join(", ") + ".");
   if (parts.length) announce(parts.join(" "));
 }
 function play(s) { current = s; time = 0; draw(); track(); }
 function stop() { current = null; time = 0; draw(); track(); }
 function track() {
-  $("title").textContent = current ? current.name : "Nada en reproducción";
+  $("title").textContent = current ? current.name : "Nothing playing";
   $("title").classList.toggle("idle", !current);
   $("stop").disabled = !current;
   $("now").textContent = clock(time);
@@ -572,17 +572,17 @@ function setState(value) {
   $("status").hidden = true;
   stop();
   $("notice").hidden = value !== "lost";
-  $("hp-device").textContent = value === "lost" ? "Sin dispositivo" : "Por " + $("d-hp").value;
+  $("hp-device").textContent = value === "lost" ? "No device" : "Through " + $("d-hp").value;
   $("v-hp").disabled = value === "lost";
 }
 for (const id of ["mic","cable","hp"]) {
-  const input = $("v-" + id), show = () => $("o-" + id).textContent = id === "mic" && muted() ? "Silenciada" : input.value + " %";
+  const input = $("v-" + id), show = () => $("o-" + id).textContent = id === "mic" && muted() ? "Muted" : input.value + "%";
   input.oninput = show;
   input.ondblclick = () => { input.value = 100; show(); };
 }
 function muted() { return $("mute").getAttribute("aria-pressed") === "true"; }
 $("mute").onclick = () => {
-  const now = !muted(), label = now ? "Activar tu voz" : "Silenciar tu voz";
+  const now = !muted(), label = now ? "Unmute your voice" : "Mute your voice";
   $("mute").setAttribute("aria-pressed", now);
   $("mute").title = label;
   $("mute").firstElementChild.textContent = now ? "\uEC54" : "\uE720";
@@ -627,14 +627,14 @@ setInterval(() => {
   const sound = current ? $("v-cable").value / 100 * (.35 + Math.random() * .3) : 0;
   const level = Math.min(1, voice + sound);
   $("meter").style.width = level * 100 + "%";
-  $("signal").textContent = sound ? "Se está enviando el sonido" : muted() ? "Sin señal" : "Se está enviando tu voz";
+  $("signal").textContent = sound ? "Sending the sound" : muted() ? "No signal" : "Sending your voice";
 }, 100);
 
-/* Recortar: solo tiempo de inicio y de fin, con décimas */
+/* Trim: only start and end times, with tenths */
 const MIN_CLIP = .1;
 let source = null, from = 0, to = 0, preview = null;
 const tenth = v => Math.round(v * 10) / 10;
-const precise = s => { const t = Math.round(s * 10); return Math.floor(t / 600) + ":" + String(Math.floor(t % 600 / 10)).padStart(2,"0") + "," + t % 10; };
+const precise = s => { const t = Math.round(s * 10); return Math.floor(t / 600) + ":" + String(Math.floor(t % 600 / 10)).padStart(2,"0") + "." + t % 10; };
 function parseTime(text) {
   const m = text.trim().match(/^(?:(\d+):)?(\d+)(?:[.,](\d))?$/);
   return m && !(m[1] && +m[2] > 59) ? (+m[1] || 0) * 60 + +m[2] + (+m[3] || 0) / 10 : null;
@@ -659,9 +659,9 @@ function drawTrim() {
   $("t-start").value = precise(from); $("t-end").value = precise(to);
   $("range").style.setProperty("--a", from / source.length);
   $("range").style.setProperty("--b", to / source.length);
-  // Si los dos tiradores se juntan al final, el de inicio debe poder agarrarse.
+  // If both handles meet at the end, the start one must still be reachable.
   $("r-start").style.zIndex = from > source.length / 2 ? 1 : 0;
-  $("trim-length").textContent = "El clip dura " + (to - from < 60 ? (to - from).toFixed(1).replace(".", ",") + " s" : precise(to - from));
+  $("trim-length").textContent = "The clip lasts " + (to - from < 60 ? (to - from).toFixed(1) + " s" : precise(to - from));
 }
 function listen(on) {
   preview = on ? from : null;
@@ -669,13 +669,13 @@ function listen(on) {
   if (on) $("range").style.setProperty("--p", from / source.length);
   const [icon, text] = $("listen").children;
   icon.textContent = on ? "\uEE95" : "\uE768";
-  text.textContent = on ? "Parar" : "Escuchar";
+  text.textContent = on ? "Stop" : "Listen";
 }
 $("r-start").oninput = e => setStart(+e.target.value);
 $("r-end").oninput = e => setEnd(+e.target.value);
 $("t-start").onchange = e => setStart(parseTime(e.target.value) ?? from);
 $("t-end").onchange = e => setEnd(parseTime(e.target.value) ?? to);
-// Intro confirma el tiempo escrito; no guarda el clip.
+// Enter confirms the typed time; it does not save the clip.
 for (const id of ["t-start","t-end"]) $(id).onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); e.target.onchange(e); } };
 $("listen").onclick = () => listen(preview === null);
 $("trim-cancel").onclick = () => $("trim").close();
@@ -684,9 +684,9 @@ $("t-name").oninput = () => { $("t-error").textContent = ""; $("t-name").removeA
 $("trim-form").onsubmit = e => {
   e.preventDefault();
   const name = $("t-name").value.trim();
-  const problem = !name ? "Escribe un nombre para el clip."
-    : /[\\/:*?"<>|]/.test(name) ? 'El nombre no puede contener \\ / : * ? " < > |'
-    : sounds.some(s => s.name.toLocaleLowerCase("es") === name.toLocaleLowerCase("es")) ? "Ya hay un sonido con ese nombre. Elige otro." : "";
+  const problem = !name ? "Enter a name for the clip."
+    : /[\\/:*?"<>|]/.test(name) ? 'The name can’t contain \\ / : * ? " < > |'
+    : sounds.some(s => s.name.toLocaleLowerCase("en") === name.toLocaleLowerCase("en")) ? "There’s already a sound with that name. Choose another." : "";
   if (problem) {
     $("t-error").textContent = problem;
     $("t-name").setAttribute("aria-invalid", true);
@@ -701,7 +701,7 @@ $("trim-form").onsubmit = e => {
   draw();
   focusSound(clip, "all");
   document.activeElement.scrollIntoView({ block:"nearest" });
-  announce("«" + name + "» se ha guardado en tu biblioteca.");
+  announce("“" + name + "” was saved to your library.");
 };
 setInterval(() => {
   if (preview === null) return;

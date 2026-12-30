@@ -8,8 +8,8 @@ using Soundboard.App.Services;
 namespace Soundboard.App.Localization;
 
 /// <summary>
-/// Textos de la interfaz en el idioma elegido. Están en Strings.resx (inglés) y Strings.es.resx.
-/// Al cambiar de idioma, las ventanas abiertas se actualizan solas.
+/// Interface texts in the chosen language. They live in Strings.resx (English) and Strings.es.resx.
+/// When the language changes, open windows update by themselves.
 /// </summary>
 internal sealed class Localizer : INotifyPropertyChanged
 {
@@ -26,7 +26,7 @@ internal sealed class Localizer : INotifyPropertyChanged
 
     public string Format(string key, params object[] args) => string.Format(Culture, this[key], args);
 
-    /// <summary>Elige entre los textos «clave_One» y «clave_Other». El número es el hueco {0}.</summary>
+    /// <summary>Picks between the "key_One" and "key_Other" texts. The number is the {0} placeholder.</summary>
     public string Count(string key, int count, params object[] more) =>
         Format(key + (count == 1 ? "_One" : "_Other"), [count, .. more]);
 
@@ -45,7 +45,7 @@ internal sealed class Localizer : INotifyPropertyChanged
     };
 }
 
-/// <summary>Texto traducido en XAML: <c>Text="{l:T Settings}"</c>.</summary>
+/// <summary>Translated text in XAML: <c>Text="{l:T Settings}"</c>.</summary>
 [MarkupExtensionReturnType(typeof(string))]
 internal sealed class TExtension(string key) : MarkupExtension
 {

@@ -1,8 +1,8 @@
 namespace Soundboard.Core;
 
 /// <summary>
-/// Cuenta las veces que una salida tardó en leer más de lo que dura su búfer,
-/// que es cuando se produce un corte que el resto del motor no puede ver.
+/// Counts the times an output took longer to read than its buffer lasts,
+/// which causes a dropout that the rest of the engine cannot see.
 /// </summary>
 internal sealed class LateReadDetector(IAudioSource source, IAudioOutput output, TimeProvider time) : IAudioSource
 {

@@ -5,7 +5,7 @@ using Soundboard.App.Services;
 
 namespace Soundboard.App.Themes;
 
-/// <summary>Aplica el tema elegido, o el de Windows: Fluent pone los controles y aquí se eligen los colores propios.</summary>
+/// <summary>Applies the chosen theme, or the Windows one: Fluent provides the controls and our own colors are picked here.</summary>
 internal static class ThemeManager
 {
     private static readonly string[] AccentKeys =
@@ -49,7 +49,7 @@ internal static class ThemeManager
         if (_palette != null) merged.Remove(_palette);
         merged.Add(_palette = palette);
 
-        // Los controles de Fluent usan el color de acento de Windows; aquí, el de la aplicación.
+        // Fluent controls use the Windows accent color; here, the application's.
         if (name == "HighContrast") return;
         var accent = ((SolidColorBrush)palette["AccentBrush"]).Color;
         foreach (var (key, opacity) in new[] { ("Default", 1.0), ("Secondary", 0.9), ("Tertiary", 0.8) })

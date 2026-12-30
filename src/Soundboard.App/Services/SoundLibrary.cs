@@ -7,7 +7,7 @@ namespace Soundboard.App.Services;
 
 internal enum NameProblem { None, Empty, InvalidCharacters, Reserved, Taken }
 
-/// <summary>La carpeta de sonidos del usuario. Nunca sobrescribe un archivo.</summary>
+/// <summary>The user's sound folder. It never overwrites a file.</summary>
 internal sealed class SoundLibrary(string folder)
 {
     private static readonly HashSet<string> ReservedNames = new(
@@ -22,9 +22,9 @@ internal sealed class SoundLibrary(string folder)
         ? Directory.EnumerateFiles(Folder).Where(SoundFile.IsSupported).ToList()
         : [];
 
-    /// <summary>Copia un sonido a la biblioteca y devuelve la ruta de la copia.</summary>
-    /// <remarks>Un archivo que ya está en la biblioteca se devuelve tal cual.</remarks>
-    /// <exception cref="SoundFileException">El archivo no se puede leer o es demasiado largo.</exception>
+    /// <summary>Copies a sound into the library and returns the path of the copy.</summary>
+    /// <remarks>A file that is already in the library is returned as is.</remarks>
+    /// <exception cref="SoundFileException">The file cannot be read or is too long.</exception>
     public string Import(string source)
     {
         source = Path.GetFullPath(source);
@@ -34,7 +34,7 @@ internal sealed class SoundLibrary(string folder)
             throw new SoundFileException(SoundFileError.TooLong, source);
 
         string target = Path.Combine(Folder, FreeName(Path.GetFileNameWithoutExtension(source)) + Path.GetExtension(source));
-        // Se copia con otro nombre para que la lista no muestre un archivo a medias.
+        // Copied under another name so that the list never shows a half-copied file.
         string temporary = target + ".tmp";
         try
         {
@@ -49,7 +49,7 @@ internal sealed class SoundLibrary(string folder)
         return target;
     }
 
-    /// <summary>Guarda un recorte como WAV y devuelve su ruta. El nombre debe haber pasado <see cref="Check"/>.</summary>
+    /// <summary>Saves a trimmed clip as WAV and returns its path. The name must have passed <see cref="Check"/>.</summary>
     public string SaveClip(AudioClip clip, string name)
     {
         string path = Path.Combine(Folder, name.Trim() + ".wav");
@@ -66,7 +66,7 @@ internal sealed class SoundLibrary(string folder)
         return Names().Contains(name) ? NameProblem.Taken : NameProblem.None;
     }
 
-    /// <summary>El propio nombre o, si está ocupado, «nombre (2)», «nombre (3)»...</summary>
+    /// <summary>The name itself or, if taken, "name (2)", "name (3)"...</summary>
     public string FreeName(string name)
     {
         var taken = Names();
@@ -76,8 +76,8 @@ internal sealed class SoundLibrary(string folder)
     }
 
     /// <summary>
-    /// Las unidades de red y las extraíbles no tienen Papelera: ahí eliminar es definitivo
-    /// y hay que decirlo antes.
+    /// Network and removable drives have no Recycle Bin: deleting there is permanent
+    /// and the user must be told first.
     /// </summary>
     public bool HasRecycleBin
     {
@@ -95,7 +95,7 @@ internal sealed class SoundLibrary(string folder)
         }
     }
 
-    /// <summary>Envía el archivo a la Papelera de reciclaje, si la unidad tiene.</summary>
+    /// <summary>Sends the file to the Recycle Bin, if the drive has one.</summary>
     public void Delete(string path)
     {
         if (!File.Exists(path)) return;

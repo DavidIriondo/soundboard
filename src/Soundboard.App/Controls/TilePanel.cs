@@ -3,7 +3,7 @@ using System.Windows.Controls;
 
 namespace Soundboard.App.Controls;
 
-/// <summary>Cuadrícula de casillas iguales con tantas columnas como quepan.</summary>
+/// <summary>Grid of equal tiles with as many columns as fit.</summary>
 internal sealed class TilePanel : Panel
 {
     public double MinTileWidth { get; set; } = 180;

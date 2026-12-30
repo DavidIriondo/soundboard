@@ -5,14 +5,14 @@ using System.Windows.Input;
 
 namespace Soundboard.App.Controls;
 
-/// <summary>Deslizador con dos tiradores para marcar un tramo, en segundos.</summary>
+/// <summary>Slider with two handles to mark a range, in seconds.</summary>
 internal partial class RangeSlider : UserControl
 {
     public static readonly DependencyProperty MaximumProperty = Register(nameof(Maximum), 1);
     public static readonly DependencyProperty StartProperty = Register(nameof(Start), 0, twoWay: true);
     public static readonly DependencyProperty EndProperty = Register(nameof(End), 1, twoWay: true);
 
-    /// <summary>Por dónde va la escucha, o un valor negativo si no se está escuchando.</summary>
+    /// <summary>Current listening position, or a negative value when not listening.</summary>
     public static readonly DependencyProperty PositionProperty = Register(nameof(Position), -1);
 
     private const double ThumbWidth = 20, SmallStep = 0.1, LargeStep = 1;

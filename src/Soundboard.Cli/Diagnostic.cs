@@ -3,7 +3,7 @@ using Soundboard.Core;
 
 namespace Soundboard.Cli;
 
-/// <summary>Prueba de larga duración con los dispositivos reales, sin emitir voz ni sonido.</summary>
+/// <summary>Long test with the real devices, without sending voice or sound.</summary>
 internal static class Diagnostic
 {
     private static readonly TimeSpan Settling = TimeSpan.FromSeconds(30);
@@ -11,8 +11,8 @@ internal static class Diagnostic
     public static int Run(SoundboardEngine engine, TimeSpan duration, Func<string?> failure)
     {
         engine.MicVolume = engine.CableVolume = engine.HeadphonesVolume = 0;
-        Console.WriteLine($"\nDiagnóstico de {duration.TotalMinutes:0.#} min en silencio. Ctrl+C para cancelar.");
-        Console.WriteLine("tiempo    retraso   deriva    cortes (micro/saltos/cable/auriculares)");
+        Console.WriteLine($"\nSilent diagnostic of {duration.TotalMinutes:0.#} min. Ctrl+C to cancel.");
+        Console.WriteLine("time      delay     drift     dropouts (mic/jumps/cable/headphones)");
 
         var clock = Stopwatch.StartNew();
         double min = double.MaxValue, max = double.MinValue;
@@ -34,9 +34,9 @@ internal static class Diagnostic
         }
 
         var end = engine.GetStatus();
-        Console.WriteLine($"\nCortes: {end.Glitches} ({Describe(end)})");
-        if (max >= min) Console.WriteLine($"Retraso del búfer tras los primeros 30 s: de {min:0.0} a {max:0.0} ms");
-        Console.WriteLine($"Deriva corregida al final: {end.ClockDriftPpm:+0;-0;0} ppm");
+        Console.WriteLine($"\nDropouts: {end.Glitches} ({Describe(end)})");
+        if (max >= min) Console.WriteLine($"Buffer delay after the first 30 s: {min:0.0} to {max:0.0} ms");
+        Console.WriteLine($"Drift corrected at the end: {end.ClockDriftPpm:+0;-0;0} ppm");
         return end.Glitches == 0 && end.MicDelay > TimeSpan.Zero ? 0 : 2;
     }
 

@@ -1,20 +1,20 @@
 namespace Soundboard.Core;
 
-/// <summary>Mezcla el micro (mono) con el sonido (estéreo) y evita que la suma sature.</summary>
+/// <summary>Mixes the mic (mono) with the sound (stereo) and keeps the sum from clipping.</summary>
 internal sealed class CableMixer(ClipPlayer clip, SmoothGain micGain, Limiter limiter, int sampleRate) : IAudioSource
 {
     private readonly float[] _voice = new float[sampleRate];
     private volatile DriftCompensatedBuffer? _mic;
     private float _micPeak;
 
-    /// <summary>El micro se puede cambiar o quitar sin parar la salida.</summary>
+    /// <summary>The mic can be changed or removed without stopping the output.</summary>
     public DriftCompensatedBuffer? Mic
     {
         get => _mic;
         set => _mic = value;
     }
 
-    /// <summary>Pico del micro desde la última consulta, ya con su volumen aplicado.</summary>
+    /// <summary>Mic peak since the last query, with its volume already applied.</summary>
     public float TakeMicPeak() => Interlocked.Exchange(ref _micPeak, 0);
 
     public void Read(Span<float> stereo)
@@ -45,7 +45,7 @@ internal sealed class CableMixer(ClipPlayer clip, SmoothGain micGain, Limiter li
     }
 }
 
-/// <summary>Lo que oye el usuario: solo el sonido, sin su micro.</summary>
+/// <summary>What the user hears: only the sound, without their mic.</summary>
 internal sealed class HeadphonesMixer(ClipPlayer clip, Limiter limiter) : IAudioSource
 {
     public void Read(Span<float> stereo)

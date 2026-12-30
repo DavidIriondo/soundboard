@@ -8,13 +8,13 @@
     <NeutralLanguage>en</NeutralLanguage>
     <SatelliteResourceLanguages>en;es</SatelliteResourceLanguages>
     <StartupObject>Soundboard.App.Program</StartupObject>
-    <!-- Con logo, basta con guardarlo aquí: lo usan la ventana, el .exe y el instalador. -->
+    <!-- Once there is a logo, saving it here is enough: the window, the .exe and the installer use it. -->
     <ApplicationIcon Condition="Exists('Assets\Soundboard.ico')">Assets\Soundboard.ico</ApplicationIcon>
-    <!-- De dónde salen las versiones nuevas. Al probar, puede ser una carpeta. -->
+    <!-- Where new versions come from. For testing it can be a folder. -->
     <UpdateSource Condition="'$(UpdateSource)' == ''">https://github.com/DavidIriondo/soundboard</UpdateSource>
-    <!-- Sin compilación por niveles no hay parones de JIT en los hilos de audio. -->
+    <!-- Without tiered compilation there are no JIT pauses on the audio threads. -->
     <TieredCompilation>false</TieredCompilation>
-    <!-- WPF0001: ThemeMode (tema Fluent) aún está marcado como experimental. -->
+    <!-- WPF0001: ThemeMode (Fluent theme) is still marked as experimental. -->
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
   </PropertyGroup>
   <ItemGroup>

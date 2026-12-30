@@ -18,6 +18,6 @@ public abstract class TempFolder : IDisposable
     protected static AudioClip Silence(double seconds = 1)
     {
         var data = new float[(int)(seconds * 8000)];
-        return new AudioClip("silencio", 8000, data, data);
+        return new AudioClip("silence", 8000, data, data);
     }
 }

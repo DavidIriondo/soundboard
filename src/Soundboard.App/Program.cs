@@ -7,7 +7,7 @@ internal static class Program
     [STAThread]
     private static void Main()
     {
-        // Lo primero: al instalar, actualizar o desinstalar, Velopack arranca la app y termina aquí.
+        // This goes first: on install, update or uninstall, Velopack starts the app and ends it here.
         VelopackApp.Build().Run();
 
         var app = new App();
