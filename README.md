@@ -33,7 +33,7 @@ consola con opciones de diagnóstico: `dotnet run -c Release --project src/Sound
 
 ### Publicar una versión
 
-1. Cambia `Version` en `Directory.Build.props`.
+1. Cambia `Version` en `Directory.Build.props`. Cada instalador necesita un número mayor que el anterior.
 2. Genera el instalador, que queda en `publish/installer`:
 
    ```powershell

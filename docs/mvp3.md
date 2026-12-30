@@ -23,7 +23,7 @@ Living list of what goes into the first version that other people can install.
 - [x] Updating or uninstalling does not delete the library
 - [x] Tool: Velopack, through `tools/build-installer.ps1`
 - [x] Announce new versions inside the app and update with one click
-- [ ] Icon, once the logo is ready
+- [x] Icon: the whole robot from 48 px, only the head below that. Source: [design/logo.png](design/logo.png)
 
 Decisions:
 - **Size:** the installer takes 69 MB, .NET included.
