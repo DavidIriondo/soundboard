@@ -48,7 +48,7 @@ public sealed class PathsTests : TempFolder
     [Fact]
     public void The_library_and_the_settings_are_not_in_the_folder_deleted_by_the_uninstaller()
     {
-        string program = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DavidIriondo.Soundboard");
+        string program = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Soundboard");
         var paths = new AppPaths();
         Assert.DoesNotContain(program, paths.DefaultLibraryFolder, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain(program, paths.DataFolder, StringComparison.OrdinalIgnoreCase);

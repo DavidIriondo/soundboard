@@ -17,7 +17,7 @@ Necesitas un PC con Windows 11, un micrófono y unos auriculares.
 ## 1. Descarga e instala Soundboard
 
 1. Entra en la [página de descargas](https://github.com/DavidIriondo/soundboard/releases/latest) y baja
-   **`DavidIriondo.Soundboard-win-Setup.exe`**. Los demás archivos no te hacen falta.
+   **`Soundboard-win-Setup.exe`**. Los demás archivos no te hacen falta.
 2. Ábrelo. Se instala solo y te deja un acceso directo en el escritorio.
 
 > Si Windows muestra un aviso azul, pulsa **Más información** y luego **Ejecutar de todas formas**. Sale porque el
@@ -170,7 +170,7 @@ dotnet run -c Release --project src/Soundboard.Cli -- --diagnostic 30
 
 | Qué | Dónde | Al desinstalar |
 | --- | --- | --- |
-| Programa | `%LOCALAPPDATA%\DavidIriondo.Soundboard` | Se borra |
+| Programa | `%LOCALAPPDATA%\Soundboard` | Se borra |
 | Sonidos | `Música\Soundboard`, o la carpeta elegida | Se quedan |
 | Ajustes | `%APPDATA%\Soundboard` | Se quedan |
 

@@ -4,7 +4,7 @@ namespace Soundboard.App.Services;
 
 /// <summary>
 /// The only place that decides which folders the application works in. None of them may be inside
-/// %LOCALAPPDATA%\DavidIriondo.Soundboard: that one belongs to the program and is deleted on uninstall.
+/// %LOCALAPPDATA%\Soundboard: that one belongs to the program and is deleted on uninstall.
 /// </summary>
 internal sealed class AppPaths(string? dataFolder = null)
 {

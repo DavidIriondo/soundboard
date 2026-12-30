@@ -32,7 +32,7 @@ try {
     Invoke-Step "Build version $Version" { dotnet publish $project @options }
 
     # The identifier can never change: it is how Velopack recognizes the installed app.
-    $package = @('--packId', 'DavidIriondo.Soundboard', '--packTitle', 'Soundboard', '--packAuthors', 'DavidIriondo',
+    $package = @('--packId', 'Soundboard', '--packTitle', 'Soundboard', '--packAuthors', 'DavidIriondo',
         '--packVersion', $Version, '--packDir', $appFolder, '--mainExe', 'Soundboard.exe', '--runtime', 'win-x64', '--outputDir', "$Output\installer")
     if (Test-Path "$project\Assets\Soundboard.ico") { $package += '--icon', "$project\Assets\Soundboard.ico" }
     Invoke-Step 'Create the installer' { dotnet vpk pack @package }
