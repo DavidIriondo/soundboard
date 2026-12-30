@@ -28,6 +28,9 @@ internal sealed class MainViewModel : Observable, IDisposable
     private readonly AudioSession _session;
     private readonly IHotkeys _hotkeys;
     private IReadOnlyList<Shortcut> _blockedShortcuts = [];
+    private readonly Updates _updates = new();
+    private string? _newVersion;
+    private bool _isUpdating;
     private readonly ClipCache _cache = new();
     private readonly Dispatcher _dispatcher = Dispatcher.CurrentDispatcher;
     private readonly DispatcherTimer _tick, _save, _rescan, _status, _folderCheck;
@@ -51,7 +54,7 @@ internal sealed class MainViewModel : Observable, IDisposable
         _store = store;
         _hotkeys = hotkeys;
         hotkeys.Pressed += OnShortcut;
-        settings.LibraryFolder ??= paths.DefaultLibraryFolder;
+        settings.LibraryFolder ??= paths.CreateDefaultLibrary();
         _session = new AudioSession(settings);
         ApplyVolumes();
 
@@ -103,6 +106,24 @@ internal sealed class MainViewModel : Observable, IDisposable
         _tick.Start();
         _folderCheck.Start();
         _ = _session.ApplyAsync();
+        _ = CheckForUpdatesAsync();
+    }
+
+    private async Task CheckForUpdatesAsync()
+    {
+        _newVersion = await _updates.CheckAsync();
+        if (_newVersion != null) UpdateNotices();
+    }
+
+    private async Task UpdateAsync()
+    {
+        if (_isUpdating) return;
+        _isUpdating = true;
+        Announce(L["Updating"]);
+        // Al cerrar por la vía normal se guardan los ajustes; después se instala y se vuelve a abrir.
+        if (await _updates.PrepareAsync()) System.Windows.Application.Current.Shutdown();
+        else Announce(L["UpdateFailed"]);
+        _isUpdating = false;
     }
 
     public void Dispose()
@@ -606,6 +627,8 @@ internal sealed class MainViewModel : Observable, IDisposable
                     Process.Start(new ProcessStartInfo(CableDownloadPage) { UseShellExecute = true })?.Dispose()))
                 : new Notice(text, L["ChooseAnother"], SettingsCommand));
         }
+        if (_newVersion != null)
+            Notices.Add(new Notice(L.Format("UpdateAvailable", _newVersion), L["Update"], new Command(() => _ = UpdateAsync())));
         if (_blockedShortcuts.Contains(Shortcut.Stop))
             Notices.Add(new Notice(L.Format("StopShortcutBlocked", Shortcut.Stop.ToText(L)), L["Retry"], new Command(ActivateShortcuts)));
         foreach (var item in _all.Where(i => i.Shortcut != null && _blockedShortcuts.Contains(i.Shortcut)))

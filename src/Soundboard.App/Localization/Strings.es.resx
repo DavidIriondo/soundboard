@@ -126,7 +126,7 @@
   <data name="G_StartTitle" xml:space="preserve"><value>Antes de empezar</value></data>
   <data name="G_Start1" xml:space="preserve"><value>Instala VB-CABLE desde vb-audio.com/Cable y reinicia el PC.</value></data>
   <data name="G_Start2" xml:space="preserve"><value>En Ajustes, elige tu micrófono y tus auriculares. El cable virtual se detecta solo.</value></data>
-  <data name="G_Start3" xml:space="preserve"><value>Elige la carpeta donde quieres guardar tu biblioteca.</value></data>
+  <data name="G_Start3" xml:space="preserve"><value>Añade tus sonidos. Se guardan en Música\Soundboard; puedes cambiar la carpeta en Ajustes.</value></data>
   <data name="G_Start4" xml:space="preserve"><value>En Discord o en tu juego, elige CABLE Output como micrófono. Deja esta aplicación abierta mientras hablas.</value></data>
   <data name="G_PlayTitle" xml:space="preserve"><value>Reproducir</value></data>
   <data name="G_Play" xml:space="preserve"><value>Haz clic en un sonido para reproducirlo y otra vez para pararlo. También puedes pararlo con Esc. Suena un solo sonido a la vez.</value></data>
@@ -186,4 +186,9 @@
   <data name="G_GSet4" xml:space="preserve"><value>Si el juego usa pulsar para hablar, mantén pulsada la tecla mientras suena el sonido.</value></data>
   <data name="StopShortcutBlocked" xml:space="preserve"><value>{0} no puede parar el sonido porque la está usando otro programa.</value></data>
   <data name="Retry" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="Version" xml:space="preserve"><value>Versión {0}</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Hay una versión nueva: {0}.</value></data>
+  <data name="Update" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="Updating" xml:space="preserve"><value>Descargando la versión nueva. La app se cerrará y se volverá a abrir.</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>No se ha podido descargar la versión nueva. Comprueba tu conexión y vuelve a intentarlo.</value></data>
 </root>

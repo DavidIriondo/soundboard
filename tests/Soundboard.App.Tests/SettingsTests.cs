@@ -42,3 +42,22 @@ public class SettingsTests : TempFolder
         Assert.Equal("{ roto", File.ReadAllText(At("datos", "settings.json.bak")));
     }
 }
+
+public sealed class PathsTests : TempFolder
+{
+    [Fact]
+    public void La_biblioteca_y_los_ajustes_no_estan_en_la_carpeta_que_borra_el_desinstalador()
+    {
+        string program = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DavidIriondo.Soundboard");
+        var paths = new AppPaths();
+        Assert.DoesNotContain(program, paths.DefaultLibraryFolder, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain(program, paths.DataFolder, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public void Crea_la_biblioteca_por_defecto()
+    {
+        string? library = new AppPaths(Folder).CreateDefaultLibrary();
+        Assert.True(Directory.Exists(library));
+    }
+}

@@ -113,6 +113,8 @@ internal sealed class SettingsViewModel : Observable, IDisposable
         }
     }
 
+    public string VersionText => L.Format("Version", Updates.CurrentVersion);
+
     public void ReadDevices()
     {
         _inputs = AudioDevices.Inputs();

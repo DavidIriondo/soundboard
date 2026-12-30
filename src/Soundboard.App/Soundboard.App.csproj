@@ -6,6 +6,12 @@
     <AssemblyName>Soundboard</AssemblyName>
     <RootNamespace>Soundboard.App</RootNamespace>
     <NeutralLanguage>en</NeutralLanguage>
+    <SatelliteResourceLanguages>en;es</SatelliteResourceLanguages>
+    <StartupObject>Soundboard.App.Program</StartupObject>
+    <!-- Con logo, basta con guardarlo aquí: lo usan la ventana, el .exe y el instalador. -->
+    <ApplicationIcon Condition="Exists('Assets\Soundboard.ico')">Assets\Soundboard.ico</ApplicationIcon>
+    <!-- De dónde salen las versiones nuevas. Al probar, puede ser una carpeta. -->
+    <UpdateSource Condition="'$(UpdateSource)' == ''">https://github.com/DavidIriondo/soundboard</UpdateSource>
     <!-- Sin compilación por niveles no hay parones de JIT en los hilos de audio. -->
     <TieredCompilation>false</TieredCompilation>
     <!-- WPF0001: ThemeMode (tema Fluent) aún está marcado como experimental. -->
@@ -14,5 +20,9 @@
   <ItemGroup>
     <ProjectReference Include="..\Soundboard.Windows\Soundboard.Windows.csproj" />
     <InternalsVisibleTo Include="Soundboard.App.Tests" />
+    <AssemblyMetadata Include="UpdateSource" Value="$(UpdateSource)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Velopack" Version="1.2.161" />
   </ItemGroup>
 </Project>

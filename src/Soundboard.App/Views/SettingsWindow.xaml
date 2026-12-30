@@ -4,7 +4,10 @@
         xmlns:l="clr-namespace:Soundboard.App.Localization"
         Style="{DynamicResource Dialog}" Title="{l:T Settings}" Width="520">
     <DockPanel>
-        <Button x:Name="CloseButton" DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="24,12,24,24" MinWidth="96" Style="{DynamicResource AppButton}" Content="{l:T Close}" IsCancel="True" />
+        <DockPanel DockPanel.Dock="Bottom" Margin="24,12,24,24">
+            <Button x:Name="CloseButton" DockPanel.Dock="Right" MinWidth="96" Style="{DynamicResource AppButton}" Content="{l:T Close}" IsCancel="True" />
+            <TextBlock Style="{DynamicResource Small}" VerticalAlignment="Center" Text="{Binding VersionText, Mode=OneWay}" />
+        </DockPanel>
         <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
         <StackPanel Margin="24,12,24,4">
             <TextBlock Style="{DynamicResource Title}" Text="{l:T Settings}" />

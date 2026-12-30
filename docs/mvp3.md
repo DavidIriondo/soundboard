@@ -18,37 +18,35 @@ Lista viva de lo que entra en la primera versión que podrán instalar otras per
 - [x] Elegirlo en Ajustes: igual que Windows, claro u oscuro
 
 ### Instalador (lo último)
-- [ ] Instalar sin permisos de administrador y sin tener que instalar .NET aparte
-- [ ] **Crear una carpeta por defecto** para la configuración y la biblioteca, en la zona del usuario
-      (no en `Archivos de programa`). Las rutas ya están en un solo sitio: `AppPaths`
-- [ ] Actualizar o desinstalar no borra la biblioteca
-- [ ] Decidir la herramienta
+- [x] Instalar sin permisos de administrador y sin tener que instalar .NET aparte
+- [x] **Crear una carpeta por defecto**: la biblioteca en `Música\Soundboard` y los ajustes en `%APPDATA%\Soundboard`
+- [x] Actualizar o desinstalar no borra la biblioteca
+- [x] Herramienta: Velopack, con `tools/crear-instalador.ps1`
+- [x] Avisar de versiones nuevas dentro de la app y actualizar con un clic
+- [ ] Icono, cuando esté el logo
 
-Propuesta, sin decidir:
-- **Herramienta:** Velopack. Instala en la zona del usuario, sin administrador, y actualiza desde GitHub Releases.
-- **Tamaño medido** con .NET incluido: unos 60 MB de descarga y 143 MB instalada.
-- **Programa:** `%LOCALAPPDATA%`, en una carpeta que se borra al desinstalar. Nada del usuario puede ir ahí.
-- **Configuración:** `%APPDATA%\Soundboard`, como ahora. **Biblioteca:** `Música\Soundboard`.
-- **VB-CABLE:** no incluirlo al principio. Su licencia permite distribuirlo si se cita su origen y se mantiene
+Decisiones:
+- **Tamaño:** 69 MB el instalador, con .NET incluido.
+- **VB-CABLE:** no se incluye. Su licencia permite distribuirlo si se cita su origen y se mantiene
   como donationware, pero es un driver: pide administrador y reiniciar. La app ya lo detecta y enlaza la descarga.
 - **Firma:** la de Microsoft para particulares solo está en EE. UU. y Canadá. SignPath Foundation firma gratis
   proyectos de código abierto, con licencia aprobada por la OSI. Sin firma, Windows muestra un aviso al instalar.
-- **Icono:** un `.ico` con varios tamaños, a partir del logo en SVG o PNG de 1024 × 1024.
 
 ### Distribución
 - [ ] Publicar el instalador en GitHub Releases
-- [ ] Decidir cómo se distribuye y cómo se avisa de versiones nuevas
+- [ ] Decidir si el repositorio pasa a ser público: hasta entonces nadie más puede descargar ni recibir versiones nuevas
 
 ### Documentación
 - [ ] README para quien instala: qué hace, requisitos, instalación, VB-CABLE y capturas
-- [ ] Documentación para desarrollar: compilar, probar y publicar una versión
+- [x] Documentación para desarrollar: compilar, probar y publicar una versión
 - [x] Guía de uso actualizada con los atajos y la supresión de ruido de los juegos
 
 ## Propuesto, sin decidir
 - [ ] Atajo para silenciar tu voz
 - [ ] Registro de errores en un archivo, y un mensaje claro si la app se cierra por un fallo
 - [ ] Icono propio
-- [ ] Número de versión visible, y notas de cada versión
+- [x] Número de versión visible en Ajustes
+- [ ] Notas de cada versión
 - [ ] Licencia del repositorio y avisos de las librerías usadas
 - [ ] Decidir qué hacer con el aviso de Windows para programas sin firmar
 - [ ] Dejar la app en la bandeja del sistema al minimizar
