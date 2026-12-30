@@ -3,16 +3,16 @@ using Soundboard.Core;
 
 namespace Soundboard.Windows;
 
-/// <summary>Lee MP3 y WAV con los códecs de Windows (Media Foundation) y guarda WAV.</summary>
+/// <summary>Reads MP3 and WAV with the Windows codecs (Media Foundation) and writes WAV.</summary>
 public static class SoundFile
 {
-    /// <summary>Los sonidos se cargan enteros en memoria: 10 minutos ya son unos 230 MB.</summary>
+    /// <summary>Sounds are loaded whole into memory: 10 minutes already take about 230 MB.</summary>
     public static readonly TimeSpan MaxDuration = TimeSpan.FromMinutes(10);
 
     public static bool IsSupported(string path) =>
         Path.GetExtension(path).ToLowerInvariant() is ".mp3" or ".wav";
 
-    /// <summary>Duración según el archivo, sin leerlo entero.</summary>
+    /// <summary>Duration according to the file, without reading all of it.</summary>
     /// <exception cref="SoundFileException"/>
     public static TimeSpan ReadDuration(string path) => Read(path, reader =>
         reader.TotalTime > TimeSpan.Zero ? reader.TotalTime : throw new SoundFileException(SoundFileError.Empty, path));
@@ -26,7 +26,7 @@ public static class SoundFile
         if (reader.TotalTime > MaxDuration + TimeSpan.FromSeconds(1))
             throw new SoundFileException(SoundFileError.TooLong, path);
 
-        // La duración declarada puede ser aproximada: sirve para reservar, no para parar.
+        // The declared duration may be approximate: good for allocating, not for stopping.
         int frames = 0;
         var left = new float[(int)Math.Min(maxFrames, (reader.TotalTime.TotalSeconds + 0.5) * rate)];
         var right = new float[left.Length];
@@ -53,10 +53,10 @@ public static class SoundFile
         return new AudioClip(Path.GetFileNameWithoutExtension(path), rate, left, right);
     });
 
-    /// <summary>Guarda un WAV de 16 bits. Nunca sobrescribe: si el archivo existe, lanza IOException.</summary>
+    /// <summary>Writes a 16-bit WAV. Never overwrites: if the file exists, it throws IOException.</summary>
     public static void SaveWav(AudioClip clip, string path)
     {
-        // Se escribe aparte y se renombra al final, para no dejar un archivo a medias.
+        // Written separately and renamed at the end, so as not to leave a half-written file.
         string temporary = path + ".tmp";
         try
         {

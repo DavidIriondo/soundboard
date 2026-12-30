@@ -2,13 +2,13 @@ namespace Soundboard.Core;
 
 public enum DeviceRole { Mic, Cable, Headphones }
 
-/// <param name="IsPlaying">Hay un sonido en marcha, ya sea para todos o en escucha privada.</param>
-/// <param name="Position">Tiempo reproducido del sonido.</param>
-/// <param name="CablePeak">Pico enviado al cable desde la última consulta, de 0 a 1.</param>
-/// <param name="MicDelay">Espera media del micro dentro del motor (sin contar Windows ni el cable).</param>
-/// <param name="ClockDriftPpm">Diferencia de reloj que se está corrigiendo.</param>
-/// <param name="MicUnderruns">Cortes porque el audio del micro no llegó a tiempo.</param>
-/// <param name="MicResyncs">Saltos por descartar audio atrasado.</param>
+/// <param name="IsPlaying">A sound is playing, either for everyone or in private listening.</param>
+/// <param name="Position">Time played of the sound.</param>
+/// <param name="CablePeak">Peak sent to the cable since the last query, from 0 to 1.</param>
+/// <param name="MicDelay">Average wait of the mic inside the engine (not counting Windows or the cable).</param>
+/// <param name="ClockDriftPpm">Clock difference being corrected.</param>
+/// <param name="MicUnderruns">Dropouts because the mic audio did not arrive in time.</param>
+/// <param name="MicResyncs">Jumps caused by dropping late audio.</param>
 public sealed record EngineStatus(
     bool IsPlaying, TimeSpan Position, float CablePeak, float MicPeak, TimeSpan MicDelay, double ClockDriftPpm,
     int MicUnderruns, int MicResyncs, int CableLateReads, int HeadphonesLateReads)
@@ -17,14 +17,14 @@ public sealed record EngineStatus(
 }
 
 /// <summary>
-/// Motor de la soundboard: micro + sonido al cable virtual y solo el sonido a los auriculares.
-/// Cada dispositivo se puede poner, cambiar o quitar sin parar los demás.
+/// Soundboard engine: mic + sound to the virtual cable, and only the sound to the headphones.
+/// Each device can be set, changed or removed without stopping the others.
 /// </summary>
 public sealed class SoundboardEngine : IDisposable
 {
     public const float MaxVolume = 2;
 
-    /// <summary>Una salida abierta y lo que suena por ella.</summary>
+    /// <summary>An open output and what is playing through it.</summary>
     private sealed record Channel(IAudioOutput Output, ClipPlayer Player, Limiter Limiter, LateReadDetector Source);
 
     private readonly Lock _gate = new();
@@ -37,7 +37,7 @@ public sealed class SoundboardEngine : IDisposable
     private TimeSpan _micDelay;
     private bool _disposed;
 
-    /// <param name="micBuffer">Margen del micro. Más margen aguanta más tirones, con más retraso.</param>
+    /// <param name="micBuffer">Mic margin. A larger margin survives more stutters, with more delay.</param>
     public SoundboardEngine(TimeSpan micBuffer, TimeProvider? time = null)
     {
         _micDelay = micBuffer;
@@ -45,33 +45,33 @@ public sealed class SoundboardEngine : IDisposable
     }
 
     /// <summary>
-    /// Un dispositivo ha dejado de funcionar y el motor ya lo ha soltado; los demás siguen.
-    /// Puede llegar desde un hilo de audio.
+    /// A device has stopped working and the engine has already released it; the others carry on.
+    /// It may arrive from an audio thread.
     /// </summary>
     public event Action<DeviceRole, Exception?>? DeviceFailed;
 
-    /// <summary>Volumen del sonido hacia el cable (lo que oyen los demás).</summary>
+    /// <summary>Volume of the sound towards the cable (what the others hear).</summary>
     public float CableVolume
     {
         get => _cableGain.Target;
         set => _cableGain.Target = Math.Clamp(value, 0, MaxVolume);
     }
 
-    /// <summary>Volumen del sonido en los auriculares (lo que oyes tú).</summary>
+    /// <summary>Volume of the sound in the headphones (what you hear).</summary>
     public float HeadphonesVolume
     {
         get => _headphonesGain.Target;
         set => _headphonesGain.Target = Math.Clamp(value, 0, MaxVolume);
     }
 
-    /// <summary>Volumen de tu voz hacia el cable.</summary>
+    /// <summary>Volume of your voice towards the cable.</summary>
     public float MicVolume
     {
         get => _micGain.Target;
         set => _micGain.Target = Math.Clamp(value, 0, MaxVolume);
     }
 
-    /// <summary>Margen del micro. Se aplica al momento, con un corte mínimo en la voz.</summary>
+    /// <summary>Mic margin. Applied at once, with a minimal gap in the voice.</summary>
     public TimeSpan MicBuffer
     {
         get => _micDelay;
@@ -86,8 +86,8 @@ public sealed class SoundboardEngine : IDisposable
         }
     }
 
-    /// <summary>Pone un micro en marcha y cierra el anterior. Con null se queda sin micro.</summary>
-    /// <remarks>El motor pasa a ser dueño del dispositivo, también si falla al arrancarlo.</remarks>
+    /// <summary>Starts a mic and closes the previous one. With null there is no mic.</summary>
+    /// <remarks>The engine takes ownership of the device, even if starting it fails.</remarks>
     public void SetMic(IAudioInput? mic)
     {
         lock (_gate)
@@ -113,7 +113,7 @@ public sealed class SoundboardEngine : IDisposable
     }
 
     /// <inheritdoc cref="SetMic"/>
-    /// <summary>Pone en marcha la salida virtual y cierra la anterior.</summary>
+    /// <summary>Starts the virtual output and closes the previous one.</summary>
     public void SetCable(IAudioOutput? cable)
     {
         lock (_gate)
@@ -133,7 +133,7 @@ public sealed class SoundboardEngine : IDisposable
     }
 
     /// <inheritdoc cref="SetMic"/>
-    /// <summary>Pone en marcha los auriculares y cierra los anteriores.</summary>
+    /// <summary>Starts the headphones and closes the previous ones.</summary>
     public void SetHeadphones(IAudioOutput? headphones)
     {
         lock (_gate)
@@ -149,7 +149,7 @@ public sealed class SoundboardEngine : IDisposable
         }
     }
 
-    /// <summary>Reproduce un sonido desde el principio para todos, en lugar del que estuviera sonando.</summary>
+    /// <summary>Plays a sound from the start for everyone, replacing whatever was playing.</summary>
     public void Play(AudioClip clip)
     {
         lock (_gate)
@@ -159,7 +159,7 @@ public sealed class SoundboardEngine : IDisposable
         }
     }
 
-    /// <summary>Reproduce un sonido solo en los auriculares; los demás no lo oyen.</summary>
+    /// <summary>Plays a sound only in the headphones; the others do not hear it.</summary>
     public void PlayPrivately(AudioClip clip)
     {
         lock (_gate)
@@ -169,7 +169,7 @@ public sealed class SoundboardEngine : IDisposable
         }
     }
 
-    /// <summary>Para el sonido. El micro sigue saliendo por el cable.</summary>
+    /// <summary>Stops the sound. The mic keeps going out through the cable.</summary>
     public void StopSound()
     {
         lock (_gate)
@@ -230,7 +230,7 @@ public sealed class SoundboardEngine : IDisposable
         return new Channel(output, player, limiter, source);
     }
 
-    /// <summary>Une el micro actual con el cable actual mediante un búfer nuevo.</summary>
+    /// <summary>Joins the current mic and the current cable with a new buffer.</summary>
     private void ConnectMic()
     {
         var buffer = _mic != null && _mixer != null && _cable != null
@@ -240,8 +240,8 @@ public sealed class SoundboardEngine : IDisposable
         if (_mixer != null) _mixer.Mic = buffer;
     }
 
-    // Los avisos llegan desde el hilo de audio del propio dispositivo, que no puede esperar a
-    // cerrarse a sí mismo ni a un cambio de dispositivo en curso: se atienden en otro hilo.
+    // Notifications arrive from the device's own audio thread, which cannot wait for itself
+    // to close or for a device change in progress, so they are handled on another thread.
     private void OnMicFailed(IAudioInput mic, Exception? error) => Task.Run(() =>
     {
         lock (_gate)

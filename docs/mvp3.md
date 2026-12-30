@@ -1,45 +1,57 @@
-# MVP 3: primera beta
+# MVP 3: first beta
 
-Lista viva de lo que entra en la primera versión que podrán instalar otras personas.
+Living list of what goes into the first version that other people can install.
 
-## Confirmado
+## Confirmed
 
-### Atajos de teclado
-- [ ] Reproducir un sonido con un atajo, sin salir del juego
-- [ ] Asignar, cambiar y quitar el atajo desde el menú de cada sonido
-- [ ] Avisar si el atajo ya está en uso, en la app o en otro programa
-- [ ] Probarlo con juegos en ventana y a pantalla completa
+### Keyboard shortcuts
+- [x] Play and stop a sound with a shortcut, without leaving the game
+- [x] Assign, change and remove the shortcut from each sound's menu
+- [x] Five suggestions, `Alt+1` to `Alt+5`, or any other combination
+- [x] Warn if the shortcut is already in use, in the app or in another program
+- [x] Reject those that would get in the way of typing or using Windows. This is why `Ctrl+Alt` is not suggested:
+      on the Spanish keyboard it equals `AltGr`, so `Ctrl+Alt+2` would make it impossible to type `@`
+- [x] `Alt+0` stops whatever sound is playing
+- [x] Try it inside a game
 
-### Tema
-- [ ] Elegirlo en Ajustes: igual que Windows, claro u oscuro
+### Theme
+- [x] Choose it in Settings: same as Windows, light or dark
 
-### Instalador
-- [ ] Instalar sin permisos de administrador y sin tener que instalar .NET aparte
-- [ ] **Crear una carpeta por defecto** para la configuración y la biblioteca, en la zona del usuario
-      (no en `Archivos de programa`). Las rutas ya están en un solo sitio: `AppPaths`
-- [ ] Actualizar o desinstalar no borra la biblioteca
-- [ ] Decidir la herramienta
+### Installer (last)
+- [x] Install without administrator rights and without installing .NET separately
+- [x] **Create a default folder**: the library in `Music\Soundboard` and the settings in `%APPDATA%\Soundboard`
+- [x] Updating or uninstalling does not delete the library
+- [x] Tool: Velopack, through `tools/build-installer.ps1`
+- [x] Announce new versions inside the app and update with one click
+- [x] Icon: the whole robot from 48 px, only the head below that. Source: [design/logo.png](design/logo.png)
 
-### Distribución
-- [ ] Publicar el instalador en GitHub Releases
-- [ ] Decidir cómo se distribuye y cómo se avisa de versiones nuevas
+Decisions:
+- **Size:** the installer takes 69 MB, .NET included.
+- **VB-CABLE:** not included. Its license allows distributing it if its origin is credited and it stays
+  donationware, but it is a driver: it needs administrator rights and a restart. The app already detects it and links to the download.
+- **Signing:** Microsoft's service for individuals is only available in the US and Canada. SignPath Foundation signs
+  open source projects for free, with an OSI-approved license. Unsigned, Windows shows a warning on install.
 
-### Documentación
-- [ ] README para quien instala: qué hace, requisitos, instalación, VB-CABLE y capturas
-- [ ] Documentación para desarrollar: compilar, probar y publicar una versión
-- [ ] Guía de uso actualizada con los atajos
+### Distribution
+- [ ] Publish the installer in GitHub Releases
+- [ ] Decide whether the repository becomes public: until then nobody else can download it or receive new versions
 
-## Propuesto, sin decidir
-- [ ] Atajos para parar el sonido y silenciar tu voz
-- [ ] Registro de errores en un archivo, y un mensaje claro si la app se cierra por un fallo
-- [ ] Icono propio
-- [ ] Número de versión visible, y notas de cada versión
-- [ ] Licencia del repositorio y avisos de las librerías usadas
-- [ ] Decidir qué hacer con el aviso de Windows para programas sin firmar
-- [ ] Dejar la app en la bandeja del sistema al minimizar
-- [ ] Probar la instalación en otro PC, sin .NET ni VB-CABLE
-- [ ] Terminar las pruebas pendientes del MVP 2: desconectar unos cascos de verdad y una sesión larga en Discord
-- [ ] Dónde se informa de los fallos (por ejemplo, GitHub Issues)
+### Documentation
+- [ ] README for people installing it: what it does, requirements, installation, VB-CABLE and screenshots
+- [x] Developer documentation: build, test and publish a version
+- [x] User guide updated with the shortcuts and the noise suppression in games
 
-## Ideas sin versión
-- «Audio abierto»: enviar también por el cable lo que suena en otra aplicación. Solo curiosidad por ahora.
+## Proposed, undecided
+- [ ] Shortcut to mute your voice
+- [ ] Error log in a file, and a clear message if the app closes because of a failure
+- [x] Version number visible in Settings
+- [ ] Notes for each version
+- [ ] Repository license and notices of the libraries used
+- [ ] Decide what to do about the Windows warning for unsigned programs
+- [ ] Keep the app in the system tray when minimized
+- [ ] Try the installation on another PC, without .NET or VB-CABLE
+- [ ] Finish the pending MVP 2 tests: unplug real headphones and a long Discord session
+- [ ] Where to report problems (for example, GitHub Issues)
+
+## Ideas without a version
+- "Open audio": also send what another application is playing through the cable. Just curiosity for now.

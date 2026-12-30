@@ -5,7 +5,7 @@ using Soundboard.Core;
 
 namespace Soundboard.Windows;
 
-/// <summary>Captura WASAPI en modo compartido, convertida a mono.</summary>
+/// <summary>WASAPI capture in shared mode, converted to mono.</summary>
 public sealed class WasapiInput : IAudioInput
 {
     private const int BufferMilliseconds = 100;
@@ -79,7 +79,7 @@ public sealed class WasapiInput : IAudioInput
         int frames = Math.Min(samples.Length / _channels, _mono.Length);
         var mono = _mono.AsSpan(0, frames);
 
-        // Con la marca Silent, Windows no garantiza el contenido del búfer.
+        // With the Silent flag, Windows does not guarantee the buffer contents.
         if (flags.HasFlag(AudioClientBufferFlags.Silent)) mono.Clear();
         else if (_channels == 1) samples[..frames].CopyTo(mono);
         else

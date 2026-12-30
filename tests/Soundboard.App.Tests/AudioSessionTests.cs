@@ -14,38 +14,38 @@ public sealed class AudioSessionTests : IDisposable
     public void Dispose() => _session?.Dispose();
 
     [Fact]
-    public async Task La_primera_vez_elige_dispositivos_que_no_se_pisan_y_los_recuerda()
+    public async Task The_first_time_it_picks_devices_that_do_not_clash_and_remembers_them()
     {
         await StartAsync();
 
         Assert.Equal("mic", _settings.Mic?.Id);
         Assert.Equal("cable", _settings.Cable?.Id);
-        Assert.Equal("cascos", _settings.Headphones?.Id);
-        Assert.Equal(["cable", "cascos", "mic"], _devices.Open.Keys.Order());
+        Assert.Equal("headphones", _settings.Headphones?.Id);
+        Assert.Equal(["cable", "headphones", "mic"], _devices.Open.Keys.Order());
     }
 
     [Fact]
-    public async Task Si_se_desconectan_los_auriculares_los_demas_siguen_y_vuelven_solos()
+    public async Task If_the_headphones_are_unplugged_the_rest_carry_on_and_they_come_back_by_themselves()
     {
         await StartAsync();
         var cable = _devices.Open["cable"];
 
-        _devices.Unplug("cascos");
+        _devices.Unplug("headphones");
         await UntilAsync(() => _session![DeviceRole.Headphones].Problem == DeviceProblem.Disconnected);
-        Assert.Equal("Cascos", _session![DeviceRole.Headphones].Name);
+        Assert.Equal("Headphones", _session![DeviceRole.Headphones].Name);
         Assert.Equal(DeviceProblem.None, _session[DeviceRole.Cable].Problem);
         Assert.Same(cable, _devices.Open["cable"]);
 
-        _devices.Plug("cascos");
+        _devices.Plug("headphones");
         await UntilAsync(() => _session[DeviceRole.Headphones].Problem == DeviceProblem.None);
-        Assert.True(_devices.Open.ContainsKey("cascos"));
+        Assert.True(_devices.Open.ContainsKey("headphones"));
         Assert.Same(cable, _devices.Open["cable"]);
     }
 
     [Theory]
     [InlineData("mic", DeviceRole.Mic)]
     [InlineData("cable", DeviceRole.Cable)]
-    public async Task El_microfono_y_el_cable_tambien_vuelven_solos(string id, DeviceRole role)
+    public async Task The_microphone_and_the_cable_also_come_back_by_themselves(string id, DeviceRole role)
     {
         await StartAsync();
         _devices.Unplug(id);
@@ -55,7 +55,7 @@ public sealed class AudioSessionTests : IDisposable
     }
 
     [Fact]
-    public async Task Un_dispositivo_ocupado_se_abre_cuando_queda_libre()
+    public async Task A_busy_device_opens_once_it_is_free()
     {
         _devices.Blocked = "mic";
         await StartAsync();
@@ -67,7 +67,7 @@ public sealed class AudioSessionTests : IDisposable
     }
 
     [Fact]
-    public async Task Sin_cable_instalado_avisa_y_el_resto_funciona()
+    public async Task Without_the_cable_installed_it_warns_and_the_rest_works()
     {
         _devices.Unplug("cable");
         await StartAsync();
@@ -77,16 +77,16 @@ public sealed class AudioSessionTests : IDisposable
     }
 
     [Fact]
-    public async Task Reconoce_el_cable_por_su_nombre_si_se_ha_reinstalado()
+    public async Task Recognizes_the_cable_by_name_after_a_reinstall()
     {
-        _settings.Cable = new SavedDevice("cable-antiguo", "CABLE Input (VB-Audio Virtual Cable)");
+        _settings.Cable = new SavedDevice("old-cable", "CABLE Input (VB-Audio Virtual Cable)");
         await StartAsync();
         Assert.Equal(DeviceProblem.None, _session![DeviceRole.Cable].Problem);
         Assert.Equal("cable", _settings.Cable.Id);
     }
 
     [Fact]
-    public async Task Cambiar_la_proteccion_reabre_las_salidas_pero_no_el_microfono()
+    public async Task Changing_the_protection_reopens_the_outputs_but_not_the_microphone()
     {
         await StartAsync();
         var (mic, cable) = (_devices.Open["mic"], _devices.Open["cable"]);
@@ -113,8 +113,8 @@ public sealed class AudioSessionTests : IDisposable
     {
         private static readonly AudioDevice[] Known =
         [
-            new("cable", "CABLE Input (VB-Audio Virtual Cable)", true), new("cascos", "Cascos", false),
-            new("salida", "CABLE Output (VB-Audio Virtual Cable)", true), new("mic", "Micro", false)
+            new("cable", "CABLE Input (VB-Audio Virtual Cable)", true), new("headphones", "Headphones", false),
+            new("cable-output", "CABLE Output (VB-Audio Virtual Cable)", true), new("mic", "Mic", false)
         ];
 
         private readonly ConcurrentDictionary<string, bool> _missing = new();
@@ -122,8 +122,8 @@ public sealed class AudioSessionTests : IDisposable
         public ConcurrentDictionary<string, FakeDevice> Open { get; } = new();
         public string? Blocked { get; set; }
 
-        public IReadOnlyList<AudioDevice> Outputs() => Present("cable", "cascos");
-        public IReadOnlyList<AudioDevice> Inputs() => Present("salida", "mic");
+        public IReadOnlyList<AudioDevice> Outputs() => Present("cable", "headphones");
+        public IReadOnlyList<AudioDevice> Inputs() => Present("cable-output", "mic");
         public IAudioInput OpenInput(string id) => Create(id, default);
         public IAudioOutput OpenOutput(string id, TimeSpan buffer) => Create(id, buffer);
 
@@ -139,7 +139,7 @@ public sealed class AudioSessionTests : IDisposable
             Known.Where(d => ids.Contains(d.Id) && !_missing.ContainsKey(d.Id)).ToArray();
 
         private FakeDevice Create(string id, TimeSpan buffer) =>
-            id == Blocked ? throw new InvalidOperationException("Ocupado") : Open[id] = new FakeDevice(id, buffer, d => Open.TryRemove(new(id, d)));
+            id == Blocked ? throw new InvalidOperationException("Busy") : Open[id] = new FakeDevice(id, buffer, d => Open.TryRemove(new(id, d)));
     }
 
     private sealed class FakeDevice(string name, TimeSpan buffer, Action<FakeDevice> closed) : IAudioInput, IAudioOutput
@@ -151,7 +151,7 @@ public sealed class AudioSessionTests : IDisposable
         public void Start(IAudioSource source) { }
         public void Start(AudioCapturedHandler onCaptured) { }
         public void Stop() { }
-        public void Fail() => Failed?.Invoke(new InvalidOperationException("Desconectado"));
+        public void Fail() => Failed?.Invoke(new InvalidOperationException("Unplugged"));
         public void Dispose() => closed(this);
     }
 }

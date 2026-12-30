@@ -16,7 +16,12 @@ internal sealed record LanguageChoice(AppLanguage Language, string Label)
     public override string ToString() => Label;
 }
 
-/// <summary>Los cambios se aplican y se guardan al momento.</summary>
+internal sealed record ThemeChoice(AppTheme Theme, string Label)
+{
+    public override string ToString() => Label;
+}
+
+/// <summary>Changes are applied and saved at once.</summary>
 internal sealed class SettingsViewModel : Observable, IDisposable
 {
     private static Localizer L => Localizer.Instance;
@@ -33,7 +38,7 @@ internal sealed class SettingsViewModel : Observable, IDisposable
 
     private AppSettings Settings => _main.Settings;
 
-    // El lado de grabación del cable no se ofrece como micrófono: se realimentaría.
+    // The recording end of the cable is not offered as a microphone: it would feed back.
     public IReadOnlyList<DeviceChoice> Mics => Choices(_inputs.Where(d => !d.IsVirtualCable), Settings.Mic);
     public IReadOnlyList<DeviceChoice> Cables => Choices(_outputs.Where(d => d.Id != Settings.Headphones?.Id), Settings.Cable);
     public IReadOnlyList<DeviceChoice> HeadphonesList => Choices(_outputs.Where(d => d.Id != Settings.Cable?.Id), Settings.Headphones);
@@ -83,7 +88,7 @@ internal sealed class SettingsViewModel : Observable, IDisposable
     public string NormalLabel => L.Format("ProtectionNormal", AppSettings.NormalBufferMs);
     public string HighLabel => L.Format("ProtectionHigh", AppSettings.HighBufferMs);
 
-    // Cada idioma se muestra con su propio nombre, para reconocerlo aunque no se entienda el actual.
+    // Each language is shown under its own name, so it can be recognized without understanding the current one.
     public IReadOnlyList<LanguageChoice> Languages =>
         [new(AppLanguage.System, L["LanguageSystem"]), new(AppLanguage.Spanish, "Español"), new(AppLanguage.English, "English")];
 
@@ -96,6 +101,20 @@ internal sealed class SettingsViewModel : Observable, IDisposable
         }
     }
 
+    public IReadOnlyList<ThemeChoice> Themes =>
+        [new(AppTheme.System, L["LanguageSystem"]), new(AppTheme.Light, L["ThemeLight"]), new(AppTheme.Dark, L["ThemeDark"])];
+
+    public ThemeChoice? Theme
+    {
+        get => Themes.First(t => t.Theme == Settings.Theme);
+        set
+        {
+            if (value != null && value.Theme != Settings.Theme) _main.SetTheme(value.Theme);
+        }
+    }
+
+    public string VersionText => L.Format("Version", Updates.CurrentVersion);
+
     public void ReadDevices()
     {
         _inputs = AudioDevices.Inputs();
@@ -107,7 +126,7 @@ internal sealed class SettingsViewModel : Observable, IDisposable
 
     private void OnMainChanged(object? sender, PropertyChangedEventArgs e)
     {
-        // CableText cambia cuando lo hace cualquier dispositivo; sin nombre, cuando cambia el idioma.
+        // CableText changes when any device does; with no name, when the language changes.
         if (e.PropertyName is nameof(MainViewModel.CableText) or null) ReadDevices();
     }
 
@@ -122,7 +141,7 @@ internal sealed class SettingsViewModel : Observable, IDisposable
 
     private void Choose(DeviceChoice? choice, SavedDevice? current, Action<SavedDevice> store)
     {
-        // WPF pone null un instante al renovar la lista; no es una elección.
+        // WPF sets null for an instant when refreshing the list; it is not a choice.
         if (choice == null || choice.Id == current?.Id) return;
         store(new SavedDevice(choice.Id, choice.Name));
         Notify(null);

@@ -3,12 +3,12 @@ using Soundboard.Windows;
 
 namespace Soundboard.App.Services;
 
-/// <summary>NotFound: no hay ninguno que usar. Disconnected: falta el elegido. Blocked: está, pero no se abre.</summary>
+/// <summary>NotFound: there is none to use. Disconnected: the chosen one is missing. Blocked: it is there but does not open.</summary>
 internal enum DeviceProblem { None, NotFound, Disconnected, Blocked }
 
 internal sealed record DeviceState(string? Name, DeviceProblem Problem);
 
-/// <summary>De dónde salen los dispositivos. Se puede sustituir en las pruebas.</summary>
+/// <summary>Where the devices come from. It can be replaced in tests.</summary>
 internal interface IDeviceSource
 {
     IReadOnlyList<AudioDevice> Inputs();
@@ -26,8 +26,8 @@ internal sealed class WindowsDevices : IDeviceSource
 }
 
 /// <summary>
-/// Mantiene abiertos los dispositivos elegidos en los ajustes. Si uno falta o falla, los demás
-/// siguen y este se vuelve a abrir solo en cuanto está disponible.
+/// Keeps the devices chosen in the settings open. If one is missing or fails, the others
+/// carry on and it is reopened by itself as soon as it is available.
 /// </summary>
 internal sealed class AudioSession : IDisposable
 {
@@ -56,10 +56,10 @@ internal sealed class AudioSession : IDisposable
 
     public DeviceState this[DeviceRole role] => _states[role];
 
-    /// <summary>Ha cambiado algún dispositivo. Puede llegar desde cualquier hilo.</summary>
+    /// <summary>Some device has changed. It may arrive from any thread.</summary>
     public event Action? Changed;
 
-    /// <summary>Abre lo que falte y cambia lo que ya no coincida con los ajustes.</summary>
+    /// <summary>Opens what is missing and changes what no longer matches the settings.</summary>
     public Task ApplyAsync() => Task.Run(async () =>
     {
         try
@@ -82,7 +82,7 @@ internal sealed class AudioSession : IDisposable
         }
         catch (ObjectDisposedException)
         {
-            // La aplicación se está cerrando.
+            // The application is closing.
         }
         finally
         {
@@ -154,14 +154,14 @@ internal sealed class AudioSession : IDisposable
             var match = (role == DeviceRole.Mic ? inputs : outputs).FirstOrDefault(d => d.Id == saved.Id);
             if (match == null && role == DeviceRole.Cable && outputs.FirstOrDefault(d => d.Name == saved.Name) is { } reinstalled)
             {
-                // Al reinstalar VB-CABLE, Windows le da otro identificador.
+                // When VB-CABLE is reinstalled, Windows gives it another identifier.
                 _settings.Cable = new SavedDevice(reinstalled.Id, reinstalled.Name);
                 match = reinstalled;
             }
             return (match, new DeviceState(saved.Name, DeviceProblem.Disconnected));
         }
 
-        // Primera vez: se propone uno y se recuerda, para no cambiar luego sin avisar.
+        // First time: one is proposed and remembered, so that it does not change later without warning.
         var suggested = role switch
         {
             DeviceRole.Mic => Default(inputs.Where(d => !d.IsVirtualCable)),
@@ -187,13 +187,13 @@ internal sealed class AudioSession : IDisposable
 
     private async void OnDeviceFailed(DeviceRole role, Exception? error)
     {
-        // Una pausa evita reabrir sin descanso un dispositivo que falla nada más arrancar.
+        // A pause avoids endlessly reopening a device that fails right after starting.
         await Task.Delay(_retryInterval / 4);
         await _busy.WaitAsync();
         _open[role] = null;
         _busy.Release();
         await ApplyAsync();
-        // Si el dispositivo aparece en la lista pero acaba de fallar, el bucle lo reintentará.
+        // If the device is listed but has just failed, the loop will try it again.
     }
 
     private async Task RetryLoopAsync()

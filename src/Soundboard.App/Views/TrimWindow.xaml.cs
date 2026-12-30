@@ -32,7 +32,7 @@ internal partial class TrimWindow : Window
         NameBox.SelectAll();
     }
 
-    // Intro confirma el tiempo escrito, no guarda el clip.
+    // Enter confirms the typed time, it does not save the clip.
     private void OnTimeKey(object sender, KeyEventArgs e)
     {
         if (e.Key != Key.Enter) return;

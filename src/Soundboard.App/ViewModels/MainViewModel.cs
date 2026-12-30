@@ -5,15 +5,16 @@ using System.Windows.Input;
 using System.Windows.Threading;
 using Soundboard.App.Localization;
 using Soundboard.App.Services;
+using Soundboard.App.Themes;
 using Soundboard.Core;
 using Soundboard.Windows;
 
 namespace Soundboard.App.ViewModels;
 
-/// <summary>Un aviso con un botón para resolverlo.</summary>
+/// <summary>A notice with a button to solve it.</summary>
 internal sealed record Notice(string Text, string ActionText, ICommand Action);
 
-/// <summary>Por qué no se ve ningún sonido.</summary>
+/// <summary>Why no sound is shown.</summary>
 internal enum EmptyReason { FirstRun, FolderMissing, NoSounds, NoMatch }
 
 internal sealed class MainViewModel : Observable, IDisposable
@@ -25,6 +26,11 @@ internal sealed class MainViewModel : Observable, IDisposable
 
     private readonly SettingsStore _store;
     private readonly AudioSession _session;
+    private readonly IHotkeys _hotkeys;
+    private IReadOnlyList<Shortcut> _blockedShortcuts = [];
+    private readonly Updates _updates = new();
+    private string? _newVersion;
+    private bool _isUpdating;
     private readonly ClipCache _cache = new();
     private readonly Dispatcher _dispatcher = Dispatcher.CurrentDispatcher;
     private readonly DispatcherTimer _tick, _save, _rescan, _status, _folderCheck;
@@ -42,11 +48,13 @@ internal sealed class MainViewModel : Observable, IDisposable
     private double _level;
     private string? _message;
 
-    public MainViewModel(AppPaths paths, AppSettings settings, SettingsStore store)
+    public MainViewModel(AppPaths paths, AppSettings settings, SettingsStore store, IHotkeys hotkeys)
     {
         Settings = settings;
         _store = store;
-        settings.LibraryFolder ??= paths.DefaultLibraryFolder;
+        _hotkeys = hotkeys;
+        hotkeys.Pressed += OnShortcut;
+        settings.LibraryFolder ??= paths.CreateDefaultLibrary();
         _session = new AudioSession(settings);
         ApplyVolumes();
 
@@ -98,18 +106,37 @@ internal sealed class MainViewModel : Observable, IDisposable
         _tick.Start();
         _folderCheck.Start();
         _ = _session.ApplyAsync();
+        _ = CheckForUpdatesAsync();
+    }
+
+    private async Task CheckForUpdatesAsync()
+    {
+        _newVersion = await _updates.CheckAsync();
+        if (_newVersion != null) UpdateNotices();
+    }
+
+    private async Task UpdateAsync()
+    {
+        if (_isUpdating) return;
+        _isUpdating = true;
+        Announce(L["Updating"]);
+        // Closing normally saves the settings; then the update is installed and the app opens again.
+        if (await _updates.PrepareAsync()) System.Windows.Application.Current.Shutdown();
+        else Announce(L["UpdateFailed"]);
+        _isUpdating = false;
     }
 
     public void Dispose()
     {
         L.PropertyChanged -= OnLanguageChanged;
         foreach (var timer in new[] { _tick, _save, _rescan, _status, _folderCheck }) timer.Stop();
+        _hotkeys.Dispose();
         _watcher?.Dispose();
         _session.Dispose();
         Save();
     }
 
-    // ---- Biblioteca ----
+    // ---- Library ----
 
     public string Search
     {
@@ -213,10 +240,11 @@ internal sealed class MainViewModel : Observable, IDisposable
 
         var known = _all.ToDictionary(i => i.Path, StringComparer.OrdinalIgnoreCase);
         _all.Clear();
-        _all.AddRange(paths.Select(p => known.GetValueOrDefault(p) ?? new SoundItem(p, Settings.Favorites.Contains(p), this)));
+        _all.AddRange(paths.Select(p => known.GetValueOrDefault(p) ?? new SoundItem(p, Settings.Favorites.Contains(p), Settings.Shortcuts.GetValueOrDefault(p), this)));
         _all.Sort((a, b) => string.Compare(a.Name, b.Name, L.Culture, System.Globalization.CompareOptions.IgnoreCase));
         if (_current != null && !_all.Contains(_current)) Stop();
         ShowSounds();
+        ActivateShortcuts();
 
         foreach (var item in _all.Where(i => i.Duration == null).ToList())
         {
@@ -226,7 +254,7 @@ internal sealed class MainViewModel : Observable, IDisposable
             }
             catch (SoundFileException)
             {
-                // Se queda sin duración; si se intenta reproducir, se explica el motivo.
+                // It stays without a duration; if the user tries to play it, the reason is explained.
             }
             if (request != _scanRequest) return;
         }
@@ -245,7 +273,7 @@ internal sealed class MainViewModel : Observable, IDisposable
                      nameof(CanAdd), nameof(EmptyTitle), nameof(EmptyText), nameof(EmptyAction) }) Notify(name);
     }
 
-    /// <summary>Cambia solo lo necesario, para que la lista no pierda el foco ni la posición.</summary>
+    /// <summary>Changes only what is needed, so that the list keeps its focus and position.</summary>
     private static void Sync(ObservableCollection<SoundItem> shown, List<SoundItem> wanted)
     {
         var keep = wanted.ToHashSet();
@@ -269,7 +297,41 @@ internal sealed class MainViewModel : Observable, IDisposable
         ShowSounds();
     }
 
-    // ---- Añadir, eliminar y recortar ----
+    // ---- Keyboard shortcuts ----
+
+    public void EditShortcut(SoundItem item)
+    {
+        if (_dialogs == null) return;
+        // None can be active while choosing: pressing it would play the sound instead of reaching the window.
+        _hotkeys.Use([]);
+        var model = new ShortcutViewModel(item.Name, item.Shortcut,
+            s => s == Shortcut.Stop ? L["Stop"] : _all.FirstOrDefault(i => i != item && i.Shortcut == s)?.Name, _hotkeys.IsFree);
+        if (_dialogs.PickShortcut(model, out var shortcut))
+        {
+            // It may still belong to a sound that is no longer in the folder.
+            foreach (string path in Settings.Shortcuts.Where(p => p.Value == shortcut).Select(p => p.Key).ToList())
+                Settings.Shortcuts.Remove(path);
+            item.Shortcut = shortcut;
+            if (shortcut == null) Settings.Shortcuts.Remove(item.Path);
+            else Settings.Shortcuts[item.Path] = shortcut;
+            _save.Start();
+        }
+        ActivateShortcuts();
+    }
+
+    private void ActivateShortcuts()
+    {
+        _blockedShortcuts = _hotkeys.Use(_all.Select(i => i.Shortcut).OfType<Shortcut>().Prepend(Shortcut.Stop).Distinct());
+        UpdateNotices();
+    }
+
+    private void OnShortcut(Shortcut shortcut)
+    {
+        if (shortcut == Shortcut.Stop) Stop();
+        else if (_all.FirstOrDefault(i => i.Shortcut == shortcut) is { } item) Toggle(item);
+    }
+
+    // ---- Add, delete and trim ----
 
     private async Task AddAsync()
     {
@@ -317,9 +379,11 @@ internal sealed class MainViewModel : Observable, IDisposable
             bool recycled = library.HasRecycleBin;
             await Task.Run(() => library.Delete(item.Path));
             Settings.Favorites.Remove(item.Path);
+            Settings.Shortcuts.Remove(item.Path);
             _save.Start();
             _all.Remove(item);
             ShowSounds();
+            ActivateShortcuts();
             if (Sounds.Count > 0) _dialogs.Reveal(Sounds[Math.Clamp(index, 0, Sounds.Count - 1)]);
             Announce(L.Format(recycled ? "Deleted" : "DeletedForever", item.Name));
         }
@@ -335,7 +399,11 @@ internal sealed class MainViewModel : Observable, IDisposable
         try
         {
             var clip = await Task.Run(() => _cache.Load(item.Path));
-            if (_dialogs?.Trim(item, clip) is not { } saved) return;
+            // A shortcut would cut off private listening to send another sound to the others.
+            _hotkeys.Use([]);
+            string? result = _dialogs?.Trim(item, clip);
+            ActivateShortcuts();
+            if (result is not { } saved) return;
             Search = "";
             await RevealAsync(saved);
             Announce(L.Format("ClipSaved", Path.GetFileNameWithoutExtension(saved)));
@@ -348,7 +416,7 @@ internal sealed class MainViewModel : Observable, IDisposable
 
     private async Task RevealAsync(string path)
     {
-        // Sin esperar a las duraciones, que se leen después.
+        // Without waiting for the durations, which are read later.
         _ = RefreshAsync();
         for (int i = 0; i < 40; i++)
         {
@@ -370,7 +438,7 @@ internal sealed class MainViewModel : Observable, IDisposable
         _ => error is FileNotFoundException or DirectoryNotFoundException ? "ReasonNotFound" : "ReasonUnreadable"
     }, name);
 
-    // ---- Reproducción ----
+    // ---- Playback ----
 
     public bool IsPlaying => _current != null;
     public string NowPlaying => _current?.Name ?? L["NothingPlaying"];
@@ -395,7 +463,7 @@ internal sealed class MainViewModel : Observable, IDisposable
         try
         {
             var clip = await Task.Run(() => _cache.Load(item.Path));
-            // Mientras cargaba se ha podido parar o elegir otro.
+            // It may have been stopped or replaced by another while loading.
             if (request != _playRequest) return;
             _currentDuration = clip.Duration;
             Engine.Play(clip);
@@ -440,13 +508,13 @@ internal sealed class MainViewModel : Observable, IDisposable
             Notify(nameof(Progress));
         }
 
-        // Sube al instante y baja poco a poco, para que se pueda leer.
+        // Rises instantly and falls slowly, so that it can be read.
         Level = Math.Max(Math.Sqrt(status.CablePeak), Level * 0.8);
         if (status.MicPeak > AudibleLevel) _lastVoice = Environment.TickCount64;
         Notify(nameof(SignalText));
     }
 
-    // ---- Volúmenes ----
+    // ---- Volumes ----
 
     public double MicVolume
     {
@@ -516,7 +584,7 @@ internal sealed class MainViewModel : Observable, IDisposable
         Engine.HeadphonesVolume = Settings.HeadphonesVolume / 100f;
     }
 
-    // ---- Dispositivos ----
+    // ---- Devices ----
 
     public string CableText => DeviceText(DeviceRole.Cable);
     public string HeadphonesText => DeviceText(DeviceRole.Headphones);
@@ -535,7 +603,7 @@ internal sealed class MainViewModel : Observable, IDisposable
         _ => L["NoDevice"]
     };
 
-    /// <summary>Qué le pasa a un dispositivo y qué deja de funcionar, o null si va bien.</summary>
+    /// <summary>What is wrong with a device and what stops working, or null if it is fine.</summary>
     public string? ProblemText(DeviceRole role)
     {
         var (name, problem) = _session[role];
@@ -548,7 +616,7 @@ internal sealed class MainViewModel : Observable, IDisposable
         };
     }
 
-    private void UpdateDevices()
+    private void UpdateNotices()
     {
         Notices.Clear();
         foreach (var role in new[] { DeviceRole.Cable, DeviceRole.Mic, DeviceRole.Headphones })
@@ -559,14 +627,25 @@ internal sealed class MainViewModel : Observable, IDisposable
                     Process.Start(new ProcessStartInfo(CableDownloadPage) { UseShellExecute = true })?.Dispose()))
                 : new Notice(text, L["ChooseAnother"], SettingsCommand));
         }
+        if (_newVersion != null)
+            Notices.Add(new Notice(L.Format("UpdateAvailable", _newVersion), L["Update"], new Command(() => _ = UpdateAsync())));
+        if (_blockedShortcuts.Contains(Shortcut.Stop))
+            Notices.Add(new Notice(L.Format("StopShortcutBlocked", Shortcut.Stop.ToText(L)), L["Retry"], new Command(ActivateShortcuts)));
+        foreach (var item in _all.Where(i => i.Shortcut != null && _blockedShortcuts.Contains(i.Shortcut)))
+            Notices.Add(new Notice(L.Format("ShortcutBlocked", item.ShortcutText, item.Name), L["ChooseAnother"], item.ShortcutCommand));
+    }
+
+    private void UpdateDevices()
+    {
+        UpdateNotices();
         Notify(nameof(CableText));
         Notify(nameof(HeadphonesText));
         Notify(nameof(HasHeadphones));
     }
 
-    // ---- Mensajes, idioma y guardado ----
+    // ---- Messages, language and saving ----
 
-    /// <summary>Resultado de la última acción; desaparece solo.</summary>
+    /// <summary>Result of the last action; it disappears by itself.</summary>
     public string? Message
     {
         get => _message;
@@ -579,6 +658,13 @@ internal sealed class MainViewModel : Observable, IDisposable
         Message = text;
         _status.Stop();
         _status.Start();
+    }
+
+    public void SetTheme(AppTheme theme)
+    {
+        Settings.Theme = theme;
+        ThemeManager.Set(System.Windows.Application.Current, theme);
+        _save.Start();
     }
 
     public void SetLanguage(AppLanguage language)
@@ -605,7 +691,7 @@ internal sealed class MainViewModel : Observable, IDisposable
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            // Sin espacio o sin permiso: se vuelve a intentar con el siguiente cambio y al cerrar.
+            // No space or no permission: it is tried again on the next change and on closing.
         }
     }
 

@@ -1,6 +1,6 @@
 namespace Soundboard.Core;
 
-/// <summary>Evita que el audio sature: baja al instante ante un pico y se recupera en ~100 ms.</summary>
+/// <summary>Keeps the audio from clipping: drops instantly on a peak and recovers in ~100 ms.</summary>
 internal sealed class Limiter(int sampleRate)
 {
     private const float Ceiling = 0.98f;
@@ -8,7 +8,7 @@ internal sealed class Limiter(int sampleRate)
     private float _gain = 1;
     private float _peak;
 
-    /// <summary>Pico de salida desde la última consulta.</summary>
+    /// <summary>Output peak since the last query.</summary>
     public float TakePeak() => Interlocked.Exchange(ref _peak, 0);
 
     public void Apply(Span<float> stereo)

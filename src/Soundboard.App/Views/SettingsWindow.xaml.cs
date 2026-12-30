@@ -10,13 +10,13 @@ internal partial class SettingsWindow : Window
     public SettingsWindow(MainViewModel main)
     {
         InitializeComponent();
-        // En pantallas bajas se desplaza el contenido en vez de salirse.
+        // On short screens the content scrolls instead of running off the screen.
         MaxHeight = SystemParameters.WorkArea.Height;
         DataContext = _model = new SettingsViewModel(main);
         Closed += (_, _) => _model.Dispose();
     }
 
-    // Puede haberse conectado algo desde que se abrió la ventana.
+    // Something may have been connected since the window was opened.
     private void OnOpened(object? sender, EventArgs e) => _model.ReadDevices();
 
     private void OnChangeFolder(object sender, RoutedEventArgs e) => _model.ChangeFolder();

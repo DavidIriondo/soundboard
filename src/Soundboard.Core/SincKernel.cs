@@ -4,8 +4,8 @@ using System.Runtime.InteropServices;
 namespace Soundboard.Core;
 
 /// <summary>
-/// Interpolador de seno cardinal con ventana de Kaiser. Permite leer una señal en
-/// posiciones fraccionarias, y por tanto cambiar su velocidad de forma continua.
+/// Kaiser-windowed sinc interpolator. It reads a signal at fractional
+/// positions, and so can change its speed continuously.
 /// </summary>
 internal sealed class SincKernel
 {
@@ -15,7 +15,7 @@ internal sealed class SincKernel
 
     public SincKernel(int inputRate, int outputRate)
     {
-        // Al bajar de frecuencia hay que recortar agudos para no crear aliasing.
+        // When lowering the sample rate, high frequencies must be cut to avoid aliasing.
         double scale = Math.Min(1.0, (double)outputRate / inputRate);
         Half = (int)Math.Ceiling(24 / scale);
         Taps = Half * 2;
@@ -38,13 +38,13 @@ internal sealed class SincKernel
         }
     }
 
-    /// <summary>Muestras necesarias a partir de la posición de lectura.</summary>
+    /// <summary>Samples needed from the reading position onwards.</summary>
     public int Half { get; }
     public int Taps { get; }
 
     /// <summary>
-    /// Valor en la posición <c>Half - 1 + fraction</c> de <paramref name="window"/>,
-    /// que debe tener al menos <see cref="Taps"/> muestras. fraction está en [0, 1).
+    /// Value at position <c>Half - 1 + fraction</c> of <paramref name="window"/>,
+    /// which must hold at least <see cref="Taps"/> samples. fraction is in [0, 1).
     /// </summary>
     public float Interpolate(ReadOnlySpan<float> window, double fraction)
     {

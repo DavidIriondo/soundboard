@@ -1,5 +1,7 @@
 <Project>
   <PropertyGroup>
+    <!-- Version of the application and the installer. -->
+    <Version>0.3.0</Version>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>

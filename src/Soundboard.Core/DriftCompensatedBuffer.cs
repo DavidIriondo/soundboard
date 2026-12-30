@@ -1,17 +1,17 @@
 namespace Soundboard.Core;
 
 /// <summary>
-/// Une dos relojes de hardware distintos: el micrófono escribe a su ritmo y la salida
-/// lee al suyo. Aunque ambos digan "48000 Hz", difieren en decenas de ppm y sin corregir
-/// el búfer se vaciaría (cortes) o crecería (retraso).
+/// Joins two different hardware clocks: the microphone writes at its own pace and the output
+/// reads at its own. Even if both claim "48000 Hz", they differ by tens of ppm, and without
+/// correction the buffer would run dry (dropouts) or grow (delay).
 ///
-/// Mide cuánto audio hay en espera y ajusta la velocidad de lectura con un control
-/// proporcional-integral para que la espera se quede en el objetivo. La corrección
-/// es de unas pocas partes por millón, imposible de oír.
+/// It measures how much audio is waiting and adjusts the reading speed with a
+/// proportional-integral controller, to keep the wait on target. The correction
+/// is a few parts per million, impossible to hear.
 /// </summary>
 internal sealed class DriftCompensatedBuffer
 {
-    // Tiempo de respuesta de unos 5 s, con amortiguamiento crítico (Ki = Kp² / 4).
+    // Response time of about 5 s, critically damped (Ki = Kp² / 4).
     private const double Kp = 0.2;
     private const double Ki = Kp * Kp / 4;
     private const double SmoothingSeconds = 1.0;
@@ -27,13 +27,13 @@ internal sealed class DriftCompensatedBuffer
     private readonly int _inputRate;
     private readonly double _nominalStep, _targetSamples, _maxCorrection;
 
-    // Compartido entre los dos hilos, bajo _lock.
+    // Shared between both threads, under _lock.
     private readonly float[] _ring;
     private readonly int _mask;
     private long _written;
     private long _lastWriteTime;
 
-    // Solo del hilo lector.
+    // Reader thread only.
     private readonly float[] _window;
     private long _readIndex;
     private double _readFraction;
@@ -61,22 +61,22 @@ internal sealed class DriftCompensatedBuffer
         _mask = capacity - 1;
         _window = new float[(int)Math.Ceiling(ChunkFrames * _nominalStep * (1 + _maxCorrection)) + _kernel.Taps + 2];
 
-        // Un poco de silencio inicial para que el filtro siempre tenga pasado.
+        // A little initial silence so that the filter always has a past.
         _written = _kernel.Taps;
         _readIndex = _kernel.Half - 1;
         _lastWriteTime = _time.GetTimestamp();
     }
 
-    /// <summary>Retraso medio que añade este búfer.</summary>
+    /// <summary>Average delay added by this buffer.</summary>
     public TimeSpan Level => TimeSpan.FromSeconds(Volatile.Read(ref _publishedLevel) / _inputRate);
 
-    /// <summary>Corrección de velocidad aplicada. Positiva si el micro va más rápido que la salida.</summary>
+    /// <summary>Speed correction applied. Positive if the mic runs faster than the output.</summary>
     public double CorrectionPpm => Volatile.Read(ref _publishedCorrection) * 1e6;
 
-    /// <summary>Veces que el audio del micro no llegó a tiempo.</summary>
+    /// <summary>Times the mic audio did not arrive in time.</summary>
     public int Underruns => Volatile.Read(ref _underruns);
 
-    /// <summary>Veces que hubo que descartar audio atrasado de golpe.</summary>
+    /// <summary>Times late audio had to be dropped all at once.</summary>
     public int Resyncs => Volatile.Read(ref _resyncs);
 
     public void Write(ReadOnlySpan<float> samples)
@@ -107,15 +107,15 @@ internal sealed class DriftCompensatedBuffer
             writeTime = _lastWriteTime;
         }
 
-        // El micro entrega paquetes de ~10 ms. Sumando el tiempo desde el último, el nivel
-        // es continuo; si no, su diente de sierra se confundiría con la deriva.
+        // The mic delivers packets of ~10 ms. Adding the time since the last one makes the level
+        // continuous; otherwise its sawtooth would be mistaken for drift.
         double sinceWrite = Math.Clamp(_time.GetElapsedTime(writeTime, now).TotalSeconds, 0, MaxExtrapolationSeconds);
         double available = written - _kernel.Half - _readIndex - _readFraction;
         double level = available + sinceWrite * _inputRate;
 
         if (!_running)
         {
-            // Exigir audio real, no solo extrapolado, evita rearrancar con el micro parado.
+            // Requiring real audio, not just extrapolated, avoids restarting while the mic is stopped.
             if (level < _targetSamples || available < _targetSamples / 2)
             {
                 output.Clear();
@@ -160,7 +160,7 @@ internal sealed class DriftCompensatedBuffer
             int fade = Math.Min(frames, FadeFrames);
             for (int i = 1; i <= fade; i++) output[frames - i] *= (float)(i - 1) / fade;
             output[frames..].Clear();
-            _running = false; // Silencio hasta volver a tener el margen completo.
+            _running = false; // Silence until the full margin is available again.
             Volatile.Write(ref _underruns, _underruns + 1);
         }
     }

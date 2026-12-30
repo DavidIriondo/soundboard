@@ -4,7 +4,7 @@ using Soundboard.Windows;
 
 namespace Soundboard.App.Services;
 
-/// <summary>Recuerda los últimos sonidos usados para que vuelvan a sonar al instante.</summary>
+/// <summary>Remembers the last sounds used so that they play again instantly.</summary>
 internal sealed class ClipCache(long maxBytes = 300_000_000)
 {
     private sealed record Entry(string Path, DateTime Modified, AudioClip Clip)
@@ -15,7 +15,7 @@ internal sealed class ClipCache(long maxBytes = 300_000_000)
     private readonly Lock _lock = new();
     private readonly LinkedList<Entry> _entries = new();
 
-    /// <summary>Lee el sonido o devuelve el que ya estaba en memoria. Se puede llamar desde cualquier hilo.</summary>
+    /// <summary>Reads the sound or returns the one already in memory. It can be called from any thread.</summary>
     public AudioClip Load(string path)
     {
         var modified = File.GetLastWriteTimeUtc(path);

@@ -4,7 +4,7 @@ namespace Soundboard.Windows;
 
 public sealed record AudioDevice(string Id, string Name, bool IsDefault)
 {
-    /// <summary>Cualquiera de los extremos de VB-CABLE.</summary>
+    /// <summary>Either end of VB-CABLE.</summary>
     public bool IsVirtualCable =>
         Name.Contains("VB-Audio", StringComparison.OrdinalIgnoreCase) ||
         Name.StartsWith("CABLE ", StringComparison.OrdinalIgnoreCase);
@@ -12,7 +12,7 @@ public sealed record AudioDevice(string Id, string Name, bool IsDefault)
     public bool IsCableInput => Name.StartsWith("CABLE Input", StringComparison.OrdinalIgnoreCase);
 }
 
-/// <summary>Dispositivos de audio conectados y activos.</summary>
+/// <summary>Connected and active audio devices.</summary>
 public static class AudioDevices
 {
     public static IReadOnlyList<AudioDevice> Inputs() => List(DataFlow.Capture);

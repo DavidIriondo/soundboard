@@ -19,7 +19,7 @@ try
     using var engine = CreateEngine(options);
     string? failure = null;
     engine.DeviceFailed += (role, error) =>
-        Volatile.Write(ref failure, $"{RoleName(role)} ha dejado de funcionar{(error == null ? "" : $": {error.Message}")}");
+        Volatile.Write(ref failure, $"{RoleName(role)} stopped working{(error == null ? "" : $": {error.Message}")}");
 
     if (options.DiagnosticMinutes is { } minutes)
         return Diagnostic.Run(engine, TimeSpan.FromMinutes(minutes), () => Volatile.Read(ref failure));
@@ -40,17 +40,17 @@ catch (Exception e)
 
 static SoundboardEngine CreateEngine(Options options)
 {
-    // Se ocultan las combinaciones que harían un bucle: capturar del cable o escucharse por él.
+    // Combinations that would create a loop are hidden: capturing from the cable or listening through it.
     var mics = AudioDevices.Inputs().Where(d => !d.IsVirtualCable).ToList();
     var outputs = AudioDevices.Outputs();
     if (!outputs.Any(d => d.IsVirtualCable))
-        Console.WriteLine("Aviso: no se encuentra VB-CABLE. Instálalo desde https://vb-audio.com/Cable/");
+        Console.WriteLine("Warning: VB-CABLE was not found. Install it from https://vb-audio.com/Cable/");
 
-    var mic = DevicePicker.Pick("Micrófono", mics, options.Mic, mics.FirstOrDefault(d => d.IsDefault));
-    var cable = DevicePicker.Pick("Salida virtual (lo que oirá Discord)", outputs, options.Cable,
+    var mic = DevicePicker.Pick("Microphone", mics, options.Mic, mics.FirstOrDefault(d => d.IsDefault));
+    var cable = DevicePicker.Pick("Virtual output (what Discord will hear)", outputs, options.Cable,
         outputs.FirstOrDefault(d => d.IsCableInput));
     var others = outputs.Where(d => d.Id != cable.Id && !d.IsVirtualCable).ToList();
-    var headphones = DevicePicker.Pick("Auriculares (solo oirás los sonidos)", others, options.Headphones,
+    var headphones = DevicePicker.Pick("Headphones (you will only hear the sounds)", others, options.Headphones,
         others.FirstOrDefault(d => d.IsDefault));
 
     var buffer = TimeSpan.FromMilliseconds(options.BufferMs);
@@ -67,9 +67,9 @@ static SoundboardEngine CreateEngine(Options options)
         var headphonesOut = Open(new WasapiOutput(headphones.Id, buffer));
 
         Console.WriteLine();
-        Console.WriteLine($"Micro:       {input.Name} ({input.SampleRate} Hz)");
+        Console.WriteLine($"Mic:         {input.Name} ({input.SampleRate} Hz)");
         Console.WriteLine($"Cable:       {cableOut.Name} ({cableOut.SampleRate} Hz)");
-        Console.WriteLine($"Auriculares: {headphonesOut.Name} ({headphonesOut.SampleRate} Hz)");
+        Console.WriteLine($"Headphones:  {headphonesOut.Name} ({headphonesOut.SampleRate} Hz)");
         var engine = new SoundboardEngine(buffer);
         try
         {
@@ -93,7 +93,7 @@ static SoundboardEngine CreateEngine(Options options)
 
 static string RoleName(DeviceRole role) => role switch
 {
-    DeviceRole.Mic => "El micrófono",
-    DeviceRole.Cable => "El cable virtual",
-    _ => "Los auriculares"
+    DeviceRole.Mic => "The microphone",
+    DeviceRole.Cable => "The virtual cable",
+    _ => "The headphones"
 };

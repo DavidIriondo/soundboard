@@ -1,0 +1,34 @@
+<Window x:Class="Soundboard.App.Views.ShortcutWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:Soundboard.App.Localization"
+        Style="{DynamicResource Dialog}" Title="{l:T Shortcut}" Width="480" FocusManager.FocusedElement="{Binding ElementName=KeysBox}">
+    <StackPanel Margin="24,12,24,24">
+        <TextBlock Style="{DynamicResource Title}" Text="{Binding SoundName}" MaxHeight="56" TextTrimming="CharacterEllipsis" />
+        <TextBlock Style="{DynamicResource Body}" Margin="0,8,0,0" Text="{l:T ShortcutHelp}" />
+
+        <TextBlock Margin="0,20,0,6" Text="{l:T ShortcutSuggested}" />
+        <ItemsControl x:Name="SuggestedList" Focusable="False" ItemsSource="{Binding Suggested}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><UniformGrid Rows="1" Margin="0,0,-8,0" /></ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button Margin="0,0,8,0" Style="{DynamicResource AppButton}" Content="{Binding Label}" Command="{Binding Choose}"
+                            IsEnabled="{Binding IsFree}" ToolTip="{Binding UsedBy}" ToolTipService.ShowOnDisabled="True" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <TextBlock Margin="0,20,0,6" Text="{l:T ShortcutOwn}" />
+        <TextBox x:Name="KeysBox" IsReadOnly="True" IsReadOnlyCaretVisible="False" Text="{Binding Text, Mode=OneWay}" PreviewKeyDown="OnKey"
+                 AutomationProperties.Name="{l:T ShortcutOwn}" AutomationProperties.HelpText="{l:T ShortcutHelp}" />
+        <TextBlock x:Name="ErrorText" Margin="0,6,0,0" MinHeight="40" TextWrapping="Wrap" Foreground="{DynamicResource ErrorBrush}" Text="{Binding Error}" AutomationProperties.LiveSetting="Assertive" />
+
+        <DockPanel Margin="0,12,0,0" LastChildFill="False">
+            <Button x:Name="RemoveButton" Style="{DynamicResource AppButton}" Content="{l:T ShortcutRemove}" Click="OnRemove" Visibility="{Binding HasCurrent, Converter={StaticResource Visible}}" />
+            <Button x:Name="SaveButton" DockPanel.Dock="Right" Margin="8,0,0,0" MinWidth="96" Style="{DynamicResource PrimaryButton}" Content="{l:T Save}" IsDefault="True" IsEnabled="{Binding CanSave}" Click="OnSave" />
+            <Button DockPanel.Dock="Right" Style="{DynamicResource AppButton}" MinWidth="96" Content="{l:T Cancel}" IsCancel="True" />
+        </DockPanel>
+    </StackPanel>
+</Window>

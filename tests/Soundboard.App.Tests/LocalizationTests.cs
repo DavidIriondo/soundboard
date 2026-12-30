@@ -20,19 +20,19 @@ public class LocalizationTests
     private static readonly Dictionary<string, string> English = Texts("Strings.resx"), Spanish = Texts("Strings.es.resx");
 
     [Fact]
-    public void Los_dos_idiomas_tienen_los_mismos_textos_y_huecos()
+    public void Both_languages_have_the_same_texts_and_placeholders()
     {
         Assert.Equal(English.Keys.Order(), Spanish.Keys.Order());
-        static string Holes(string text) => string.Join(",", Regex.Matches(text, @"\{\d\}").Select(m => m.Value).Distinct().Order());
+        static string Placeholders(string text) => string.Join(",", Regex.Matches(text, @"\{\d\}").Select(m => m.Value).Distinct().Order());
         foreach (var (key, text) in English)
         {
             Assert.False(string.IsNullOrWhiteSpace(text) || string.IsNullOrWhiteSpace(Spanish[key]), key);
-            Assert.True(Holes(text) == Holes(Spanish[key]), $"Huecos distintos en {key}");
+            Assert.True(Placeholders(text) == Placeholders(Spanish[key]), $"Different placeholders in {key}");
         }
     }
 
     [Fact]
-    public void Todos_los_textos_usados_existen_y_no_sobra_ninguno()
+    public void Every_text_used_exists_and_none_is_left_over()
     {
         string source = string.Join("\n", Directory.EnumerateFiles(AppFolder(), "*.*", SearchOption.AllDirectories)
             .Where(f => f.EndsWith(".cs") || f.EndsWith(".xaml"))
@@ -45,7 +45,7 @@ public class LocalizationTests
     }
 
     [Fact]
-    public void El_idioma_sigue_a_Windows_o_a_lo_elegido()
+    public void The_language_follows_Windows_or_the_choice()
     {
         static CultureInfo C(string name) => CultureInfo.GetCultureInfo(name);
         Assert.Equal("es-MX", Localizer.Resolve(AppLanguage.System, C("es-MX")).Name);
@@ -54,7 +54,7 @@ public class LocalizationTests
     }
 
     [Fact]
-    public void Traduce_y_elige_singular_o_plural()
+    public void Translates_and_picks_singular_or_plural()
     {
         var localizer = new Localizer();
         localizer.SetLanguage(AppLanguage.Spanish);
@@ -73,11 +73,11 @@ public class LocalizationTests
     [InlineData("1:75", null)]
     [InlineData("abc", null)]
     [InlineData("", null)]
-    public void Entiende_los_tiempos_escritos(string text, double? seconds) =>
+    public void Understands_typed_times(string text, double? seconds) =>
         Assert.Equal(seconds, TimeText.Parse(text)?.TotalSeconds);
 
     [Fact]
-    public void Muestra_los_tiempos_segun_el_idioma()
+    public void Shows_times_according_to_the_language()
     {
         Assert.Equal("1:12,5", TimeText.Precise(TimeSpan.FromSeconds(72.5), CultureInfo.GetCultureInfo("es-ES")));
         Assert.Equal("1:00.0", TimeText.Precise(TimeSpan.FromSeconds(59.96), CultureInfo.GetCultureInfo("en-US")));

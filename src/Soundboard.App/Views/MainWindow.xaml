@@ -16,6 +16,9 @@
             <MenuItem Header="{Binding FavoriteLabel}" Command="{Binding FavoriteCommand}">
                 <MenuItem.Icon><TextBlock Style="{DynamicResource Icon}" Text="&#xE734;" /></MenuItem.Icon>
             </MenuItem>
+            <MenuItem Header="{Binding ShortcutLabel}" InputGestureText="{Binding ShortcutText}" Command="{Binding ShortcutCommand}">
+                <MenuItem.Icon><TextBlock Style="{DynamicResource Icon}" Text="&#xE765;" /></MenuItem.Icon>
+            </MenuItem>
             <MenuItem Header="{l:T Trim}" Command="{Binding TrimCommand}">
                 <MenuItem.Icon><TextBlock Style="{DynamicResource Icon}" Text="&#xE8C6;" /></MenuItem.Icon>
             </MenuItem>
@@ -54,7 +57,7 @@
 
         <DataTemplate x:Key="SoundTile" DataType="{x:Type vm:SoundItem}">
             <Grid x:Name="Cell" ContextMenu="{StaticResource SoundMenu}">
-                <Button x:Name="Play" Style="{StaticResource SoundButton}" Command="{Binding ToggleCommand}" ToolTip="{Binding Name}"
+                <Button x:Name="Play" Style="{StaticResource SoundButton}" Command="{Binding ToggleCommand}" ToolTip="{Binding Tip}"
                         AutomationProperties.Name="{Binding ToggleLabel}">
                     <DockPanel LastChildFill="False">
                         <TextBlock DockPanel.Dock="Top" Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap"
@@ -62,7 +65,8 @@
                         <DockPanel DockPanel.Dock="Bottom">
                             <TextBlock x:Name="Glyph" DockPanel.Dock="Right" Style="{DynamicResource Icon}" FontSize="14" Text="&#xE768;"
                                        Foreground="{DynamicResource MutedBrush}" />
-                            <TextBlock x:Name="Detail" Style="{DynamicResource Small}" Text="{Binding Detail}" />
+                            <!-- The margin leaves room for the star and the menu. -->
+                            <TextBlock x:Name="Detail" Style="{DynamicResource Small}" Margin="0,0,66,0" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text="{Binding Detail}" />
                         </DockPanel>
                     </DockPanel>
                 </Button>
@@ -100,7 +104,7 @@
     </Window.Resources>
 
     <DockPanel>
-        <!-- Avisos -->
+        <!-- Notices -->
         <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding Notices}" Focusable="False">
             <ItemsControl.ItemTemplate>
                 <DataTemplate DataType="{x:Type vm:Notice}">
@@ -116,7 +120,7 @@
             </ItemsControl.ItemTemplate>
         </ItemsControl>
 
-        <!-- Quién oye qué -->
+        <!-- Who hears what -->
         <Border DockPanel.Dock="Right" Width="300" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1,0,0,0">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Bottom" Margin="8,8,8,12">
@@ -191,7 +195,7 @@
             </DockPanel>
         </Border>
 
-        <!-- Reproductor -->
+        <!-- Player -->
         <Border DockPanel.Dock="Bottom" Padding="16,12" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0">
             <DockPanel>
                 <Button x:Name="StopButton" DockPanel.Dock="Right" Margin="16,0,0,0" MinWidth="104" MinHeight="40" Style="{DynamicResource PrimaryButton}"
@@ -213,7 +217,7 @@
             </DockPanel>
         </Border>
 
-        <!-- Resultado de la última acción -->
+        <!-- Result of the last action -->
         <Border x:Name="MessageBar" DockPanel.Dock="Bottom" Padding="16,4,8,4" Background="{DynamicResource PlayingBrush}">
             <Border.Style>
                 <Style TargetType="Border">
@@ -231,7 +235,7 @@
             </DockPanel>
         </Border>
 
-        <!-- Buscar y añadir -->
+        <!-- Search and add -->
         <DockPanel DockPanel.Dock="Top" Margin="16,8,16,12" Visibility="{Binding HasLibrary, Converter={StaticResource Visible}}">
             <Button x:Name="AddButton" DockPanel.Dock="Right" Margin="8,0,0,0" Style="{DynamicResource AppButton}" Command="{Binding AddCommand}" AutomationProperties.Name="{l:T AddSounds}">
                 <StackPanel Orientation="Horizontal">
@@ -254,7 +258,7 @@
             </Grid>
         </DockPanel>
 
-        <!-- Favoritos y Biblioteca -->
+        <!-- Favorites and Library -->
         <Grid>
             <ScrollViewer x:Name="Shelves" VerticalScrollBarVisibility="Auto" Focusable="False" Visibility="{Binding HasMatches, Converter={StaticResource Visible}}">
                 <StackPanel Margin="16,2,16,16">

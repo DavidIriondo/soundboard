@@ -3,7 +3,7 @@
     <TargetFramework>net10.0-windows</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <!-- La 22.0.0 que aparece en NuGet está retirada; la estable es la 3.x. -->
+    <!-- Version 22.0.0 listed on NuGet is withdrawn; the stable line is 3.x. -->
     <PackageReference Include="NAudio.Wasapi" Version="3.4.0" />
     <ProjectReference Include="..\Soundboard.Core\Soundboard.Core.csproj" />
   </ItemGroup>

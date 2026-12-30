@@ -10,38 +10,38 @@ public class LibraryTests : TempFolder
 
     public LibraryTests()
     {
-        Directory.CreateDirectory(At("biblioteca"));
-        Directory.CreateDirectory(At("fuera"));
-        _library = new SoundLibrary(At("biblioteca"));
+        Directory.CreateDirectory(At("library"));
+        Directory.CreateDirectory(At("outside"));
+        _library = new SoundLibrary(At("library"));
     }
 
     private string Outside(string name, double seconds = 1)
     {
-        SoundFile.SaveWav(Silence(seconds), At("fuera", name));
-        return At("fuera", name);
+        SoundFile.SaveWav(Silence(seconds), At("outside", name));
+        return At("outside", name);
     }
 
     [Fact]
-    public void Solo_muestra_MP3_y_WAV()
+    public void Only_shows_MP3_and_WAV()
     {
         _library.SaveClip(Silence(), "a");
-        File.WriteAllText(At("biblioteca", "nota.txt"), "");
-        Assert.Equal([At("biblioteca", "a.wav")], _library.List());
-        Assert.Empty(new SoundLibrary(At("no existe")).List());
+        File.WriteAllText(At("library", "note.txt"), "");
+        Assert.Equal([At("library", "a.wav")], _library.List());
+        Assert.Empty(new SoundLibrary(At("missing")).List());
     }
 
     [Fact]
-    public void Importar_copia_sin_mover_ni_sobrescribir()
+    public void Importing_copies_without_moving_or_overwriting()
     {
-        string source = Outside("Grillos.wav");
-        Assert.Equal(At("biblioteca", "Grillos.wav"), _library.Import(source));
-        Assert.Equal(At("biblioteca", "Grillos (2).wav"), _library.Import(source));
+        string source = Outside("Crickets.wav");
+        Assert.Equal(At("library", "Crickets.wav"), _library.Import(source));
+        Assert.Equal(At("library", "Crickets (2).wav"), _library.Import(source));
         Assert.True(File.Exists(source));
-        Assert.Equal(2, Directory.GetFiles(At("biblioteca")).Length);
+        Assert.Equal(2, Directory.GetFiles(At("library")).Length);
     }
 
     [Fact]
-    public void Importar_algo_que_ya_esta_en_la_biblioteca_no_lo_duplica()
+    public void Importing_something_already_in_the_library_does_not_duplicate_it()
     {
         string path = _library.SaveClip(Silence(), "a");
         Assert.Equal(path, _library.Import(path));
@@ -49,31 +49,31 @@ public class LibraryTests : TempFolder
     }
 
     [Fact]
-    public void Importar_rechaza_lo_que_no_sirve_sin_dejar_restos()
+    public void Importing_rejects_unusable_files_and_leaves_nothing_behind()
     {
-        File.WriteAllText(At("fuera", "roto.mp3"), "no es audio");
-        Assert.Equal(SoundFileError.Unreadable, Assert.Throws<SoundFileException>(() => _library.Import(At("fuera", "roto.mp3"))).Error);
-        Assert.Equal(SoundFileError.TooLong, Assert.Throws<SoundFileException>(() => _library.Import(Outside("largo.wav", 602))).Error);
-        Assert.Empty(Directory.GetFiles(At("biblioteca")));
+        File.WriteAllText(At("outside", "broken.mp3"), "not audio");
+        Assert.Equal(SoundFileError.Unreadable, Assert.Throws<SoundFileException>(() => _library.Import(At("outside", "broken.mp3"))).Error);
+        Assert.Equal(SoundFileError.TooLong, Assert.Throws<SoundFileException>(() => _library.Import(Outside("long.wav", 602))).Error);
+        Assert.Empty(Directory.GetFiles(At("library")));
     }
 
     [Theory]
     [InlineData("  ", NameProblem.Empty)]
     [InlineData("a/b", NameProblem.InvalidCharacters)]
-    [InlineData("¿qué?", NameProblem.InvalidCharacters)]
-    [InlineData("fin.", NameProblem.InvalidCharacters)]
+    [InlineData("what?", NameProblem.InvalidCharacters)]
+    [InlineData("end.", NameProblem.InvalidCharacters)]
     [InlineData("nul", NameProblem.Reserved)]
-    [InlineData("com1.algo", NameProblem.Reserved)]
-    [InlineData(" GRILLOS ", NameProblem.Taken)]
-    [InlineData("Portals, la entrada", NameProblem.None)]
-    public void Comprueba_los_nombres(string name, object expected)
+    [InlineData("com1.txt", NameProblem.Reserved)]
+    [InlineData(" CRICKETS ", NameProblem.Taken)]
+    [InlineData("Portals, the entrance", NameProblem.None)]
+    public void Checks_names(string name, object expected)
     {
-        _library.SaveClip(Silence(), "Grillos");
+        _library.SaveClip(Silence(), "Crickets");
         Assert.Equal((NameProblem)expected, _library.Check(name));
     }
 
     [Fact]
-    public void La_cache_devuelve_el_mismo_sonido_hasta_que_cambia_el_archivo()
+    public void The_cache_returns_the_same_sound_until_the_file_changes()
     {
         string path = _library.SaveClip(Silence(), "a");
         var cache = new ClipCache();

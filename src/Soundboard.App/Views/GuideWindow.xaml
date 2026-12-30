@@ -28,6 +28,8 @@
                     <TextBlock Style="{DynamicResource Body}" Margin="0,0,0,8" Text="{l:T G_Add}" />
                     <TextBlock Style="{DynamicResource Heading}" Margin="0,24,0,6" Text="{l:T G_TrimTitle}" />
                     <TextBlock Style="{DynamicResource Body}" Margin="0,0,0,8" Text="{l:T G_Trim}" />
+                    <TextBlock Style="{DynamicResource Heading}" Margin="0,24,0,6" Text="{l:T G_ShortcutTitle}" />
+                    <TextBlock Style="{DynamicResource Body}" Margin="0,0,0,8" Text="{l:T G_Shortcut}" />
                     <TextBlock Style="{DynamicResource Heading}" Margin="0,24,0,6" Text="{l:T G_VolumeTitle}" />
                     <TextBlock Style="{DynamicResource Body}" Margin="0,0,0,8" Text="{l:T G_Volume}" />
                 </StackPanel>
@@ -64,6 +66,7 @@
                     <c:Step Number="1" Text="{l:T G_GSet1}" />
                     <c:Step Number="2" Text="{l:T G_GSet2}" />
                     <c:Step Number="3" Text="{l:T G_GSet3}" />
+                    <c:Step Number="4" Text="{l:T G_GSet4}" />
                     <TextBlock Style="{DynamicResource Heading}" Margin="0,24,0,6" Text="{l:T G_GNoteTitle}" />
                     <TextBlock Style="{DynamicResource Body}" Margin="0,0,0,8" Text="{l:T G_GNote}" />
                 </StackPanel>
